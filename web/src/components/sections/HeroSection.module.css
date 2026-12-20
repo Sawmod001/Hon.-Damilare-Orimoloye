@@ -1,0 +1,118 @@
+.hero {
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  min-height: var(--hero-min-h);
+  display: flex;
+  align-items: center;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+  padding-block: var(--sp-8);
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 6fr 6fr;
+    gap: var(--sp-7);
+    padding-block: var(--sp-9);
+  }
+}
+
+/* Text column */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.eyebrow {
+  color: var(--text-inverse-muted);
+  margin-bottom: 0;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-5);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  margin: 0;
+  /* Max 3 lines on mobile (docs/04) */
+}
+
+.lead {
+  font-family: var(--font-body);
+  font-size: var(--fs-1);
+  line-height: var(--lh-body);
+  color: var(--text-inverse-muted);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: center;
+}
+
+.secondaryBtn {
+  color: var(--text-inverse);
+  border-color: var(--text-inverse-muted);
+}
+
+/* Photo column */
+.photoCol {
+  margin: 0;
+  /* Mobile: photo appears above text */
+  order: -1;
+}
+
+@media (min-width: 1024px) {
+  .photoCol {
+    order: 0;
+  }
+}
+
+.photoWrapper {
+  position: relative;
+  border-radius: var(--radius-2);
+  overflow: hidden;
+}
+
+/* Dark scrim on left side only (desktop) — text legibility over photo */
+.scrim {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgb(11 27 46 / 0.6) 0%,
+      transparent 60%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+.photo {
+  /* PhotoPlaceholder fills its container */
+  width: 100%;
+}
+
+/* Caption */
+.photoCol .caption {
+  margin-top: var(--sp-3);
+  color: var(--text-inverse-muted);
+}

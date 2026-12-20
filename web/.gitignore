@@ -1,0 +1,35 @@
+# ── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ── Build output ─────────────────────────────────────────────────────────────
+.next/
+out/
+dist/
+build/
+
+# ── Secrets — NEVER commit these ─────────────────────────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+# Keep .env.example (safe; no real values)
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+test-results/
+playwright-report/
+coverage/
+
+# ── OS / editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/settings.json
+
+# ── Vercel ────────────────────────────────────────────────────────────────────
+.vercel
+
+# ── Sanity ────────────────────────────────────────────────────────────────────
+.sanity/

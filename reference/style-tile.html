@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style tile · Orimoloye website</title>
+<!-- PURPOSE: visual reference for type, colour, spacing, buttons, caption, hero and cards. Uses only ../styles tokens. Fonts fall back to system stacks until self-hosted (docs/04). -->
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/globals.css">
+<style>
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--sp-4); }
+  .sw { border: 1px solid var(--border); border-radius: var(--radius-2); overflow: hidden; background: var(--bg-surface); font-family: var(--font-ui); font-size: var(--fs-small); }
+  .sw i { display: block; height: 4rem; }
+  .sw span { display: block; padding: var(--sp-2) var(--sp-3); }
+  .hero { background: var(--bg-inverse); color: var(--text-inverse); }
+  .hero__inner { display: grid; gap: var(--sp-6); padding-block: var(--sp-7); }
+  .hero__photo { aspect-ratio: 4 / 5; background: var(--bg-inverse-2); display: grid; place-items: center; border-radius: var(--radius-2); }
+  .hero h1 { font-size: var(--fs-5); margin-bottom: var(--sp-4); }
+  .hero .caption { color: var(--text-inverse-muted); }
+  .hero__inner > figure { order: -1; } /* mobile: photo first, text below (docs/03) */
+  @media (min-width: 1024px) { .hero__inner > figure { order: 0; } .hero__inner { grid-template-columns: 6fr 6fr; align-items: center; } .hero__photo { aspect-ratio: 16 / 10; } }
+  .cards { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-2); padding: var(--sp-5); box-shadow: var(--shadow-1); }
+  .card h3 { font-family: var(--font-ui); font-size: var(--fs-1); }
+  .sp { display: flex; align-items: end; gap: var(--sp-3); flex-wrap: wrap; font-family: var(--font-ui); font-size: var(--fs-caption); }
+  .sp b { display: block; background: var(--c-accent); }
+  input { font: inherit; min-height: var(--tap-min); padding: var(--sp-2) var(--sp-3); border: 2px solid var(--border-control); border-radius: var(--radius-1); background: var(--bg-surface); max-width: 100%; }
+  h2.tile { font-family: var(--font-ui); font-size: var(--fs-small); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); padding-bottom: var(--sp-2); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="section--inverse" style="padding-block: var(--sp-4)">
+  <div class="container eyebrow">Damilare Orimoloye &nbsp;·&nbsp; Style tile (proposed, not approved)</div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero__inner">
+      <div>
+        <p class="eyebrow">Youth Leader · Lagos</p>
+        <h1>Youth leader. Sports advocate. Lagos.</h1>
+        <p>Draft line, needs client approval. One sentence about the work, dated and sourced.</p>
+        <p><a class="btn" href="#">Get involved</a> &nbsp; <a class="btn btn--secondary" href="#">About</a></p>
+      </div>
+      <figure style="margin:0">
+        <div class="hero__photo"><span class="todo">TODO(content): hero photo (original, 2400px+)</span></div>
+        <figcaption class="caption">Place · Event · Month Year</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="tile">Colour</h2>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--c-ink)"></i><span>ink #0B1B2E</span></div>
+        <div class="sw"><i style="background:var(--c-navy)"></i><span>navy #14304F</span></div>
+        <div class="sw"><i style="background:var(--c-paper)"></i><span>paper #F7F4EE</span></div>
+        <div class="sw"><i style="background:var(--c-accent)"></i><span>accent #F26B21 (fill only)</span></div>
+        <div class="sw"><i style="background:var(--c-accent-dark)"></i><span>accent-dark #C2410C</span></div>
+        <div class="sw"><i style="background:var(--c-muted)"></i><span>muted #4A5568</span></div>
+        <div class="sw"><i style="background:var(--c-border-strong)"></i><span>border-strong #757B85</span></div>
+        <div class="sw"><i style="background:var(--c-focus)"></i><span>focus #1D4ED8</span></div>
+      </div>
+
+      <h2 class="tile" style="margin-top:var(--sp-7)">Type</h2>
+      <p class="display" style="font-size:var(--fs-4)">Display, large only</p>
+      <h3 style="font-family:var(--font-ui)">Public Sans heading for UI and cards</h3>
+      <p>Body in Source Serif 4 (fallback Georgia). The measure stays near 68 characters so lines are easy to read on a phone and a laptop. Yoruba test: Ẹ kú àbọ̀ · Ọmọ Ìbàdàn · Ṣàngó · Ọlá · Adéwálé.</p>
+      <p class="muted">Secondary text uses muted. <a href="#">Links use accent-dark.</a></p>
+
+      <h2 class="tile" style="margin-top:var(--sp-7)">Buttons and form</h2>
+      <p><a class="btn" href="#">Get involved</a> &nbsp; <a class="btn btn--secondary" href="#">Secondary</a></p>
+      <p><label for="n">Full name</label><br><input id="n" type="text" autocomplete="name"></p>
+
+      <h2 class="tile" style="margin-top:var(--sp-7)">Cards</h2>
+      <div class="cards">
+        <article class="card"><p class="eyebrow">Event</p><h3>8 December 2026</h3><p>Lagos Grassroots Youth Stakeholders Engagement Meeting, Ojo LGA.</p></article>
+        <article class="card"><p class="eyebrow">News</p><h3>Title of a news post</h3><p class="muted">Summary up to 160 characters.</p></article>
+        <article class="card"><p class="eyebrow">Initiative</p><h3>Initiative name</h3><p class="muted"><span class="todo">TODO(content)</span></p></article>
+      </div>
+
+      <h2 class="tile" style="margin-top:var(--sp-7)">Spacing scale</h2>
+      <div class="sp">
+        <div><b style="width:var(--sp-1);height:var(--sp-1)"></b>4</div>
+        <div><b style="width:var(--sp-2);height:var(--sp-2)"></b>8</div>
+        <div><b style="width:var(--sp-3);height:var(--sp-3)"></b>12</div>
+        <div><b style="width:var(--sp-4);height:var(--sp-4)"></b>16</div>
+        <div><b style="width:var(--sp-5);height:var(--sp-5)"></b>24</div>
+        <div><b style="width:var(--sp-6);height:var(--sp-6)"></b>32</div>
+        <div><b style="width:var(--sp-7);height:var(--sp-7)"></b>48</div>
+        <div><b style="width:var(--sp-8);height:var(--sp-8)"></b>64</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="section section--inverse"><div class="container"><p class="muted">Footer: identity, pages, contact, legal (TODO(legal)).</p></div></footer>
+</body>
+</html>

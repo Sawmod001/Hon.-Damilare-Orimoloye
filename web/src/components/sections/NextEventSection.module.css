@@ -1,0 +1,145 @@
+.section {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 11rem 1fr;
+    gap: var(--sp-7);
+    align-items: start;
+  }
+}
+
+.label {
+  padding-top: 0.3em;
+}
+
+/* Event card */
+.eventCard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 768px) {
+  .eventCard {
+    grid-template-columns: 5rem 1fr auto;
+    gap: var(--sp-6);
+    align-items: start;
+  }
+}
+
+/* Date block */
+.dateBlock {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-family: var(--font-ui);
+}
+
+@media (min-width: 768px) {
+  .dateBlock {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+
+.dateDay {
+  font-size: var(--fs-4);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-accent-dark);
+}
+
+.dateMonth {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Event info */
+.eventInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.eventTitle {
+  font-family: var(--font-ui);
+  font-size: var(--fs-2);
+  font-weight: 700;
+  margin: 0;
+}
+
+.eventLink {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.eventLink:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.venue {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+}
+
+.time {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  display: block;
+}
+
+.summary {
+  font-size: var(--fs-0);
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 56ch;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+}
+
+/* Empty state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  align-items: flex-start;
+}
+
+.emptyHeading {
+  font-family: var(--font-ui);
+  font-size: var(--fs-2);
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.emptyBody {
+  color: var(--text-muted);
+  margin: 0;
+}

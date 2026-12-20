@@ -1,0 +1,192 @@
+/* SiteHeader styles — tokens only, no hard-coded values */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+  /* Solid background — no blur only (legibility rule) */
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--sp-4);
+}
+
+/* Wordmark ------------------------------------------------------------------ */
+.wordmark {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-1);
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.wordmark:hover {
+  color: var(--link);
+}
+
+/* Desktop nav --------------------------------------------------------------- */
+.desktopNav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    display: block;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  padding-block: var(--sp-2);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.navLink:hover {
+  color: var(--link);
+  border-bottom-color: var(--c-accent-dark);
+}
+
+.navLinkActive {
+  border-bottom-color: var(--c-accent);
+  color: var(--link);
+}
+
+/* Hamburger toggle ---------------------------------------------------------- */
+.menuToggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  background: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  padding: var(--sp-2);
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .menuToggle {
+    display: none;
+  }
+}
+
+.bar {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 1px;
+  transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+
+/* Mobile full-screen panel ------------------------------------------------- */
+.mobilePanel {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-6) var(--gutter);
+  overflow-y: auto;
+  /* Animate in */
+  animation: panelIn var(--dur-base) var(--ease) both;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobilePanel {
+    animation: none;
+  }
+}
+
+.panelClose {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  background: none;
+  border: 2px solid var(--c-muted-on-dark);
+  border-radius: var(--radius-1);
+  color: var(--text-inverse);
+  font-size: var(--fs-1);
+  cursor: pointer;
+  margin-bottom: var(--sp-6);
+  flex-shrink: 0;
+}
+
+.mobileNavList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+
+.mobileNavLink {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-3);
+  color: var(--text-inverse);
+  text-decoration: none;
+  text-transform: uppercase;
+  padding-block: var(--sp-4);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.mobileNavLink:hover {
+  color: var(--c-accent);
+}
+
+.mobileNavLinkActive {
+  color: var(--c-accent);
+}
+
+.mobileCta {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-6);
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.mobileCta .btn {
+  width: 100%;
+  justify-content: center;
+}

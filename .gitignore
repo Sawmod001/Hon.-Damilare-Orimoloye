@@ -1,0 +1,19 @@
+# Root .gitignore — covers the whole repo
+node_modules/
+.next/
+out/
+dist/
+build/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.vercel
+.DS_Store
+Thumbs.db
+*.swp
+test-results/
+playwright-report/
+coverage/
+.sanity/

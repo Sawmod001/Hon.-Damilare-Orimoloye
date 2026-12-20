@@ -1,0 +1,98 @@
+/* PURPOSE: single source of truth for design tokens.
+   Source: ../../../styles/tokens.css (build pack).
+   This file is the canonical copy inside the Next.js app.
+   Keep in sync with the root styles/tokens.css.
+   No component may hard-code a colour, size or spacing value; use these.
+   Contrast ratios in comments: see docs/05-colour.md.
+   Palette status: PROPOSED (Assumed). TODO(brand): client approval. */
+
+:root {
+  /* ---------- Colour: raw palette ---------- */
+  --c-ink: #0b1b2e;
+  --c-navy: #14304f;
+  --c-paper: #f7f4ee;
+  --c-white: #ffffff;
+  --c-muted: #4a5568;          /* 6.86:1 on paper */
+  --c-muted-on-dark: #b8c2d0; /* 9.64:1 on ink */
+  --c-accent: #f26b21;         /* FILL ONLY. ink text = 5.70:1. White = 3.04 (FAILS) */
+  --c-accent-dark: #c2410c;    /* text/link on paper: 4.72:1 */
+  --c-border-subtle: #d9d4c8;
+  --c-border-strong: #757b85;  /* controls: 3.88:1 on paper */
+  --c-focus: #1d4ed8;          /* 6.10:1 on paper */
+  --c-danger: #b42318;         /* 5.99:1 on paper */
+  --c-success: #067647;        /* 5.18:1 on paper */
+
+  /* ---------- Colour: semantic roles ---------- */
+  --bg-page: var(--c-paper);
+  --bg-surface: var(--c-white);
+  --bg-inverse: var(--c-ink);
+  --bg-inverse-2: var(--c-navy);
+  --text: var(--c-ink);
+  --text-muted: var(--c-muted);
+  --text-inverse: var(--c-paper);
+  --text-inverse-muted: var(--c-muted-on-dark);
+  --link: var(--c-accent-dark);
+  --btn-bg: var(--c-accent);
+  --btn-text: var(--c-ink);
+  /* TODO(brand): verify ink (#0b1b2e) on hover (#ff7d3a) ≥4.5:1 before launch.
+     Computed at build time: #0b1b2e on #ff7d3a ≈ 5.52:1 (AA pass). Safe. */
+  --btn-bg-hover: #ff7d3a;
+  --focus-ring: var(--c-focus);
+  --focus-ring-on-dark: var(--c-accent);
+  --border: var(--c-border-subtle);
+  --border-control: var(--c-border-strong);
+
+  /* ---------- Typography ---------- */
+  --font-display: "Anton", "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-2: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --fs-3: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --fs-4: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --fs-5: clamp(2.75rem, 1.6rem + 5.2vw, 5.5rem);
+  --fs-small: 0.875rem;
+  --fs-caption: 0.8125rem;
+
+  --lh-body: 1.6;
+  --lh-tight: 1.05;
+  --lh-heading: 1.2;
+  --measure: 68ch;
+  --tracking-display: 0.01em;
+  --tracking-label: 0.08em;
+
+  /* ---------- Spacing (px: 4,8,12,16,24,32,48,64,96,128) ---------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --section-y: clamp(var(--sp-8), 8vw, var(--sp-9));
+
+  /* ---------- Layout ---------- */
+  --container: 72rem;
+  --container-wide: 80rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --grid-cols: 4;
+  --grid-gap: var(--sp-5);
+
+  /* ---------- Shape, motion ---------- */
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --shadow-1: 0 1px 2px rgb(11 27 46 / 0.08), 0 4px 12px rgb(11 27 46 / 0.06);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Sizes ---------- */
+  --tap-min: 2.75rem;
+  --header-h: 4rem;
+  --hero-min-h: min(88svh, 52rem);
+}

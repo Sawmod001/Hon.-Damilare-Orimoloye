@@ -1,0 +1,19 @@
+.placeholder {
+  background: var(--bg-inverse-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 12rem;
+  border-radius: var(--radius-2);
+  overflow: hidden;
+}
+
+.inner {
+  padding: var(--sp-4);
+  color: var(--text-inverse-muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  text-align: center;
+  max-width: 24rem;
+}

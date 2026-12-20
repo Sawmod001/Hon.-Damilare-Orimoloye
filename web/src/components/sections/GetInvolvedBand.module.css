@@ -1,0 +1,79 @@
+.band {
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  max-width: 56rem;
+  margin: 0 auto;
+  align-items: flex-start;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    text-align: center;
+    align-items: center;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.eyebrow {
+  color: var(--text-inverse-muted);
+  margin-bottom: 0;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-4);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  line-height: var(--lh-tight);
+  color: var(--text-inverse);
+  margin: 0;
+}
+
+.body {
+  font-size: var(--fs-1);
+  color: var(--text-inverse-muted);
+  margin: 0;
+  max-width: 46ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: center;
+}
+
+.secondaryBtn {
+  color: var(--text-inverse);
+  border-color: var(--text-inverse-muted);
+}
+
+.privacy {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  color: var(--text-inverse-muted);
+  margin: 0;
+  max-width: 50ch;
+}
+
+.privacyLink {
+  color: var(--text-inverse-muted);
+  text-decoration: underline;
+}
+
+.privacyLink:hover {
+  color: var(--text-inverse);
+}
