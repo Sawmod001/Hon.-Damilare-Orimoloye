@@ -9,6 +9,20 @@
   overflow: hidden;
 }
 
+/* Aspect ratios as classes: inline style="aspect-ratio:…" attributes are
+   blocked by the nonce-only style-src CSP (see PhotoPlaceholder.tsx). */
+.ratio16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ratio4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.ratio4x5 {
+  aspect-ratio: 4 / 5;
+}
+
 .inner {
   padding: var(--sp-4);
   color: var(--text-inverse-muted);
