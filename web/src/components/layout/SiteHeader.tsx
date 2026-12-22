@@ -18,7 +18,7 @@ import styles from "./SiteHeader.module.css";
 
 const NAV_ITEMS = [
   { href: "/about", label: "About" },
-  { href: "/vision", label: "Vision & Mission" },
+  { href: "/vision", label: "Vision" },
   { href: "/initiatives", label: "Initiatives" },
   { href: "/news", label: "News" },
   { href: "/events", label: "Events" },
