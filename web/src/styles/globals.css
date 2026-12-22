@@ -227,11 +227,15 @@ a:hover {
   border: 0;
 }
 
-/* ── TODO placeholder (visible in dev; build guard blocks production) ──── */
+/* ── TODO placeholder (visible in dev; build guard blocks production) ────
+   The chip always paints its own background so the red text keeps ≥4.5:1 on
+   both paper (#F7F4EE) and the dark navy surfaces (#0B1B2E / #14304F):
+   #B42318 on #FFFFFF = 6.57:1. Do not make it transparent. */
 .todo {
+  color: var(--c-danger);
+  background: var(--c-white);
   outline: 2px dashed var(--c-danger);
   outline-offset: 2px;
-  background: rgb(180 35 24 / 0.06);
   padding: 0 var(--sp-1);
   border-radius: 2px;
 }
