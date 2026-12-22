@@ -162,6 +162,37 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Could not verify:** client approval of any A24 copy; the original 2400 px hero photo (still interim); Lighthouse and the full axe sweep (hardening phase); real-device rendering.
 
+### Phase 4 — 22 December 2026 — Hardening: unit tests, full axe sweep, Lighthouse
+
+**Unit suite — new `npm run test`** (`playwright.unit.config.ts`, pure Node: no browser, no server). docs/13 lists Playwright as the test runner, so the unit suite reuses it instead of adding a second framework. **14/14 pass.**
+- `web/unit/guardrails.spec.ts` — the AGENTS hard rules, checked mechanically: no hard-coded colours outside `styles/tokens.css`; no `100vw` / `overflow-x:hidden` on html/body; no vote/ballot/election/campaign wording (docs/12); required npm scripts (`dev build start lint typecheck test e2e`); every served image logged in `data/image-licences*.csv` (rule 15); `lagos-story-congratulation-graphic` and `hero-pic.jpg` never referenced anywhere in the app; exactly two font families (Cormorant SC + Public Sans, A04); root `styles/tokens.css` defines every token the app defines.
+- `web/unit/content.spec.ts` — press links, highlights, the About timeline and all four initiative fallbacks must match `data/sources-addendum.csv` (ids + URLs); A24 §11 titles/descriptions ship verbatim; no delivery claims (`completed|commissioned|delivered|inaugurated`) in fallback copy (rule 12).
+
+**Tokens (rule 3):** the new colour guardrail found hard-coded `rgb()` in 8 files → added `--bg-inverse-tint`, `--bg-inverse-hover`, `--border-inverse`, `--shadow-2` to **both** token files and replaced every usage (globals, VisionStrip, LatestNews, Initiatives, SiteHeader, SiteFooter).
+
+**Axe sweep: home-only → every route.** `e2e/smoke.spec.ts` now runs axe (wcag2a/2aa/21a/21aa, critical+serious filter) on all **18 routes** plus the 404 page, and the console-error test covers the 4 static initiative fallback pages too. **e2e 78 → 144/144, all green.**
+
+**Lighthouse CI** — `@lhci/cli@0.18.0` (devDep, `--save-exact`; docs/13 lists Lighthouse CI), `web/lighthouserc.json` (4 URLs × 3 runs, mobile emulation), `npm run lighthouse`. Artifacts (`.lighthouseci/`, `*.report.html/json`, LHCI `manifest.json`) are gitignored.
+
+| Route (avg of 3 runs) | Perf | A11y | SEO | BP | FCP | LCP | TBT | CLS | TTFB |
+|---|---|---|---|---|---|---|---|---|---|
+| `/` | **0.69** | 1.00 | 1.00 | 1.00 | 1285 ms | 1720 ms | 3143 ms | 0.000 | 134 ms |
+| `/about` | **0.75** | 1.00 | 1.00 | 1.00 | 1191 ms | 1191 ms | 1322 ms | 0.000 | 37 ms |
+| `/initiatives` | **0.70** | 1.00 | 1.00 | 1.00 | 985 ms | 985 ms | 2754 ms | 0.000 | 391 ms |
+| `/get-involved/youth` | **0.72** | 1.00 | 1.00 | 1.00 | 1297 ms | 1297 ms | 2116 ms | 0.000 | 48 ms |
+
+- **Met:** Accessibility ≥95 → **1.00**, SEO ≥95 → **1.00**, Best Practices ≥95 → **1.00** (all asserted as *errors*, all pass; LHCI exits 0). From docs/11: LCP ≤2.5 s **met** (0.99–1.72 s), CLS ≤0.1 **met** (0.000).
+- **NOT met: Performance ≥90 (0.69–0.75).** Asserted as `warn` with the reason written into `lighthouserc.json` rather than hidden. Why, in order:
+  1. **Nonce-based CSP forces dynamic rendering** — `await connection()` in `src/app/layout.tsx` (documented there with the Next.js CSP doc reference). Static prerendering is impossible without dropping the nonce, and `Cache-Control: no-store` means no back/forward cache (Lighthouse itself marks that failure "Not actionable").
+  2. **The lab machine** is an Intel Celeron N4100 @1.1 GHz with 4 GB RAM (~400 MB free). The *same build, unthrottled*, scores **0.83–0.91** with **TBT 137–232 ms** — i.e. the page is fast; the 4× simulated CPU slowdown on this hardware is what fails the assertion.
+  3. TBT is the score driver (TBT score 0). Only two client components exist (`SiteHeader`, the Studio route), unused JS is 51 KiB (React runtime), fonts are self-hosted via `next/font`, no render-blocking beyond ~8 KB of CSS.
+
+**TTFB fix (real, measured):** probing the missing Sanity project cost **~1,051 ms per request** (single round trip measured) and every request probed. Added a circuit breaker in `web/src/lib/sanity/queries.ts`: after a failure, probes are skipped for **5 minutes** and the designed empty states render immediately; a successful probe resets it (a CMS created later is picked up without a restart). Warm TTFB measured **450 ms → 270 ms**; in Lighthouse, TTFB is now **37–48 ms** on 3 of 4 routes (the 4th paid the one probe per window: 391 ms).
+
+**Checks run:** typecheck 0 · lint 0 (3 documented `no-img-element` warnings — plain `<img>` is deliberate, nonce-only CSP blocks `next/image`'s injected style) · **unit 14/14** · build 0 · **e2e 144/144** (axe on every route, zero console errors on every route) · `hero-shots.mjs` PASS (8 widths, zero console errors) · `lhci autorun` exit 0.
+
+**Could not verify:** Performance ≥90 mobile in this environment (numbers and reasons above — needs a normal dev machine or real field data); INP (field-only metric, no field data available); real-device rendering; 1366×768 exact height.
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
@@ -169,3 +200,4 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 | 22 Dec 2026 | 1b (Hardening) | no new deps | typecheck, lint, build, hydration check, e2e 78/78 | Lighthouse, full axe sweep |
 | 22 Dec 2026 | 2 (Design v3) | Cormorant SC 500, Public Sans 400/600/700 (SIL OFL 1.1) | typecheck, lint, build, design-v3 + glyph-coverage checks, e2e 78/78 | client design approval, Lighthouse, real devices |
 | 22 Dec 2026 | 3 (Content + hero) | no new deps | typecheck, lint, build, e2e 78/78, hero-shots PASS (8 widths), route screenshots, zero console errors | client approval of all A24 copy, original 2400 px hero photo, A25 H1 line-count conflict, Lighthouse, full axe sweep |
+| 22 Dec 2026 | 4 (Hardening) | @lhci/cli 0.18.0 | typecheck, lint, unit 14/14, build, e2e 144/144 (axe all routes), hero-shots PASS, lhci autorun exit 0 | Performance ≥90 (0.69–0.75 in this lab, see above), INP, real devices, 1366×768 exact |
