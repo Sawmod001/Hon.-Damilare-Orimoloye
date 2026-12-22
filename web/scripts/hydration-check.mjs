@@ -1,0 +1,16 @@
+﻿import { chromium } from "@playwright/test";
+const b = await chromium.launch({ channel: "chrome", headless: true });
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+const req = await p.goto("http://localhost:3000/", { waitUntil: "load" });
+console.log("CSP:", (await req.headers())["content-security-policy"]?.slice(0, 200));
+console.log("h1:", await p.locator("h1").first().innerText());
+const btn = p.getByRole("button", { name: /open navigation menu/i });
+console.log("aria-expanded before:", await btn.getAttribute("aria-expanded"));
+await btn.click();
+await p.waitForTimeout(800);
+console.log("aria-expanded after:", await btn.getAttribute("aria-expanded"));
+console.log("dialog present:", await p.locator('[role="dialog"][aria-modal="true"]').count());
+const scripts = await p.evaluate(() => Array.from(document.scripts).filter(s=>!s.src && !s.nonce).length);
+console.log("inline scripts without nonce:", scripts);
+console.log("total inline scripts:", await p.evaluate(() => Array.from(document.scripts).filter(s=>!s.src).length));
+await b.close();
