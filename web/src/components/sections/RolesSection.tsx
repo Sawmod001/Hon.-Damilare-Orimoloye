@@ -10,7 +10,7 @@ import styles from "./RolesSection.module.css";
 interface Role {
   title: string;
   organisation: string;
-  period?: string;
+  period?: string | undefined;
 }
 
 interface RolesSectionProps {

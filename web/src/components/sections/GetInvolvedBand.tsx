@@ -8,7 +8,7 @@ import Link from "next/link";
 import styles from "./GetInvolvedBand.module.css";
 
 interface GetInvolvedBandProps {
-  youthFormUrl?: string;
+  youthFormUrl?: string | undefined;
 }
 
 export default function GetInvolvedBand({ youthFormUrl }: GetInvolvedBandProps) {

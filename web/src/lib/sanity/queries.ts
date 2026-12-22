@@ -5,7 +5,28 @@
  */
 
 import { z } from "zod";
-import { client } from "./client";
+import { client as sanityClient } from "./client";
+
+const client = {
+  ...sanityClient,
+  async fetch(
+    query: string,
+    params: Record<string, unknown> = {},
+    options?: unknown
+  ) {
+    try {
+      const fetch = (sanityClient.fetch as unknown as (
+        query: string,
+        params: Record<string, unknown>,
+        options?: unknown
+      ) => Promise<any>).bind(sanityClient);
+      return await fetch(query, params, options);
+    } catch (error) {
+      console.warn("[Sanity] Fetch unavailable; returning empty state:", error);
+      return null;
+    }
+  },
+};
 
 // ── Schema fragments ──────────────────────────────────────────────────────
 

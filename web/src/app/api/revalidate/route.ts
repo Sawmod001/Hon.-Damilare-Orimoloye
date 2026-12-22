@@ -46,17 +46,17 @@ export async function POST(request: NextRequest) {
 
   // Revalidate by tag — matches the tags in queries.ts
   if (_type) {
-    revalidateTag(_type);
+    revalidateTag(_type, "max");
     if (slug?.current) {
-      revalidateTag(`${_type}:${slug.current}`);
+      revalidateTag(`${_type}:${slug.current}`, "max");
     }
     // Always revalidate siteSettings since it affects every page
-    revalidateTag("siteSettings");
+    revalidateTag("siteSettings", "max");
   } else {
     // Nuclear option: revalidate everything
     const allTags = ["post", "event", "initiative", "highlight", "album", "visionPriority", "siteSettings", "page"];
     for (const tag of allTags) {
-      revalidateTag(tag);
+      revalidateTag(tag, "max");
     }
   }
 

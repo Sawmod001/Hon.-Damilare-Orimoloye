@@ -2,39 +2,37 @@
   "name": "hon-damilare-orimoloye-web",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.28.1",
   "engines": {
-    "node": ">=22.21.0",
+    "node": "24.x",
     "npm": ">=10.0.0"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
     "e2e": "playwright test"
   },
   "dependencies": {
-    "next": "16.5.2",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "next-sanity": "13.5.5",
-    "sanity": "7.28.0",
-    "@sanity/client": "8.11.0",
-    "@sanity/image-url": "1.1.0",
+    "next-sanity": "13.5.2",
+    "sanity": "7.1.0",
+    "@sanity/client": "8.18.0",
+    "@sanity/image-url": "2.2.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "typescript": "7.0.2",
-    "@types/react": "19.3.0",
+    "typescript": "6.0.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@types/node": "22.10.0",
-    "eslint": "10.16.0",
-    "eslint-config-next": "16.5.2",
-    "@playwright/test": "1.66.0",
-    "@axe-core/playwright": "4.10.1",
-    "vitest": "3.0.0",
-    "@vitejs/plugin-react": "4.3.4"
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1"
   }
 }

@@ -28,21 +28,20 @@ export default defineType({
             title: "Image",
             type: "image",
             options: { hotspot: true },
-            validation: (rule: { required: () => unknown }) => rule.required(),
+            validation: (rule) => rule.required(),
           },
           {
             name: "alt",
             title: "Alt text — describe what is shown",
             type: "string",
-            validation: (rule: { required: () => unknown; max: (n: number) => unknown }) =>
-              rule.required().max(200),
+            validation: (rule) => rule.required().max(200),
           },
           {
             name: "caption",
             title: "Caption — PLACE · EVENT · MONTH YEAR",
             type: "string",
             description: "Example: MOBOLAJI JOHNSON ARENA · KEEP FIT LAGOS · DECEMBER 2023",
-            validation: (rule: { required: () => unknown }) => rule.required(),
+            validation: (rule) => rule.required(),
           },
           {
             name: "credit",
@@ -54,7 +53,7 @@ export default defineType({
             title: "Consent confirmed for identifiable people",
             type: "boolean",
             initialValue: false,
-            validation: (rule: { required: () => unknown }) => rule.required(),
+            validation: (rule) => rule.required(),
           },
         ],
         preview: {
@@ -65,7 +64,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "title", date: "date", media: "coverImage.image" },
-    prepare: ({ title, date }: { title: string; date: string }) => ({
+    prepare: ({ title, date }) => ({
       title,
       subtitle: date,
     }),
