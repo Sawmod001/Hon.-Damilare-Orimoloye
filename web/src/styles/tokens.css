@@ -3,19 +3,21 @@
    This file is the canonical copy inside the Next.js app.
    Keep in sync with the root styles/tokens.css.
    No component may hard-code a colour, size or spacing value; use these.
-   Contrast ratios in comments: see docs/05-colour.md.
+   Contrast ratios in comments: see docs/A05-colour-v3.md (v3 palette).
    Palette status: PROPOSED (Assumed). TODO(brand): client approval. */
 
 :root {
-  /* ---------- Colour: raw palette ---------- */
+  /* ---------- Colour: raw palette (docs/A05-colour-v3.md) ---------- */
   --c-ink: #0b1b2e;
   --c-navy: #14304f;
   --c-paper: #f7f4ee;
   --c-white: #ffffff;
   --c-muted: #4a5568;          /* 6.86:1 on paper */
   --c-muted-on-dark: #b8c2d0; /* 9.64:1 on ink */
-  --c-accent: #f26b21;         /* FILL ONLY. ink text = 5.70:1. White = 3.04 (FAILS) */
-  --c-accent-dark: #c2410c;    /* text/link on paper: 4.72:1 */
+  --c-accent: #d4a35a;         /* GOLD. Fill + gold text on ink/navy only.
+                                  ink on gold = 7.59:1 (AAA button).
+                                  gold on paper = 2.08:1 → NEVER as text on light. */
+  --c-accent-dark: #7a4e0f;    /* link/text on paper: 6.54:1 (AA) */
   --c-border-subtle: #d9d4c8;
   --c-border-strong: #757b85;  /* controls: 3.88:1 on paper */
   --c-focus: #1d4ed8;          /* 6.10:1 on paper */
@@ -34,17 +36,20 @@
   --link: var(--c-accent-dark);
   --btn-bg: var(--c-accent);
   --btn-text: var(--c-ink);
-  /* TODO(brand): verify ink (#0b1b2e) on hover (#ff7d3a) ≥4.5:1 before launch.
-     Computed at build time: #0b1b2e on #ff7d3a ≈ 5.52:1 (AA pass). Safe. */
-  --btn-bg-hover: #ff7d3a;
+  /* TODO(brand): gold palette assumed (A05). ink on hover gold #E0B574
+     = 9.11:1 (AAA). Re-check if the client changes the palette. */
+  --btn-bg-hover: #e0b574;
   --focus-ring: var(--c-focus);
   --focus-ring-on-dark: var(--c-accent);
   --border: var(--c-border-subtle);
   --border-control: var(--c-border-strong);
 
-  /* ---------- Typography ---------- */
-  --font-display: "Anton", "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
-  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* ---------- Typography (docs/A04-typography-v3.md) ----------
+     Two families only: serif small-caps display + one sans for body/UI.
+     Display face changed from Playfair Display SC to Cormorant SC —
+     Playfair lacks Ṣ/ṣ (Yoruba test string fails); see CHANGELOG.md. */
+  --font-display: "Cormorant SC", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
@@ -57,7 +62,7 @@
   --fs-caption: 0.8125rem;
 
   --lh-body: 1.6;
-  --lh-tight: 1.05;
+  --lh-tight: 1.08;      /* display line height (A04) */
   --lh-heading: 1.2;
   --measure: 68ch;
   --tracking-display: 0.01em;
