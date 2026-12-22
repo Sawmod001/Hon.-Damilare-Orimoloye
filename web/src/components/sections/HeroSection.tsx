@@ -1,71 +1,98 @@
 /**
- * HeroSection
- * Layout per docs/03:
- *   Mobile: photo (4:5) → caption → eyebrow → H1 → statement → buttons
- *   Desktop ≥1024: text (cols 1–6) | photo + scrim (cols 7–12), face in right third
+ * HeroSection — A25 hero spec (v4 interim) with A24 §2.1 copy.
  *
- * Never overlays text on the face. Dark scrim on left of desktop photo only.
- * Photo placeholder until client supplies original ≥2400px (docs/08).
- * Hero H1 options from docs/22 — marked DRAFT, client must approve.
+ * Layers (back to front): navy base + vignette → portrait (bottom-right,
+ * blended into the navy with a CSS mask — the supplied photo has a dark
+ * background, so no cut-out yet, A26 §3) → text block → press caption.
+ * Mobile: portrait first (4:5, fades to ink at the bottom), text below in
+ * normal flow — never text over the face (A25 breakpoints).
+ *
+ * INTERIM flag (A26): shown while siteSettings.heroImageStatus is not
+ * "final". The bundled image is 447px; the production build gate
+ * (scripts/hero-image-check.mjs) fails below 1200px unless ALLOW_TODO=1.
+ *
+ * Copy source: docs/A24-content-bible.md §2.1 (DRAFT, client to approve).
  */
 
 import Link from "next/link";
-import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./HeroSection.module.css";
 
 interface HeroSectionProps {
-  youthFormUrl?: string | undefined;
+  /** Resolved hero image: CMS siteSettings.heroImage when set, else the
+   *  bundled interim file (web/public/images/client-supplied/). */
+  heroImageSrc: string;
+  heroImageStatus?: "interim" | "final" | undefined;
 }
 
-export default function HeroSection({ youthFormUrl: _ }: HeroSectionProps) {
+export default function HeroSection({
+  heroImageSrc,
+  heroImageStatus = "interim",
+}: HeroSectionProps) {
+  const interim = heroImageStatus !== "final";
+
   return (
     <section className={styles.hero} aria-label="Introduction">
+      {interim && (
+        <p className={styles.interimFlag}>
+          INTERIM — low-resolution client portrait (447 px) while we wait for
+          the original 2400&nbsp;px file (A26).
+        </p>
+      )}
+
       <div className={`container ${styles.inner}`}>
-        {/* Text column */}
+        {/* Text column (cols 1–7 on desktop, vertically centred) */}
         <div className={styles.textCol}>
           <p className={`eyebrow ${styles.eyebrow}`}>
-            <TodoPlaceholder type="content" label="Current confirmed title (e.g. Youth Leader, APC Lagos State)" inline />
+            {/* Verified title (A24 §2.1, source S9). Government/party titles
+                that are unconfirmed render as TODO elsewhere. */}
+            Youth Leader · APC Lagos State
           </p>
 
-          {/*
-            H1 options (docs/22). Client to approve one — DRAFT.
-            Rendered at --fs-5 (hero only). Cormorant SC small caps (500).
-          */}
-          <h1 className={styles.heading}>
-            {/* DRAFT: client chooses between these options */}
-            Youth leader.<br />
-            Sports advocate.<br />
-            <span lang="en-NG">Lagos.</span>
-          </h1>
+          <h1 className={styles.heading}>Empowering Lagos Youth Through Sport and Service</h1>
+
           <p className={styles.lead}>
-            {/* DRAFT lead from docs/22 — awaiting client approval */}
-            Hon. Damilare Orimoloye works with young people and communities
-            across Lagos through sport, fitness and youth engagement.
+            From free monthly workouts to grassroots football, Damilare Orimoloye
+            turns energy into programmes young Lagosians can join.
           </p>
 
           <div className={styles.actions}>
-            <Link href="/get-involved" className="btn">
-              Get involved
+            <Link href="/get-involved/youth" className="btn">
+              Join the movement
             </Link>
             <Link href="/about" className={`btn btn--secondary ${styles.secondaryBtn}`}>
-              About
+              Meet Damilare
             </Link>
           </div>
         </div>
 
-        {/* Photo column — photo first on mobile (order: -1 via CSS) */}
-        <figure className={styles.photoCol} role="img" aria-label="Photo of Hon. Damilare Orimoloye">
-          <div className={styles.photoWrapper}>
-            <div className={styles.scrim} aria-hidden="true" />
-            <PhotoPlaceholder
-              label="Hero portrait of Hon. Damilare Orimoloye (original ≥2400px, see docs/21)"
-              aspectRatio="4 / 5"
-              className={styles.photo}
+        {/* Portrait column — first on mobile (order: -1 via CSS) */}
+        <figure className={styles.photoCol}>
+          <div className={styles.photoFrame}>
+            {/*
+              Plain <img>, not next/image: the CSP style-src is nonce-only
+              (src/lib/security/cspNonce.ts) and next/image's `fill` mode
+              injects a style attribute, which the browser blocks. The
+              optimizer is not needed here — the bundled file is 17 KB, and
+              the CMS swap path builds a resized WebP URL on cdn.sanity.io.
+            */}
+            <img
+              src={heroImageSrc}
+              alt="Damilare Orimoloye, Youth Leader, APC Lagos State, in a studio portrait"
+              width={447}
+              height={447}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className={styles.portrait}
             />
           </div>
-          <figcaption className="caption">
-            <TodoPlaceholder type="content" label="Caption: PLACE · EVENT · MONTH YEAR" inline />
+          <figcaption className={styles.caption}>
+            <TodoPlaceholder
+              type="content"
+              label="Caption: PLACE · EVENT · MONTH YEAR (photo provenance unconfirmed, A26)"
+              inline
+            />
           </figcaption>
         </figure>
       </div>
