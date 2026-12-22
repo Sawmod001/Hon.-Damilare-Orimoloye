@@ -1,0 +1,126 @@
+/* PURPOSE: About page (A24 §3) — header, story blocks, sourced timeline. */
+
+.header {
+  max-width: var(--measure);
+  margin-bottom: var(--sp-7);
+}
+
+.intro {
+  font-size: var(--fs-2);
+  line-height: var(--lh-body);
+  margin: 0 0 var(--sp-5);
+}
+
+.credentials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+}
+
+.credential {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-pill);
+  padding: var(--sp-1) var(--sp-3);
+  font-weight: 600;
+}
+
+.block {
+  max-width: var(--measure);
+  padding-block: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-3);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--sp-4);
+}
+
+.subTitle {
+  font-family: var(--font-ui);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+
+.draft {
+  color: var(--text-muted);
+}
+
+/* ── Timeline ────────────────────────────────────────────────────────── */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-1);
+}
+
+@media (min-width: 768px) {
+  .item {
+    grid-template-columns: 11rem 1fr;
+    gap: var(--sp-4);
+  }
+}
+
+.date {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--c-accent-dark); /* dark gold on paper = 6.54:1 */
+  padding-top: 2px;
+}
+
+.entry {
+  border-left: 2px solid var(--border);
+  padding-left: var(--sp-4);
+}
+
+.text {
+  margin: 0 0 var(--sp-1);
+}
+
+.sources {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* ── Closing CTA ─────────────────────────────────────────────────────── */
+.cta {
+  max-width: var(--measure);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+.ctaText {
+  font-family: var(--font-display);
+  font-size: var(--fs-3);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--sp-4);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+}

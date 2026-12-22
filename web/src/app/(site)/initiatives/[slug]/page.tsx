@@ -1,26 +1,57 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllInitiatives, getInitiativeBySlug } from "@/lib/sanity/queries";
+import {
+  FALLBACK_INITIATIVES,
+  getFallbackInitiative,
+} from "@/lib/initiative-fallback";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./page.module.css";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
+/**
+ * Client-supplied flag football photo (A24 §5.2, A26).
+ * Byte-identical copy of assets/client-supplied/sport-pic-flag-football.jpg
+ * (SHA-256 verified); logged in data/image-licences-addendum.csv.
+ * Plain <img>: next/image's inline style is blocked by the nonce-only CSP.
+ */
+const FLAG_FOOTBALL_PHOTO = {
+  src: "/images/client-supplied/sport-pic-flag-football.jpg",
+  width: 646,
+  height: 473,
+  alt: "Damilare Orimoloye holding a football at a flag football event",
+};
+
 export async function generateStaticParams() {
   const initiatives = await getAllInitiatives();
-  if (initiatives.length === 0 && process.env.ALLOW_TODO === "1") return [{ slug: "todo-placeholder" }];
+  if (initiatives.length === 0) {
+    return FALLBACK_INITIATIVES.map((i) => ({ slug: i.slug }));
+  }
   return initiatives.map((i) => ({ slug: i.slug.current }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const initiative = await getInitiativeBySlug(slug);
-  if (!initiative) return {};
+  if (initiative) {
+    return {
+      title: initiative.seoTitle ?? initiative.title,
+      description: initiative.seoDescription ?? initiative.summary,
+      alternates: { canonical: `/initiatives/${slug}` },
+    };
+  }
+  // Static fallback (A24 §5, §11) — absolute: the titles already contain
+  // the full format the content bible specifies.
+  const fallback = getFallbackInitiative(slug);
+  if (!fallback) return {};
   return {
-    title: initiative.seoTitle ?? initiative.title,
-    description: initiative.seoDescription ?? initiative.summary,
+    title: { absolute: fallback.seoTitle },
+    description: fallback.seoDescription,
     alternates: { canonical: `/initiatives/${slug}` },
   };
 }
@@ -28,7 +59,93 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function InitiativeDetailPage({ params }: Props) {
   const { slug } = await params;
   const initiative = await getInitiativeBySlug(slug);
-  if (!initiative) notFound();
+
+  if (!initiative) {
+    const fallback = getFallbackInitiative(slug);
+    if (!fallback) notFound();
+
+    const isFlagFootball = fallback.slug === "flag-football";
+
+    return (
+      <article className="section">
+        <div className="container">
+          <header className={styles.header}>
+            <p className="eyebrow">{fallback.category}</p>
+            <h1 className={styles.heading}>{fallback.title}</h1>
+            <p className={styles.summary}>{fallback.summary}</p>
+          </header>
+
+          {isFlagFootball ? (
+            <figure className={styles.photo}>
+              <img
+                src={FLAG_FOOTBALL_PHOTO.src}
+                alt={FLAG_FOOTBALL_PHOTO.alt}
+                width={FLAG_FOOTBALL_PHOTO.width}
+                height={FLAG_FOOTBALL_PHOTO.height}
+                loading="lazy"
+                decoding="async"
+                className={styles.photoImg}
+              />
+              <figcaption className="caption">
+                <TodoPlaceholder
+                  type="content"
+                  label="Caption: PLACE · EVENT · MONTH YEAR (event details and people in frame unconfirmed)"
+                  inline
+                />
+              </figcaption>
+            </figure>
+          ) : (
+            <div className={styles.coverImage}>
+              <PhotoPlaceholder
+                label={`Initiative photo: ${fallback.title}`}
+                aspectRatio="16 / 9"
+              />
+            </div>
+          )}
+
+          <div className={styles.body}>
+            {fallback.body.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+            {fallback.slug === "keep-fit-lagos" && (
+              <p>
+                Turn up, wear comfortable clothes, bring water.{" "}
+                <TodoPlaceholder
+                  type="content"
+                  label="Next date, time and venue"
+                  inline
+                />
+              </p>
+            )}
+            {fallback.todo && (
+              <TodoPlaceholder type="content" label={fallback.todo} />
+            )}
+          </div>
+
+          <p className={styles.sources}>
+            Sources:{" "}
+            {fallback.sources.map((s, i) => (
+              <span key={s.id}>
+                {i > 0 && ", "}
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.id}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </span>
+            ))}
+          </p>
+
+          {fallback.slug === "keep-fit-lagos" && (
+            <div className={styles.cta}>
+              <Link href="/events" className="btn">
+                Come to the next session
+              </Link>
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="section">
