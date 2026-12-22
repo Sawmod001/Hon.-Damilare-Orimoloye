@@ -11,6 +11,15 @@ import { client as sanityClient } from "./client";
 // of one full HTTP dump per query.
 let cmsUnavailableLogged = false;
 
+// Circuit breaker (Phase 4): probing a missing/unreachable CMS costs one
+// network round trip per request (~1 s from this network), which dominated
+// TTFB in Lighthouse. After a failure, skip further probes for 5 minutes and
+// go straight to the designed empty states — one request per window pays the
+// probe instead of every request. A successful response resets the breaker,
+// so a CMS created later is picked up without a restart.
+const CMS_PROBE_COOLDOWN_MS = 5 * 60_000;
+let cmsProbeAllowedAt = 0;
+
 const client = {
   ...sanityClient,
   async fetch(
@@ -18,14 +27,19 @@ const client = {
     params: Record<string, unknown> = {},
     options?: unknown
   ) {
+    // CMS known-unavailable: return the empty state without a network call.
+    if (Date.now() < cmsProbeAllowedAt) return null;
     try {
       const fetch = (sanityClient.fetch as unknown as (
         query: string,
         params: Record<string, unknown>,
         options?: unknown
       ) => Promise<any>).bind(sanityClient);
-      return await fetch(query, params, options);
+      const result = await fetch(query, params, options);
+      cmsProbeAllowedAt = 0; // CMS answered — allow future probes
+      return result;
     } catch (error) {
+      cmsProbeAllowedAt = Date.now() + CMS_PROBE_COOLDOWN_MS;
       // One short line, once per process: a missing/unreachable CMS must not
       // flood the build or request log with full HTTP response dumps.
       if (!cmsUnavailableLogged) {
