@@ -32,6 +32,9 @@ export default async function EventsPage() {
           </Link>
           {event.venue && <p className={styles.venue}>{event.venue}</p>}
           {event.summary && <p className={styles.summary}>{event.summary}</p>}
+          <Link href={`/events/${event.slug.current}`} className={styles.detailsLink}>
+            Details and RSVP
+          </Link>
         </div>
       </article>
     );
@@ -43,12 +46,13 @@ export default async function EventsPage() {
         <header className={styles.header}>
           <p className="eyebrow">Events</p>
           <h1 className={styles.heading}>Events</h1>
+          <p className={styles.intro}>Join a session, a match or a meeting.</p>
         </header>
 
         <section aria-labelledby="upcoming-events-heading">
           <h2 id="upcoming-events-heading" className={styles.sectionTitle}>Upcoming</h2>
           {upcoming.length === 0 ? (
-            <p className="muted">No upcoming events right now. See past events below.</p>
+            <p className="muted">No upcoming events right now. See what happened before.</p>
           ) : (
             <ul role="list" className={styles.list}>
               {upcoming.map((e) => (
