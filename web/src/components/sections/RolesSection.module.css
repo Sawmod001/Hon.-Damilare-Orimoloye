@@ -4,7 +4,23 @@
 }
 
 .eyebrow {
-  margin-bottom: var(--sp-5);
+  margin-bottom: var(--sp-2);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-3);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--sp-5);
+}
+
+.note {
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  max-width: var(--measure);
 }
 
 .list {

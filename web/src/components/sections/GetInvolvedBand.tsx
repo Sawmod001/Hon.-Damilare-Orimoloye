@@ -1,7 +1,7 @@
 /**
- * GetInvolvedBand — ink background, accent button, privacy line.
- * Primary CTA of the site. Opens Google Form in new tab when URL is set.
- * Shows TODO placeholder button when URL is not yet configured.
+ * GetInvolvedBand — A24 §2.11 "Be part of it": ink background, accent
+ * button, A24 privacy line. Primary CTA of the site. Opens Google Form in
+ * new tab when URL is set; TODO button when the URL is not configured.
  */
 
 import Link from "next/link";
@@ -19,10 +19,11 @@ export default function GetInvolvedBand({ youthFormUrl }: GetInvolvedBandProps) 
           <div className={styles.text}>
             <p className={`eyebrow ${styles.eyebrow}`}>Get involved</p>
             <h2 id="get-involved-band-heading" className={styles.heading}>
-              Take part
+              Be part of it
             </h2>
             <p className={styles.body}>
-              Register your interest as a young person, or volunteer your time and skills.
+              Join a session, play a sport, lend your skills or just stay in
+              the loop. There is a place for you.
             </p>
           </div>
 
@@ -34,12 +35,12 @@ export default function GetInvolvedBand({ youthFormUrl }: GetInvolvedBandProps) 
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Register on Google Forms{" "}
+                Register as a young person{" "}
                 <span className="visually-hidden">(opens in a new tab)</span>
               </a>
             ) : (
-              <Link href="/get-involved" className="btn">
-                How to get involved
+              <Link href="/get-involved/youth" className="btn">
+                Register as a young person
               </Link>
             )}
             <Link href="/get-involved/volunteer" className={`btn btn--secondary ${styles.secondaryBtn}`}>
@@ -48,8 +49,7 @@ export default function GetInvolvedBand({ youthFormUrl }: GetInvolvedBandProps) 
           </div>
 
           <p className={styles.privacy}>
-            Your information goes directly to Hon. Orimoloye&apos;s office via Google Forms and is
-            not stored on this site.{" "}
+            We only ask for what we need.{" "}
             <Link href="/privacy" className={styles.privacyLink}>
               Privacy notice
             </Link>

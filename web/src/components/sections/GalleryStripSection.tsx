@@ -1,7 +1,7 @@
 /**
- * GalleryStripSection — 6 photos in a responsive grid (no auto-scroll).
- * Each photo links to the album page. Captions are press-style.
- * Empty state: section hidden if no approved photos yet.
+ * GalleryStripSection — A24 §2.10 photo strip.
+ * Hidden until at least 6 real photos exist (A24 §2.10, A26: only 1 event
+ * photo exists today). Captions are press-style PLACE · EVENT · MONTH YEAR.
  */
 
 import Link from "next/link";
@@ -14,7 +14,8 @@ interface GalleryStripSectionProps {
 }
 
 export default function GalleryStripSection({ photos }: GalleryStripSectionProps) {
-  if (photos.length === 0) return null;
+  // A24 §2.10: hidden until ≥6 real photos exist.
+  if (photos.length < 6) return null;
 
   return (
     <section className={`section ${styles.section}`} aria-labelledby="gallery-strip-heading">
@@ -23,7 +24,7 @@ export default function GalleryStripSection({ photos }: GalleryStripSectionProps
           <div>
             <p className="eyebrow">Gallery</p>
             <h2 id="gallery-strip-heading" className={styles.heading}>
-              In pictures
+              Lagos, in motion
             </h2>
           </div>
           <Link href="/gallery" className={styles.allLink}>
