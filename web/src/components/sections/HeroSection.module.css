@@ -38,10 +38,9 @@
 .heading {
   font-family: var(--font-display);
   font-size: var(--fs-5);
-  font-weight: 400;
+  font-weight: 500; /* A04 display weight */
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
   margin: 0;
   /* Max 3 lines on mobile (docs/04) */
 }
