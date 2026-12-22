@@ -74,6 +74,8 @@ export const SiteSettingsSchema = z.object({
     .optional(),
   contactEmail: z.string().optional(),
   defaultOgImage: SanityImageSchema.optional(),
+  heroImage: SanityImageSchema.optional(),
+  heroImageStatus: z.enum(["interim", "final"]).optional(),
   youthFormUrl: z.string().url().optional(),
   volunteerFormUrl: z.string().url().optional(),
   eventFormUrl: z.string().url().optional(),
@@ -85,7 +87,8 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
   const data = await client.fetch(
     `*[_type == "siteSettings"][0]{
       _id, siteName, roles, socialLinks, contactEmail,
-      defaultOgImage, youthFormUrl, volunteerFormUrl, eventFormUrl
+      defaultOgImage, heroImage, heroImageStatus,
+      youthFormUrl, volunteerFormUrl, eventFormUrl
     }`,
     {},
     { next: { tags: ["siteSettings"] } }

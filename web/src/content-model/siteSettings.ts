@@ -45,6 +45,30 @@ export default defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "heroImage",
+      title: "Hero portrait (A26)",
+      type: "image",
+      options: { hotspot: true },
+      description:
+        "Swap path for the hero photo: upload the original (2400px+ on the " +
+        "long side) and it replaces the bundled interim image in one step. " +
+        "Production builds fail below 1200px wide (scripts/hero-image-check.mjs).",
+    }),
+    defineField({
+      name: "heroImageStatus",
+      title: "Hero image status",
+      type: "string",
+      options: {
+        list: [
+          { title: "Interim (low-res, INTERIM flag shows)", value: "interim" },
+          { title: "Final (original supplied, flag hides)", value: "final" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "interim",
+      description: "A26: the INTERIM flag shows until this is set to final.",
+    }),
+    defineField({
       name: "youthFormUrl",
       title: "Youth registration Google Form URL",
       type: "url",
