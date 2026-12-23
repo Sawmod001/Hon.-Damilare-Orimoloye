@@ -28,7 +28,9 @@ import {
   getVisionPriorities,
 } from "@/lib/sanity/queries";
 import { urlFor } from "@/lib/sanity/image";
+import { personJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 
+import JsonLd from "@/components/ui/JsonLd";
 import HeroSection from "@/components/sections/HeroSection";
 import MethodStripSection from "@/components/sections/MethodStripSection";
 import AboutPreviewSection from "@/components/sections/AboutPreviewSection";
@@ -93,6 +95,10 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* docs/09 — WebSite + Person, one block per entity so each @type is
+          directly addressable. No PotentialAction: the site has no search. */}
+      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={personJsonLd()} />
       <HeroSection
         heroImageSrc={heroImageSrc}
         heroImageStatus={siteSettings?.heroImageStatus}

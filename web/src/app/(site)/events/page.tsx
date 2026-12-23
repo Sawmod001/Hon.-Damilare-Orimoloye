@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllEvents } from "@/lib/sanity/queries";
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default async function EventsPage() {
 
   return (
     <div className="section">
+      <Breadcrumbs path="/events" name="Events" />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Events</p>

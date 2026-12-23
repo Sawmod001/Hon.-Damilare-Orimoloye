@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllInitiatives } from "@/lib/sanity/queries";
 import { FALLBACK_INITIATIVES } from "@/lib/initiative-fallback";
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import styles from "./page.module.css";
 
@@ -27,6 +28,7 @@ export default async function InitiativesPage() {
 
   return (
     <div className="section">
+      <Breadcrumbs path="/initiatives" name="Initiatives" />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Programmes</p>

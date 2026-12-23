@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllEvents, getEventBySlug } from "@/lib/sanity/queries";
+import { eventJsonLd } from "@/lib/seo/jsonld";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import JsonLd from "@/components/ui/JsonLd";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import styles from "./page.module.css";
 
@@ -32,6 +35,20 @@ export default async function EventDetailPage({ params }: Props) {
 
   return (
     <article className="section">
+      <Breadcrumbs path={`/events/${slug}`} name={event.title} />
+      {/* docs/09 — Event; startDate normalised to ISO 8601 with +01:00
+          (Africa/Lagos) by eventJsonLd. */}
+      <JsonLd
+        data={eventJsonLd({
+          title: event.title,
+          slug,
+          startDate: event.startDate,
+          endDate: event.endDate,
+          venue: event.venue,
+          address: event.address,
+          summary: event.summary,
+        })}
+      />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">{isPast ? "Past event" : "Upcoming event"}</p>

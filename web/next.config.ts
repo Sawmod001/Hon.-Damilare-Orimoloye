@@ -58,6 +58,14 @@ const nextConfig: NextConfig = {
             key: "X-DNS-Prefetch-Control",
             value: "on",
           },
+          // HSTS also lives in src/proxy.ts (which skips robots.txt and
+          // sitemap.xml), so setting it here too puts the header on EVERY
+          // response — docs/DEPLOY.md "set for every response". Browsers
+          // ignore HSTS over plain http, so localhost is unaffected.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
         ],
       },
       // Immutable cache for hashed static assets

@@ -56,3 +56,12 @@ Both roles shown but separated; no party/State marks; no donations; no manifesto
 | 36 | Sanity project ID, dataset, and account setup (client owns the account) | tech | Phase 4 |
 | 37 | Google Form URLs for youth, volunteer, and event RSVP — supply via env vars or CMS siteSettings | content | Get Involved pages |
 | 38 | Confirm Next.js 16 Cache Components API is compatible with how next-sanity 13.5.5 uses revalidatePath/revalidateTag | tech | Phase 4 |
+
+## Added during Phase 5 — launch readiness (23 December 2026)
+
+| # | Item | Tag | Working assumption now | Blocks |
+|---|---|---|---|---|
+| 39 | Open Graph / Twitter card image (approved 1200×630) per page type (docs/09) | brand | Not set — no approved artwork exists; `metadata.openGraph.images` deliberately omitted rather than pointing at the interim portrait | Social share cards at launch |
+| 40 | Real news covers so `Article.image` can be emitted (docs/09) | content | Omitted from JSON-LD until the CMS has real covers (item 3/29); placeholder covers would be a misleading structured-data claim | Rich Article results |
+| 41 | Run Google Rich Results Test + Schema Markup Validator on the live URLs (HANDOFF Phase 5 "before marking Phase 5 done") | tech | Cannot run pre-launch: both need a public URL. Local substitute in place: `unit/seo.spec.ts` (builders) + `e2e/seo.spec.ts` (payload in served HTML), both green | Launch checklist |
+| 42 | ~~Resolve `pnpm audit --prod` findings~~ **RESOLVED 23 Dec 2026**: 10 vulnerabilities (4 high, 6 moderate) — `js-yaml`, `smol-toml`, `minimatch`, all under `sanity > @sanity/cli` (dev/CLI toolchain), none in the served runtime (`next`, `react`, `@sanity/client`, `next-sanity`, `zod`) | tech | Fixed with scoped `pnpm.overrides` in `web/package.json` (`@vercel/frameworks>js-yaml` 3.15.2, `@vercel/frameworks>smol-toml` 1.9.1, `@oclif/core>minimatch` 11.0.10) — user-approved per AGENTS rule 9; scoped selectors so the clean `js-yaml 5.6.1` under `@lhci/cli` is untouched. `pnpm audit --prod` now reports **0 vulnerabilities** | Closed |

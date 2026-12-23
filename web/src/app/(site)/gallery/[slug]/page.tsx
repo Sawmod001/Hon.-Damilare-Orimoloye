@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllAlbums, getAlbumBySlug } from "@/lib/sanity/queries";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import styles from "./page.module.css";
 
@@ -29,6 +30,7 @@ export default async function AlbumDetailPage({ params }: Props) {
 
   return (
     <div className="section">
+      <Breadcrumbs path={`/gallery/${slug}`} name={album.title} />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Gallery</p>

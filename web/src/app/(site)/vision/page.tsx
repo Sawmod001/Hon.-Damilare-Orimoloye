@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./page.module.css";
 
@@ -47,6 +48,7 @@ const PRIORITIES = [
 export default function VisionPage() {
   return (
     <article className="section">
+      <Breadcrumbs path="/vision" name="Vision" />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Vision</p>

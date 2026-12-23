@@ -6,6 +6,7 @@ import {
   FALLBACK_INITIATIVES,
   getFallbackInitiative,
 } from "@/lib/initiative-fallback";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./page.module.css";
@@ -68,6 +69,10 @@ export default async function InitiativeDetailPage({ params }: Props) {
 
     return (
       <article className="section">
+        <Breadcrumbs
+          path={`/initiatives/${fallback.slug}`}
+          name={fallback.title}
+        />
         <div className="container">
           <header className={styles.header}>
             <p className="eyebrow">{fallback.category}</p>
@@ -149,6 +154,10 @@ export default async function InitiativeDetailPage({ params }: Props) {
 
   return (
     <article className="section">
+      <Breadcrumbs
+        path={`/initiatives/${slug}`}
+        name={initiative.title}
+      />
       <div className="container">
         <header className={styles.header}>
           {initiative.category && (

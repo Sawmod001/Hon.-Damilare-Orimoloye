@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import JsonLd from "@/components/ui/JsonLd";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { personJsonLd } from "@/lib/seo/jsonld";
 import styles from "./page.module.css";
 
 /**
@@ -91,6 +94,10 @@ const JOURNEY: JourneyItem[] = [
 export default function AboutPage() {
   return (
     <article className="section">
+      <Breadcrumbs path="/about" name="About" />
+      {/* docs/09 — Person on /about. sameAs stays empty until the client
+          confirms official accounts (docs/14 item 6). */}
+      <JsonLd data={personJsonLd()} />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">About</p>

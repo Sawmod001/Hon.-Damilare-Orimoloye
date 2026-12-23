@@ -120,6 +120,8 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
 
 export const PostCardSchema = z.object({
   _id: z.string(),
+  /** Document modification time — feeds Article `dateModified` (docs/09). */
+  _updatedAt: z.string().optional(),
   title: z.string(),
   slug: SlugSchema,
   publishedAt: z.string(),
@@ -143,7 +145,7 @@ export type Post = z.infer<typeof PostSchema>;
 export async function getLatestPosts(limit = 3): Promise<PostCard[]> {
   const data = await client.fetch(
     `*[_type == "post" && status == "published"] | order(publishedAt desc) [0...$limit] {
-      _id, title, slug, publishedAt, category, summary, coverImage
+      _id, _updatedAt, title, slug, publishedAt, category, summary, coverImage
     }`,
     { limit: limit - 1 },
     { next: { tags: ["post"] } }
@@ -154,7 +156,7 @@ export async function getLatestPosts(limit = 3): Promise<PostCard[]> {
 export async function getAllPosts(): Promise<PostCard[]> {
   const data = await client.fetch(
     `*[_type == "post" && status == "published"] | order(publishedAt desc) {
-      _id, title, slug, publishedAt, category, summary, coverImage
+      _id, _updatedAt, title, slug, publishedAt, category, summary, coverImage
     }`,
     {},
     { next: { tags: ["post"] } }
@@ -165,7 +167,7 @@ export async function getAllPosts(): Promise<PostCard[]> {
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   const data = await client.fetch(
     `*[_type == "post" && slug.current == $slug && status == "published"][0] {
-      _id, title, slug, publishedAt, category, summary, coverImage,
+      _id, _updatedAt, title, slug, publishedAt, category, summary, coverImage,
       body, relatedEvent->{ slug }, relatedInitiative->{ slug },
       seoTitle, seoDescription
     }`,
