@@ -1,5 +1,7 @@
 # DESIGN.md
 
+> See docs/A00-DESIGN-v3.md for the current direction (navy + gold, serif small-caps display). This file keeps the earlier direction for rationale.
+
 Purpose: the whole design direction on one page. Details are in docs/03-08; values in styles/tokens.css. Status: proposed (Assumed), pending client approval.
 
 ## Direction: "Institutional clarity with sports energy"

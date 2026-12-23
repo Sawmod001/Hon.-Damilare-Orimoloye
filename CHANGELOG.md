@@ -105,7 +105,46 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 - Zod 4.6.7 TypeScript 7.0.2 compatibility (may need downgrade to Zod 3.24.x — verify at install)
 - ESLint 10 + eslint-config-next peer dependency compatibility (verify at install)
 
+### Phase 1b — 22 December 2026 — Hardening (Row 1 quality fixes)
+- Migrated `src/middleware.ts` to `src/proxy.ts` (Next 16 deprecation) and published the CSP on the REQUEST headers so Next stamps the per-request nonce on inline scripts; previously hydration was blocked in production. Root layout now opts into dynamic rendering with `connection()` (required for nonce CSP).
+- Fixed the two CSP `style-src` console errors: `PhotoPlaceholder` inline `style="aspect-ratio"` replaced with CSS classes (prop narrowed to `16 / 9` | `4 / 3` | `4 / 5`).
+- a11y: wordmark accessible name now contains the visible text "D. Orimoloye" (hint is visually hidden); `.todo` chip paints opaque white → 6.57:1 on paper and navy.
+- Added placeholder `src/app/icon.svg` (TODO(brand)) — no more favicon 404.
+- CMS-unavailable log spam reduced to one short line per process; audit scripts consolidated; `no-console` off for `scripts/**` only.
+- Checks run: typecheck 0, lint 0, build 0, `hydration-check` (nonce CSP, menu, focus return) with zero console errors, **e2e 78/78** (baseline was 58 failed/20 passed).
+
+### Phase 2 — 22 December 2026 — Design v3: navy+gold colour and typography
+
+**A05 colour (docs/A05-colour-v3.md):** `--c-accent` #f26b21 → **#D4A35A (gold)**, `--c-accent-dark` → **#7A4E0F**, `--btn-bg-hover` → **#E0B574** (ink on it = 9.11:1). Ratios from A05 recorded in token comments (ink on gold 7.59 AAA button; gold on paper 2.08 FAILS → never gold text on light). Applied in `web/src/styles/tokens.css` and synced to root `styles/tokens.css`.
+
+**A04 typography (docs/A04-typography-v3.md):** two families only; `--lh-tight` 1.05 → 1.08 (display line height).
+
+**Font face change — Playfair Display SC → Cormorant SC (A04 first coding task, verification):**
+- **Playfair Display SC fails the Yoruba test string**: its woff2 files do not contain **Ṣ/ṣ (U+1E62/U+1E63)** even though Google's unicode-range claims U+1E00–1E9F. Verified by parsing the built woff2 `cmap` tables directly (`scripts/cmap-check.mjs`) and by pixel-comparison in Chrome (`scripts/glyph-coverage.mjs`): the browser silently fell back to Georgia for that glyph — which A04 forbids ("never mix a system font for single characters"). Playfair Display (base) has the same gap and no `smcp` feature.
+- Tested all A04 candidates + two extras with `scripts/font-candidate-test.mjs` (downloads real woff2 from Google Fonts, unions cmap coverage, scans GSUB for `smcp`):
+
+| Face | Yoruba test | Small caps | Verdict |
+|---|---|---|---|
+| Playfair Display SC (primary) | MISSING U+1E62/U+1E63 | SC by design | fails Yoruba |
+| Playfair Display | MISSING U+1E62/U+1E63 | none | fails both |
+| Cormorant Garamond (A04 alt) | PASS | none | no small caps |
+| **Cormorant SC** | **PASS** | **SC by design** | **chosen** |
+| DM Serif Display (A04 alt) | MISSING 6 codepoints | none | fails both |
+| Fraunces (A04 alt) | PASS | none | no small caps |
+| EB Garamond (extra) | PASS | none (131 KB) | no small caps |
+
+- Cormorant is listed in A04 as an alternative; Cormorant SC is its small-caps sibling. Display weight **500** (A04: display 500/600) — headings that previously relied on 400 or the UA bold default now set `font-weight: 500` explicitly (no faux bold).
+- **Licences verified** from the google/fonts repo OFL.txt: Cormorant SC (Catharsis Fonts) **SIL OFL 1.1**; Public Sans (USWDS) **SIL OFL 1.1**.
+- **Budget (A04 ≤4 faces, <100 KB):** 4 faces ✓ (Cormorant SC 500 + Public Sans 400/600/700). On disk: **11 subset woff2 = 145.0 KB** (Google serves cyrillic/vietnamese subsets too; browsers fetch by unicode-range). Preloaded first paint: **4 files ≈ 63.9 KB** (display latin+latin-ext, body latin+latin-ext). On-disk total exceeds the 100 KB note — recorded honestly; runtime fetch is within budget.
+- Display headings no longer `text-transform: uppercase` (17 rules): lowercase renders as true small caps. Eyebrows/labels/dates keep uppercase (Public Sans 600, tracked) per A04.
+
+**Checks run:** typecheck 0 · lint 0 · build 0 · `design-v3-check.mjs` (fonts loaded, small caps h==x==0.746 of cap height, Yoruba coverage in both faces, gold button rgb(212,163,90)/ink, zero console errors) · `glyph-coverage.mjs` pixel test PASS for every Yoruba glyph in both families (lone combining mark U+0300 is a harness limitation — covered per cmap) · **e2e 78/78**. Screenshots: `web/test-results/design-v3-{390,1440,yoruba-display}.png` (note: `pnpm run e2e` wipes `test-results/`, regenerate after).
+
+**Could not verify:** client approval of the Cormorant look vs the reference screenshot (palette/fonts remain Assumed — TODO(brand)); real-device Yoruba rendering; Lighthouse (hardening phase).
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
 | 20 Dec 2026 | 1 (Scaffold) | see table above | files created, structure verified | npm install, build, lint, typecheck, e2e |
+| 22 Dec 2026 | 1b (Hardening) | no new deps | typecheck, lint, build, hydration check, e2e 78/78 | Lighthouse, full axe sweep |
+| 22 Dec 2026 | 2 (Design v3) | Cormorant SC 500, Public Sans 400/600/700 (SIL OFL 1.1) | typecheck, lint, build, design-v3 + glyph-coverage checks, e2e 78/78 | client design approval, Lighthouse, real devices |

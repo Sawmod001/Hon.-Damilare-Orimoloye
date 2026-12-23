@@ -10,8 +10,8 @@
   --c-white: #ffffff;
   --c-muted: #4a5568;        /* secondary text on light: 6.86:1 on paper */
   --c-muted-on-dark: #b8c2d0;/* secondary text on ink: 9.64:1 */
-  --c-accent: #f26b21;       /* FILL ONLY. ink text on it = 5.70:1. White on it = 3.04:1 (FAILS, never use) */
-  --c-accent-dark: #c2410c;  /* usable as text/link on paper: 4.72:1 */
+  --c-accent: #d4a35a;       /* GOLD fill + gold text on dark only. ink on gold = 7.59:1. Gold on paper = 2.08:1 (FAILS, never as text) */
+  --c-accent-dark: #7a4e0f;  /* link/text on paper: 6.54:1 */
   --c-border-subtle: #d9d4c8;/* decorative dividers only; not for input outlines */
   --c-border-strong: #757b85;/* input/control outlines: 3.88:1 on paper (needs >=3) */
   --c-focus: #1d4ed8;        /* focus ring on light: 6.10:1 on paper */
@@ -30,7 +30,7 @@
   --link: var(--c-accent-dark);
   --btn-bg: var(--c-accent);
   --btn-text: var(--c-ink);
-  --btn-bg-hover: #ff7d3a;   /* TODO(brand): verify ink-on-hover contrast if changed */
+  --btn-bg-hover: #e0b574;   /* ink on hover gold = 9.11:1 */
   --focus-ring: var(--c-focus);
   --focus-ring-on-dark: var(--c-accent);
   --border: var(--c-border-subtle);
@@ -38,8 +38,8 @@
 
   /* ---------- Typography ---------- */
   /* TODO(tech): confirm final families + licences, self-host WOFF2 (see docs/04-typography.md). Fallbacks are system stacks. */
-  --font-display: "Anton", "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
-  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant SC", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);      /* body 16-18px */
@@ -52,7 +52,7 @@
   --fs-caption: 0.8125rem;
 
   --lh-body: 1.6;
-  --lh-tight: 1.05;           /* display face only */
+  --lh-tight: 1.08;           /* display face only (A04) */
   --lh-heading: 1.2;
   --measure: 68ch;            /* 60-75 chars */
   --tracking-display: 0.01em;

@@ -30,7 +30,7 @@ export default function HeroSection({ youthFormUrl: _ }: HeroSectionProps) {
 
           {/*
             H1 options (docs/22). Client to approve one — DRAFT.
-            Rendered at --fs-5 (hero only). Anton uppercase.
+            Rendered at --fs-5 (hero only). Cormorant SC small caps (500).
           */}
           <h1 className={styles.heading}>
             {/* DRAFT: client chooses between these options */}
