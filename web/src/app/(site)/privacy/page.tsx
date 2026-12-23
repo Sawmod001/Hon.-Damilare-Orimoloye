@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <article className="section">
+      <Breadcrumbs path="/privacy" name="Privacy notice" />
       <div className="container prose">
         <h1>Privacy notice</h1>
         <TodoPlaceholder

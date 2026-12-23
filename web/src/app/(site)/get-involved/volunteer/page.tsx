@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import RegistrationIntro from "@/components/ui/RegistrationIntro";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 
@@ -29,6 +30,7 @@ export default function VolunteerPage() {
 
   return (
     <div className="section">
+      <Breadcrumbs path="/get-involved/volunteer" name="Volunteer" />
       <div className="container">
         <RegistrationIntro
           heading="Lend your hands"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/sanity/queries";
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import styles from "./page.module.css";
 
@@ -15,6 +16,7 @@ export default async function NewsPage() {
 
   return (
     <div className="section">
+      <Breadcrumbs path="/news" name="News" />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">News</p>

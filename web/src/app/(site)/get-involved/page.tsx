@@ -5,6 +5,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ const WAYS = [
 export default function GetInvolvedPage() {
   return (
     <div className="section">
+      <Breadcrumbs path="/get-involved" name="Get involved" />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Participation</p>

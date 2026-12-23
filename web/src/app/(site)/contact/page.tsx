@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./page.module.css";
 
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="section">
+      <Breadcrumbs path="/contact" name="Contact" />
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Contact</p>

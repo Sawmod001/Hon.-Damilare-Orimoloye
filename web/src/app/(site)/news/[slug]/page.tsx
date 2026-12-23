@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug } from "@/lib/sanity/queries";
+import { urlFor } from "@/lib/sanity/image";
+import { articleJsonLd } from "@/lib/seo/jsonld";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import JsonLd from "@/components/ui/JsonLd";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import styles from "./page.module.css";
 
@@ -30,6 +34,20 @@ export default async function NewsPostPage({ params }: Props) {
 
   return (
     <article className="section">
+      <Breadcrumbs path={`/news/${slug}`} name={post.title} />
+      {/* docs/09 — Article on /news/[slug]. `image` is omitted until the CMS
+          has a real cover; the page ships placeholder covers (docs/14 item 3). */}
+      <JsonLd
+        data={articleJsonLd({
+          title: post.title,
+          slug,
+          publishedAt: post.publishedAt,
+          updatedAt: post._updatedAt,
+          description: post.seoDescription ?? post.summary,
+          category: post.category,
+          imageUrl: post.coverImage ? urlFor(post.coverImage).url() : undefined,
+        })}
+      />
       <div className="container">
         <header className={styles.header}>
           {post.category && <p className="eyebrow">{post.category}</p>}
