@@ -35,3 +35,9 @@ Thumbs.db
 .sanity/
 
 .vercel
+
+# Lighthouse CI artifacts (numbers are recorded in CHANGELOG.md)
+.lighthouseci/
+*.report.html
+*.report.json
+/manifest.json

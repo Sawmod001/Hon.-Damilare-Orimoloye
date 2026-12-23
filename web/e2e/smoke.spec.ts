@@ -1,7 +1,7 @@
 /**
- * Smoke e2e tests — Phase 1 / Phase 2 coverage.
- * Tests every main route, mobile menu keyboard flow, skip link, no horizontal scroll.
- * Accessibility checked with axe on each page.
+ * Smoke e2e tests — every main route, mobile menu keyboard flow, skip link,
+ * no horizontal scroll, and an axe accessibility sweep on every route
+ * (Phase 4: critical/serious filter, WCAG 2.0/2.1 A+AA).
  *
  * Run: npm run e2e
  * Requires: production build started on port 3000 and ALLOW_TODO=1 (preview mode).
@@ -10,12 +10,16 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-// All public routes — will be extended in Phase 3
+// All public routes, including the static initiative fallbacks (A24 §5)
 const ROUTES = [
   { path: "/", name: "Home" },
   { path: "/about", name: "About" },
   { path: "/vision", name: "Vision" },
   { path: "/initiatives", name: "Initiatives" },
+  { path: "/initiatives/keep-fit-lagos", name: "Initiative: Keep Fit Lagos" },
+  { path: "/initiatives/flag-football", name: "Initiative: Flag football" },
+  { path: "/initiatives/sports-fiesta", name: "Initiative: Sports Fiesta" },
+  { path: "/initiatives/supporting-local-football", name: "Initiative: Supporting local football" },
   { path: "/news", name: "News" },
   { path: "/events", name: "Events" },
   { path: "/gallery", name: "Gallery" },
@@ -99,14 +103,33 @@ test("Mobile menu: open, trap focus, Esc closes, focus returns", async ({ page }
   expect(focused).toMatch(/open navigation menu/i);
 });
 
-// ── Accessibility (axe) ─────────────────────────────────────────────────────
+// ── Accessibility (axe) — full route sweep (Phase 4) ────────────────────────
 
-test("Home page has no critical axe violations", async ({ page }) => {
-  await page.goto("/");
+for (const { path, name } of ROUTES) {
+  test(`${name} page has no critical or serious axe violations`, async ({ page }) => {
+    await page.goto(path);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    const bad = results.violations.filter(
+      (v) => v.impact === "critical" || v.impact === "serious",
+    );
+    expect(
+      bad,
+      `${path}: ${bad.map((v) => `${v.id} (${v.impact}, ${v.nodes.length} nodes)`).join("; ")}`,
+    ).toHaveLength(0);
+  });
+}
+
+test("404 page has no critical or serious axe violations", async ({ page }) => {
+  await page.goto("/this-path-does-not-exist-xyzzy");
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
-  expect(results.violations.filter((v) => v.impact === "critical" || v.impact === "serious")).toHaveLength(0);
+  const bad = results.violations.filter(
+    (v) => v.impact === "critical" || v.impact === "serious",
+  );
+  expect(bad, bad.map((v) => v.id).join("; ")).toHaveLength(0);
 });
 
 // ── Google Form buttons ──────────────────────────────────────────────────────

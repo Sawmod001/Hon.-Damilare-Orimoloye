@@ -158,7 +158,7 @@ a:hover {
 }
 
 .btn--secondary:hover {
-  background: rgb(255 255 255 / 0.08);
+  background: var(--bg-inverse-hover);
 }
 
 .btn[disabled],

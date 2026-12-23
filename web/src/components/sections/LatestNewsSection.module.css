@@ -58,7 +58,7 @@
 }
 
 .card:hover {
-  box-shadow: 0 4px 16px rgb(11 27 46 / 0.12);
+  box-shadow: var(--shadow-2);
 }
 
 .cardLink {
