@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { fontDisplay, fontUI, fontBody } from "@/lib/fonts";
 import "@/styles/globals.css";
 
@@ -32,11 +33,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Nonce-based CSP requires dynamic rendering: nonces are attached while the
+  // page renders, and static pages are built before any request exists.
+  // See node_modules/next/dist/docs/app/guides/content-security-policy.md.
+  await connection();
+
   return (
     <html
       lang="en-NG"
@@ -50,7 +56,7 @@ export default function RootLayout({
         {/*
           next/font injects <link rel="preload"> automatically for fonts
           marked preload: true. No manual preload tags needed here.
-          HSTS and CSP headers are set in middleware.ts (nonce-based CSP)
+          HSTS and CSP headers are set in src/proxy.ts (nonce-based CSP)
           and next.config.ts (static headers).
         */}
       </head>

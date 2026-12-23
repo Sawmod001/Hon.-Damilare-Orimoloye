@@ -94,9 +94,13 @@ export default function SiteHeader() {
   return (
     <header className={styles.header} role="banner">
       <div className={`container ${styles.inner}`}>
-        {/* Wordmark — text until a logo is approved (TODO(brand)) */}
-        <Link href="/" className={styles.wordmark} aria-label="Damilare Orimoloye – home">
-          <span aria-hidden="true">D.</span> Orimoloye
+        {/* Wordmark - text until a logo is approved (TODO(brand)).
+            The accessible name must contain the visible text "D. Orimoloye",
+            so no aria-label is used: the link's own text is its name, and the
+            "home" hint is added as visually hidden text. */}
+        <Link href="/" className={styles.wordmark}>
+          D. Orimoloye
+          <span className="visually-hidden"> — home</span>
         </Link>
 
         {/* Desktop nav */}

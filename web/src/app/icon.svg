@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- TODO(brand): placeholder site icon until the client approves a mark
+       (docs/14-open-items.md). Colours mirror the tokens in
+       src/styles/tokens.css — #0b1b2e = --c-ink, #d4a35a = --c-accent (A05).
+       An external icon file cannot read CSS custom properties, so the values
+       are written out here. -->
+  <rect width="32" height="32" rx="4" fill="#0b1b2e" />
+  <rect x="4" y="4" width="24" height="24" rx="2" fill="none" stroke="#d4a35a" stroke-width="1.5" />
+</svg>

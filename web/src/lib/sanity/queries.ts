@@ -7,6 +7,10 @@
 import { z } from "zod";
 import { client as sanityClient } from "./client";
 
+// Set once per process so an unavailable CMS logs a single short line instead
+// of one full HTTP dump per query.
+let cmsUnavailableLogged = false;
+
 const client = {
   ...sanityClient,
   async fetch(
@@ -22,7 +26,15 @@ const client = {
       ) => Promise<any>).bind(sanityClient);
       return await fetch(query, params, options);
     } catch (error) {
-      console.warn("[Sanity] Fetch unavailable; returning empty state:", error);
+      // One short line, once per process: a missing/unreachable CMS must not
+      // flood the build or request log with full HTTP response dumps.
+      if (!cmsUnavailableLogged) {
+        cmsUnavailableLogged = true;
+        const message = error instanceof Error ? error.message : String(error);
+        console.warn(
+          `[Sanity] CMS unavailable, using empty states: ${message.split("\n")[0]}`
+        );
+      }
       return null;
     }
   },

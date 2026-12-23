@@ -1,16 +1,51 @@
-﻿import { chromium } from "@playwright/test";
-const b = await chromium.launch({ channel: "chrome", headless: true });
-const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
-const req = await p.goto("http://localhost:3000/", { waitUntil: "load" });
-console.log("CSP:", (await req.headers())["content-security-policy"]?.slice(0, 200));
-console.log("h1:", await p.locator("h1").first().innerText());
-const btn = p.getByRole("button", { name: /open navigation menu/i });
-console.log("aria-expanded before:", await btn.getAttribute("aria-expanded"));
-await btn.click();
-await p.waitForTimeout(800);
-console.log("aria-expanded after:", await btn.getAttribute("aria-expanded"));
-console.log("dialog present:", await p.locator('[role="dialog"][aria-modal="true"]').count());
-const scripts = await p.evaluate(() => Array.from(document.scripts).filter(s=>!s.src && !s.nonce).length);
-console.log("inline scripts without nonce:", scripts);
-console.log("total inline scripts:", await p.evaluate(() => Array.from(document.scripts).filter(s=>!s.src).length));
-await b.close();
+﻿/**
+ * Verify the production build: CSP nonce applied, hydration works,
+ * mobile menu opens, no favicon 404.
+ * Usage: node scripts/hydration-check.mjs [baseURL]
+ */
+import { chromium } from "@playwright/test";
+
+const base = process.argv[2] ?? "http://localhost:3000";
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+
+const errors = [];
+page.on("console", (m) => {
+  if (m.type() === "error") errors.push(m.text());
+});
+
+const res = await page.goto(base + "/", { waitUntil: "load" });
+const csp = (await res.headers())["content-security-policy"];
+
+const inline = await page.evaluate(() => {
+  const all = Array.from(document.scripts).filter((s) => !s.src);
+  return { total: all.length, withNonce: all.filter((s) => s.nonce).length };
+});
+
+const toggle = page.getByRole("button", { name: /open navigation menu/i });
+const before = await toggle.getAttribute("aria-expanded");
+await toggle.click();
+await page.waitForTimeout(600);
+const dialogCount = await page.locator('[role="dialog"][aria-modal="true"]').count();
+const closeCount = await page.getByRole("button", { name: /close navigation menu/i }).count();
+await page.keyboard.press("Escape");
+await page.waitForTimeout(400);
+const closedCount = await page.locator('[role="dialog"][aria-modal="true"]').count();
+const focusBack = await page.evaluate(
+  () => document.activeElement?.getAttribute("aria-label") ?? "",
+);
+
+console.log(
+  JSON.stringify(
+    {
+      status: res.status(),
+      cspHasNonce: /'nonce-/.test(csp ?? ""),
+      inlineScripts: inline,
+      menu: { ariaExpandedBefore: before, dialogAfterClick: dialogCount, closeButton: closeCount, dialogAfterEsc: closedCount, focusReturnedTo: focusBack },
+      consoleErrors: errors,
+    },
+    null,
+    2,
+  ),
+);
+await browser.close();

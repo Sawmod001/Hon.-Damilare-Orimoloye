@@ -12,6 +12,14 @@ const config = [
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
+  {
+    // One-off audit / screenshot helpers are command-line scripts: printing
+    // their result is the point.
+    files: ["scripts/**/*.{mjs,js}"],
+    rules: {
+      "no-console": "off",
+    },
+  },
 ];
 
 export default config;
