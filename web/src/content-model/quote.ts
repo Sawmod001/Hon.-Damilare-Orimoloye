@@ -23,7 +23,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "text", permission: "permissionConfirmed" },
-    prepare: ({ title, permission }: { title: string; permission: boolean }) => ({
+    prepare: ({ title, permission }) => ({
       title: title?.substring(0, 60),
       subtitle: permission ? "Permission confirmed" : "AWAITING PERMISSION",
     }),

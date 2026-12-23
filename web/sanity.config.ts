@@ -6,7 +6,6 @@
 
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
-import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./src/content-model/schema";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "";
@@ -19,11 +18,7 @@ export default defineConfig({
   projectId,
   dataset,
 
-  plugins: [
-    structureTool(),
-    // Vision: query runner, only in development
-    ...(process.env.NODE_ENV === "development" ? [visionTool()] : []),
-  ],
+  plugins: [structureTool()],
 
   schema: {
     types: schemaTypes,

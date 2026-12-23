@@ -23,7 +23,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "title", approved: "approvedByLawyer" },
-    prepare: ({ title, approved }: { title: string; approved: boolean }) => ({
+    prepare: ({ title, approved }) => ({
       title,
       subtitle: approved ? "Lawyer-approved" : "TODO(legal) — not yet approved",
     }),

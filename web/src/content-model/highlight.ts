@@ -44,7 +44,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "description", date: "date" },
-    prepare: ({ title, date }: { title: string; date: string }) => ({
+    prepare: ({ title, date }) => ({
       title: title?.substring(0, 80),
       subtitle: date,
     }),

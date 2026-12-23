@@ -39,7 +39,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "title", date: "startDate", status: "status" },
-    prepare: ({ title, date, status }: { title: string; date: string; status: string }) => ({
+    prepare: ({ title, date, status }) => ({
       title,
       subtitle: `${status ?? ""} · ${date ? new Date(date).toLocaleDateString("en-NG") : ""}`,
     }),

@@ -27,9 +27,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  eslint: {
-    ignoreDuringBuilds: false,
-  },
 
   // ── Security headers (CSP requires a nonce injected per request; see
   //    src/lib/security/cspNonce.ts and src/middleware.ts) ─────────────────
@@ -96,8 +93,6 @@ const nextConfig: NextConfig = {
 
   // ── Experimental ─────────────────────────────────────────────────────────
   experimental: {
-    // Enable Cache Components (the Next.js 16 default cache model)
-    cacheComponents: true,
     // PPR — not enabled yet; keep off until stable for this project
     ppr: false,
   },

@@ -1,0 +1,96 @@
+/* PURPOSE: single source of truth for design tokens. No component may hard-code a colour, size or spacing value; use these.
+   Contrast ratios in comments were computed (WCAG 2.x relative luminance) in this build, see docs/05-colour.md.
+   Status: palette is PROPOSED (Assumed). TODO(brand): client approval + any official brand colours. */
+
+:root {
+  /* ---------- Colour: raw palette ---------- */
+  --c-ink: #0b1b2e;          /* deep navy-black */
+  --c-navy: #14304f;         /* secondary dark surface */
+  --c-paper: #f7f4ee;        /* warm off-white page background */
+  --c-white: #ffffff;
+  --c-muted: #4a5568;        /* secondary text on light: 6.86:1 on paper */
+  --c-muted-on-dark: #b8c2d0;/* secondary text on ink: 9.64:1 */
+  --c-accent: #d4a35a;       /* GOLD. Button fill with ink text = 7.59:1; gold text on ink 7.59:1, on navy 5.87:1. NEVER gold text on paper (2.08:1 fails) */
+  --c-accent-dark: #7a4e0f;  /* dark gold for text/links on paper: 6.54:1 (v3: replaces orange) */
+  --c-border-subtle: #d9d4c8;/* decorative dividers only; not for input outlines */
+  --c-border-strong: #757b85;/* input/control outlines: 3.88:1 on paper (needs >=3) */
+  --c-focus: #1d4ed8;        /* focus ring on light: 6.10:1 on paper */
+  --c-danger: #b42318;       /* 5.99:1 on paper */
+  --c-success: #067647;      /* 5.18:1 on paper */
+
+  /* ---------- Colour: semantic roles (components use these) ---------- */
+  --bg-page: var(--c-paper);
+  --bg-surface: var(--c-white);
+  --bg-inverse: var(--c-ink);
+  --bg-inverse-2: var(--c-navy);
+  --text: var(--c-ink);
+  --text-muted: var(--c-muted);
+  --text-inverse: var(--c-paper);
+  --text-inverse-muted: var(--c-muted-on-dark);
+  --link: var(--c-accent-dark);
+  --btn-bg: var(--c-accent);
+  --btn-text: var(--c-ink);
+  --btn-bg-hover: #e0b574;   /* ink on hover = 9.11:1 */
+  --text-accent-on-dark: var(--c-accent);
+  --focus-ring: var(--c-focus);
+  --focus-ring-on-dark: var(--c-accent);
+  --border: var(--c-border-subtle);
+  --border-control: var(--c-border-strong);
+
+  /* ---------- Typography ---------- */
+  /* TODO(tech): confirm final families + licences, self-host WOFF2 (see docs/04-typography.md). Fallbacks are system stacks. */
+  /* v3: serif display (reference-style hero), clean sans for body and UI. Candidates ASSUMED: verify licence + Yoruba glyphs. */
+  --font-display: "Playfair Display SC", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-ui);
+  --bg-hero: var(--c-ink);
+
+  --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);      /* body 16-18px */
+  --fs-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-2: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --fs-3: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --fs-4: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --fs-5: clamp(2.75rem, 1.6rem + 5.2vw, 5.5rem);      /* hero only */
+  --fs-small: 0.875rem;
+  --fs-caption: 0.8125rem;
+
+  --lh-body: 1.6;
+  --lh-tight: 1.08;           /* display face only */
+  --lh-heading: 1.2;
+  --measure: 68ch;            /* 60-75 chars */
+  --tracking-display: 0.005em;
+  --tracking-label: 0.08em;
+
+  /* ---------- Spacing scale (px: 4,8,12,16,24,32,48,64,96,128) ---------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --section-y: clamp(var(--sp-8), 8vw, var(--sp-9));
+
+  /* ---------- Layout ---------- */
+  --container: 72rem;         /* 1152px; max 80rem */
+  --container-wide: 80rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --grid-cols: 4;             /* 8 at >=768px, 12 at >=1024px (set in globals.css) */
+  --grid-gap: var(--sp-5);
+
+  /* ---------- Shape, elevation, motion ---------- */
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --shadow-1: 0 1px 2px rgb(11 27 46 / 0.08), 0 4px 12px rgb(11 27 46 / 0.06);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Sizes ---------- */
+  --tap-min: 2.75rem;         /* 44px minimum target */
+  --header-h: 4rem;
+  --hero-min-h: min(88svh, 52rem);
+}

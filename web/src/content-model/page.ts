@@ -23,6 +23,6 @@ export default defineType({
   ],
   preview: {
     select: { title: "title", status: "status" },
-    prepare: ({ title, status }: { title: string; status: string }) => ({ title, subtitle: status }),
+    prepare: ({ title, status }) => ({ title, subtitle: status }),
   },
 });

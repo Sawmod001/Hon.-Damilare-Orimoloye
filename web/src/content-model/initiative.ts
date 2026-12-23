@@ -31,9 +31,9 @@ export default defineType({
       of: [{
         type: "object",
         fields: [
-          { name: "date", title: "Date", type: "date", validation: (rule: { required: () => unknown }) => rule.required() },
-          { name: "description", title: "Description", type: "text", rows: 2, validation: (rule: { required: () => unknown }) => rule.required() },
-          { name: "source", title: "Source (outlet + date)", type: "string", validation: (rule: { required: () => unknown }) => rule.required() },
+          { name: "date", title: "Date", type: "date", validation: (rule) => rule.required() },
+          { name: "description", title: "Description", type: "text", rows: 2, validation: (rule) => rule.required() },
+          { name: "source", title: "Source (outlet + date)", type: "string", validation: (rule) => rule.required() },
           { name: "sourceUrl", title: "Source URL", type: "url" },
         ],
       }],
@@ -50,7 +50,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "title", featured: "featured", media: "coverImage.image" },
-    prepare: ({ title, featured }: { title: string; featured: boolean }) => ({
+    prepare: ({ title, featured }) => ({
       title,
       subtitle: featured ? "Featured" : "",
     }),

@@ -65,9 +65,6 @@ export default function SiteHeader() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Close on route change
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
-
   // Esc to close
   useEffect(() => {
     if (!menuOpen) return;

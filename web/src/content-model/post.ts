@@ -87,7 +87,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "title", status: "status", date: "publishedAt", media: "coverImage.image" },
-    prepare: ({ title, status, date }: { title: string; status: string; date: string }) => ({
+    prepare: ({ title, status, date }) => ({
       title,
       subtitle: `${status ?? "draft"} · ${date ? new Date(date).toLocaleDateString("en-NG") : "no date"}`,
     }),

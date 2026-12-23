@@ -22,6 +22,29 @@ Conflict note: ESLint v9 reached EOL Aug 2026; pinned v10.16.0.
 Conflict note: --btn-bg-hover (#ff7d3a) contrast with ink (#0b1b2e) computed ≈ 5.52:1 — passes AA.
 Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latency ~90 ms vs ~160 ms to Frankfurt.
 
+### Phase 1 follow-up — 21 December 2026 — Dependency repair
+- Node runtime upgraded from 24.13.0 to Node.js LTS 26.15.1 to satisfy current transitive package engines.
+- Replaced the nonexistent `next-sanity@13.5.5` pin with published `13.5.2`.
+- Upgraded stale exact pins to published compatible releases: Next.js 16.5.3, Sanity 7.1.0, Sanity client 8.18.0, image URL 2.2.0, TypeScript 6.0.3, ESLint 10.17.0, and Next ESLint config 16.5.3.
+- Changed `lint` from removed `next lint` command to `eslint .`.
+- Package installation later moved to pnpm 10.28.1, with `pnpm-lock.yaml` as the verified lockfile.
+
+### Phase 1 follow-up — 21 December 2026 — Build and deployment readiness
+- Installed dependencies successfully with pnpm 10.28.1 and generated `pnpm-lock.yaml`.
+- Verified Node.js 26.15.1, strict typecheck, lint, and production build.
+- Replaced the nonexistent original package pins with published compatible versions.
+- Removed the Vitest 5/Rolldown test toolchain after it failed on Windows optional native bindings.
+- Removed Cache Components and Partial Prefetching for the CMS-optional scaffold build.
+- Added offline Sanity fetch fallback so build and preview routes render empty states when the CMS project or dataset is unavailable.
+- Added build-only placeholder params for empty dynamic CMS routes.
+- Added Vercel deployment account and environment guidance in `docs/DEPLOY.md`.
+- Vercel authenticated account: `sawmod001`; active team: `abdusawmod`.
+- Linked Vercel project `abdusawmod/web` and deployed Preview at https://web-4ewyli47p-abdusawmod.vercel.app.
+- Set Preview environment flags: `ALLOW_TODO=1`, `ROBOTS_NOINDEX=1`, with placeholder Sanity settings.
+- Added Vercel alias: https://hon-damilare-orimoloye.vercel.app.
+- Preview is team-protected under Vercel team `abdusawmod`.
+- Preview environment: `ALLOW_TODO=1`, `ROBOTS_NOINDEX=1`, Sanity placeholder project `todo0001`, dataset `production`, API version `2026-12-21`.
+
 ### Phase 1 — 20 December 2026 — Scaffold
 
 **Versions pinned (floor; actual may be higher after npm install):**

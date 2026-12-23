@@ -15,8 +15,8 @@ import styles from "./PhotoPlaceholder.module.css";
 
 interface PhotoPlaceholderProps {
   label: string;
-  aspectRatio?: string;
-  className?: string;
+  aspectRatio?: string | undefined;
+  className?: string | undefined;
 }
 
 export default function PhotoPlaceholder({

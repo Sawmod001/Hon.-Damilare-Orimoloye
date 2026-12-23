@@ -8,6 +8,7 @@ interface Props { params: Promise<{ slug: string }>; }
 
 export async function generateStaticParams() {
   const events = await getAllEvents();
+  if (events.length === 0 && process.env.ALLOW_TODO === "1") return [{ slug: "todo-placeholder" }];
   return events.map((e) => ({ slug: e.slug.current }));
 }
 

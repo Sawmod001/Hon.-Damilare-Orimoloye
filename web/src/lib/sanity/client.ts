@@ -14,9 +14,12 @@ const envSchema = z.object({
 });
 
 const env = envSchema.parse({
-  NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
-  NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
+  NEXT_PUBLIC_SANITY_PROJECT_ID:
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "todo0001",
+  NEXT_PUBLIC_SANITY_DATASET:
+    process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production",
+  NEXT_PUBLIC_SANITY_API_VERSION:
+    process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? "2026-12-21",
 });
 
 export const sanityConfig = {

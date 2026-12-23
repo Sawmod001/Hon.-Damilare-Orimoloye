@@ -10,6 +10,7 @@ interface Props {
 
 export async function generateStaticParams() {
   const initiatives = await getAllInitiatives();
+  if (initiatives.length === 0 && process.env.ALLOW_TODO === "1") return [{ slug: "todo-placeholder" }];
   return initiatives.map((i) => ({ slug: i.slug.current }));
 }
 

@@ -15,7 +15,7 @@ import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./HeroSection.module.css";
 
 interface HeroSectionProps {
-  youthFormUrl?: string;
+  youthFormUrl?: string | undefined;
 }
 
 export default function HeroSection({ youthFormUrl: _ }: HeroSectionProps) {

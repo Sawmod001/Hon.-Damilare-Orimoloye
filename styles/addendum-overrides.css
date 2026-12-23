@@ -1,0 +1,19 @@
+/* PURPOSE: ADDITIVE override for the v3 "navy + gold, serif display" direction (A00, A04, A05).
+   Import AFTER your existing tokens.css and globals.css. It changes only the variables and rules listed here,
+   so nothing in the existing files is deleted. To roll back, remove this one import.
+   Contrast (calculated): ink on gold 7.59:1; gold on ink 7.59:1; gold on navy 5.87:1; dark gold on paper 6.54:1;
+   ink on hover gold 9.11:1. NEVER use gold as text on paper (2.08:1 fails). */
+:root {
+  --c-accent: #d4a35a;        /* gold: button fill; text only on ink/navy */
+  --c-accent-dark: #7a4e0f;   /* links/text accent on paper */
+  --btn-bg-hover: #e0b574;
+  --font-display: "Playfair Display SC", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-ui);
+  --bg-hero: var(--c-ink);
+  --lh-tight: 1.08;
+  --tracking-display: 0.005em;
+}
+/* If your existing tokens.css names differ, map them: accent -> --c-accent, link colour -> --c-accent-dark. */
+h1, .display { font-family: var(--font-display); font-weight: 500; line-height: var(--lh-tight); letter-spacing: var(--tracking-display); text-transform: none; }
+.eyebrow--gold { color: var(--c-accent); } /* only on ink/navy backgrounds */

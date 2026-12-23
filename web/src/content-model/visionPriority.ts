@@ -23,7 +23,7 @@ export default defineType({
   ],
   preview: {
     select: { title: "title", order: "order", approved: "approved" },
-    prepare: ({ title, order, approved }: { title: string; order: number; approved: boolean }) => ({
+    prepare: ({ title, order, approved }) => ({
       title,
       subtitle: `Order ${order} · ${approved ? "Approved" : "DRAFT – not approved"}`,
     }),
