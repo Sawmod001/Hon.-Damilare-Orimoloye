@@ -18,11 +18,14 @@ export default async function NewsPage() {
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">News</p>
-          <h1 className={styles.heading}>News</h1>
+          <h1 className={styles.heading}>From the office</h1>
+          <p className={styles.intro}>
+            Updates and recaps from Damilare Orimoloye&apos;s office.
+          </p>
         </header>
 
         {posts.length === 0 ? (
-          <p className="muted">No news posts yet. Check back soon.</p>
+          <p className="muted">No updates yet. Check back soon.</p>
         ) : (
           <ul role="list" className={styles.grid}>
             {posts.map((post) => (

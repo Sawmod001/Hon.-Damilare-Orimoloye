@@ -43,7 +43,8 @@ export default function RegistrationIntro({
           </a>
         ) : (
           <button className="btn" disabled aria-disabled="true">
-            {formButtonLabel}{" "}
+            {/* A24 §10 microcopy for a form that is not wired yet */}
+            Form opening soon{" "}
             <span className={styles.unavailable}>
               <TodoPlaceholder
                 type="content"

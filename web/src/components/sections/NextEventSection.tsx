@@ -101,7 +101,7 @@ export default function NextEventSection({ event }: NextEventSectionProps) {
                 No upcoming events right now
               </h2>
               <p className={styles.emptyBody}>
-                Check back soon, or see past events.
+                See what happened before.
               </p>
               <Link href="/events" className="btn btn--secondary">
                 See all events

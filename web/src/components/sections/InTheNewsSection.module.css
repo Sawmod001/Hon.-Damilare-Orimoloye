@@ -1,0 +1,71 @@
+/* PURPOSE: A24 §2.8 press links — outlet · date · headline · read link. */
+
+.header {
+  margin-bottom: var(--sp-6);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-4);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--sp-2);
+}
+
+.intro {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-5) var(--sp-6);
+  }
+}
+
+.item {
+  border-top: 1px solid var(--border);
+  padding-top: var(--sp-4);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-2);
+}
+
+.outlet {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.headline {
+  font-family: var(--font-ui);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 var(--sp-3);
+}
+
+.link {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}

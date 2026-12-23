@@ -1,37 +1,51 @@
+/* PURPOSE: A25 hero (v4 interim) — navy base with vignette, portrait
+   blended into the navy with a CSS mask (the supplied photo has a dark
+   background, A26 §3), text block left, press-style caption on the photo.
+   Tokens only. Gold is used as text here because the background is ink
+   (7.59:1) — never on paper. */
+
 .hero {
-  background: var(--bg-inverse);
+  position: relative;
+  background:
+    radial-gradient(60% 80% at 78% 60%, var(--c-navy) 0%, transparent 70%),
+    var(--bg-hero);
   color: var(--text-inverse);
-  min-height: var(--hero-min-h);
-  display: flex;
-  align-items: center;
+  overflow: clip;
+}
+
+/* A26 INTERIM flag — red bar, white text (6.63:1) */
+.interimFlag {
+  margin: 0;
+  background: var(--c-danger);
+  color: var(--c-white);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-align: center;
+  padding: var(--sp-2) var(--sp-4);
 }
 
 .inner {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--sp-6);
-  padding-block: var(--sp-8);
+  padding-block: var(--sp-5) var(--sp-8);
   align-items: center;
   width: 100%;
 }
 
-@media (min-width: 1024px) {
-  .inner {
-    grid-template-columns: 6fr 6fr;
-    gap: var(--sp-7);
-    padding-block: var(--sp-9);
-  }
-}
-
-/* Text column */
+/* ── Text column ─────────────────────────────────────────────────────── */
 .textCol {
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
 }
 
+/* Gold eyebrow — only on ink/navy (A05) */
 .eyebrow {
-  color: var(--text-inverse-muted);
+  color: var(--c-accent);
   margin-bottom: 0;
 }
 
@@ -42,7 +56,7 @@
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
   margin: 0;
-  /* Max 3 lines on mobile (docs/04) */
+  max-width: 16ch; /* A25: 3–4 lines at 1280, ≤5 at 390 */
 }
 
 .lead {
@@ -66,52 +80,107 @@
   border-color: var(--text-inverse-muted);
 }
 
-/* Photo column */
+/* ── Portrait column ─────────────────────────────────────────────────── */
 .photoCol {
   margin: 0;
-  /* Mobile: photo appears above text */
+  position: relative;
+  /* Mobile: portrait first, text below (A25 <768) */
   order: -1;
 }
 
+.photoFrame {
+  position: relative;
+  /* Fixed box = no layout shift while the portrait loads (A25 states) */
+  aspect-ratio: 4 / 5;
+}
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  /* Fade the bottom edge into the ink background (A25 <768: bottom 30%) */
+  -webkit-mask-image: linear-gradient(to bottom, var(--c-ink) 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, var(--c-ink) 70%, transparent 100%);
+}
+
+/* Press-style caption, bottom right of the portrait (A25) */
+.caption {
+  position: absolute;
+  right: var(--sp-3);
+  bottom: var(--sp-4);
+  z-index: 2;
+  margin: 0;
+  max-width: calc(100% - var(--sp-6));
+  font-size: var(--fs-caption);
+}
+
+/* ── ≥1024: two zones — text 55% / portrait 45% (A25) ───────────────── */
 @media (min-width: 1024px) {
+  .hero {
+    min-height: var(--hero-min-h);
+    /* Column: the INTERIM flag stays a full-width bar above the grid (a
+       row direction would put it beside .inner and squeeze the columns).
+       .inner grows so the portrait fills ~92% of the hero (A25). */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inner {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--sp-7);
+    padding-block: var(--sp-7);
+    flex-grow: 1;
+  }
+
+  .heading {
+    max-width: none; /* full text column: 3–4 lines at 1280 (A25) */
+  }
+
+  .textCol {
+    align-self: center;
+  }
+
   .photoCol {
     order: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--hero-photo-min-h);
   }
-}
 
-.photoWrapper {
-  position: relative;
-  border-radius: var(--radius-2);
-  overflow: hidden;
-}
-
-/* Dark scrim on left side only (desktop) — text legibility over photo */
-.scrim {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .scrim {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to right,
-      rgb(11 27 46 / 0.6) 0%,
-      transparent 60%
-    );
-    z-index: 1;
-    pointer-events: none;
+  .photoFrame {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 0;
   }
+
+  .portrait {
+    object-position: 50% 15%;
+    /* Left edge fades into the navy so the text zone stays clean, and the
+       bottom fades so he sits in the scene (A25 layers 2–3). */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, var(--c-ink) 28%),
+      linear-gradient(to bottom, var(--c-ink) 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0, var(--c-ink) 28%),
+      linear-gradient(to bottom, var(--c-ink) 70%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* 768–1023 handled by the mobile layout with a wider H1 (A25) */
 }
 
-.photo {
-  /* PhotoPlaceholder fills its container */
-  width: 100%;
-}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .heading {
+    font-size: var(--fs-4);
+    max-width: 20ch;
+  }
 
-/* Caption */
-.photoCol .caption {
-  margin-top: var(--sp-3);
-  color: var(--text-inverse-muted);
+  .photoFrame {
+    max-height: 34rem;
+  }
 }

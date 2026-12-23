@@ -60,16 +60,17 @@ export default function LatestNewsSection({ posts }: LatestNewsSectionProps) {
           <div>
             <p className="eyebrow">News</p>
             <h2 id="latest-news-heading" className={styles.heading}>
-              Latest news
+              From the office
             </h2>
+            <p className={styles.intro}>Updates, recaps and what is coming next.</p>
           </div>
           <Link href="/news" className={styles.allLink}>
-            All news →
+            All updates →
           </Link>
         </div>
 
         {posts.length === 0 ? (
-          <p className="muted">No news posts yet. Check back soon.</p>
+          <p className="muted">No updates yet. Check back soon.</p>
         ) : (
           <ul role="list" className={styles.grid}>
             {posts.map((post) => (

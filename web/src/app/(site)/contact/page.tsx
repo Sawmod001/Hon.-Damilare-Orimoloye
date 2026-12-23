@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./page.module.css";
 
+/**
+ * Contact and press — A24 §8 (DRAFT, client to approve).
+ * No contact detail exists in the sources, so every field is a visible TODO
+ * (AGENTS rule 1: never invent phone, email or address).
+ */
+
 export const metadata: Metadata = {
-  title: "Contact & press",
+  // A24 §11 — absolute so the layout template does not append the name twice.
+  title: { absolute: "Contact and Press | Damilare Orimoloye" },
   description:
-    "Contact the office of Hon. Damilare Orimoloye. Press kit and media enquiries.",
+    "Reach the office of Damilare Orimoloye for partnerships and media requests.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,7 +22,11 @@ export default function ContactPage() {
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Contact</p>
-          <h1 className={styles.heading}>Contact &amp; press</h1>
+          <h1 className={styles.heading}>Contact the office</h1>
+          <p className={styles.intro}>
+            For partnerships, invitations and media requests, please reach the
+            office.
+          </p>
         </header>
 
         <div className={styles.grid}>
@@ -28,6 +39,8 @@ export default function ContactPage() {
               <dd><TodoPlaceholder type="content" label="Office phone number" inline /></dd>
               <dt>Address</dt>
               <dd><TodoPlaceholder type="content" label="Office address" inline /></dd>
+              <dt>Social</dt>
+              <dd><TodoPlaceholder type="content" label="Approved social handles" inline /></dd>
             </dl>
           </section>
 
@@ -40,10 +53,32 @@ export default function ContactPage() {
             </dl>
             <p className={styles.pressKit}>
               <strong>Press kit:</strong>{" "}
-              <TodoPlaceholder type="content" label="Downloadable press kit — short bio, long bio, approved headshots, logo usage. See docs/02." inline />
+              <TodoPlaceholder
+                type="content"
+                label="Press kit — short bio, long bio, approved photos, correct title and spelling (A24 §8)"
+                inline
+              />
             </p>
           </section>
         </div>
+
+        <section aria-labelledby="short-bio" className={styles.bio}>
+          <h2 id="short-bio" className={styles.sectionTitle}>Short bio</h2>
+          <p className={styles.bioText}>
+            Damilare Orimoloye is a Lagos youth leader, sports administrator and
+            project manager. Since December 2023 he has convened Keep Fit Lagos,
+            a free monthly fitness programme, and has backed flag football and
+            Lagos football clubs.{" "}
+            <TodoPlaceholder
+              type="content"
+              label="Confirmed titles and credentials to finish the 50-word bio (A24 §8)"
+              inline
+            />
+          </p>
+          <p className={styles.bioNote}>
+            DRAFT — for client approval (A24 §8).
+          </p>
+        </section>
       </div>
     </div>
   );

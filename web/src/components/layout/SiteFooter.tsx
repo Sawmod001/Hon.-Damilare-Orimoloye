@@ -1,11 +1,12 @@
 /**
  * SiteFooter — Server Component (no client JS needed)
  *
- * Four groups (docs/03):
- *   1. Identity + one-line role
- *   2. Pages
- *   3. Contact/press (TODO(content))
- *   4. Legal
+ * A24 §1 footer:
+ *   Tagline: "Active youth. United communities."
+ *   Blocks: Explore · Take part (Register, Volunteer) · Press and contact ·
+ *           Legal
+ *   Note: "Official website of Hon. Damilare Orimoloye." + approved
+ *         disclaimer [TODO(legal)].
  *
  * Social icons: hidden until verified accounts are supplied (docs/14 item 6).
  * No party/State logos (TODO(brand)).
@@ -15,15 +16,19 @@ import Link from "next/link";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./SiteFooter.module.css";
 
-const PAGES = [
+const EXPLORE = [
   { href: "/about", label: "About" },
-  { href: "/vision", label: "Vision & Mission" },
+  { href: "/vision", label: "Vision" },
   { href: "/initiatives", label: "Initiatives" },
   { href: "/news", label: "News" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
   { href: "/get-involved", label: "Get involved" },
-  { href: "/contact", label: "Contact & press" },
+];
+
+const TAKE_PART = [
+  { href: "/get-involved/youth", label: "Register as a young person" },
+  { href: "/get-involved/volunteer", label: "Volunteer" },
 ];
 
 const LEGAL = [
@@ -41,17 +46,15 @@ export default function SiteFooter() {
         {/* Group 1: Identity */}
         <div className={styles.group}>
           <p className={styles.name}>Damilare Orimoloye</p>
-          <p className={styles.role}>
-            <TodoPlaceholder type="content" label="Current confirmed title" inline />
-          </p>
-          <p className={styles.tagline}>Lagos, Nigeria</p>
+          <p className={styles.role}>Youth Leader · APC Lagos State</p>
+          <p className={styles.tagline}>Active youth. United communities.</p>
         </div>
 
-        {/* Group 2: Pages */}
+        {/* Group 2: Explore */}
         <nav className={styles.group} aria-label="Footer navigation">
-          <p className={`eyebrow ${styles.groupLabel}`}>Pages</p>
+          <p className={`eyebrow ${styles.groupLabel}`}>Explore</p>
           <ul role="list" className={styles.linkList}>
-            {PAGES.map(({ href, label }) => (
+            {EXPLORE.map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className={styles.footerLink}>{label}</Link>
               </li>
@@ -59,18 +62,30 @@ export default function SiteFooter() {
           </ul>
         </nav>
 
-        {/* Group 3: Contact */}
+        {/* Group 3: Take part */}
+        <nav className={styles.group} aria-label="Take part">
+          <p className={`eyebrow ${styles.groupLabel}`}>Take part</p>
+          <ul role="list" className={styles.linkList}>
+            {TAKE_PART.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className={styles.footerLink}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Group 4: Press and contact */}
         <div className={styles.group}>
-          <p className={`eyebrow ${styles.groupLabel}`}>Contact & press</p>
+          <p className={`eyebrow ${styles.groupLabel}`}>Press and contact</p>
           <ul role="list" className={styles.linkList}>
             <li>
-              <TodoPlaceholder type="content" label="Office email address" inline />
-            </li>
-            <li>
-              <Link href="/contact" className={styles.footerLink}>Press enquiries</Link>
+              <Link href="/contact" className={styles.footerLink}>Contact the office</Link>
             </li>
             <li>
               <Link href="/contact#press-kit" className={styles.footerLink}>Press kit</Link>
+            </li>
+            <li>
+              <TodoPlaceholder type="content" label="Office email address" inline />
             </li>
           </ul>
           {/* Social: TODO(content) — only show verified accounts */}
@@ -79,7 +94,7 @@ export default function SiteFooter() {
           </p>
         </div>
 
-        {/* Group 4: Legal */}
+        {/* Group 5: Legal */}
         <div className={styles.group}>
           <p className={`eyebrow ${styles.groupLabel}`}>Legal</p>
           <ul role="list" className={styles.linkList}>
@@ -89,17 +104,16 @@ export default function SiteFooter() {
               </li>
             ))}
           </ul>
-          <p className={styles.disclaimer}>
-            <TodoPlaceholder type="legal" label="Approved footer disclaimer" inline />
-          </p>
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar — A24 §1 footer note */}
       <div className={styles.bottom}>
         <div className="container">
           <p className={styles.copyright}>
-            © {currentYear} Damilare Orimoloye. Official website.
+            © {currentYear} Damilare Orimoloye. Official website of Hon.
+            Damilare Orimoloye.{" "}
+            <TodoPlaceholder type="legal" label="Approved footer disclaimer (A24 §1)" inline />
           </p>
         </div>
       </div>

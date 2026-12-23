@@ -3,12 +3,26 @@ import Link from "next/link";
 import RegistrationIntro from "@/components/ui/RegistrationIntro";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 
+/**
+ * Volunteer page — A24 §7 (DRAFT, client to approve).
+ * Ways and process are proposals until the office confirms them.
+ */
+
 export const metadata: Metadata = {
   title: "Volunteer",
   description:
-    "Volunteer your time and skills with Hon. Damilare Orimoloye's programmes.",
+    "Help run sessions, events and outreach — lend your hands with Damilare Orimoloye's programmes.",
   alternates: { canonical: "/get-involved/volunteer" },
 };
+
+const WAYS = [
+  "Event support",
+  "Fitness and sports sessions",
+  "Photography and video",
+  "Social media",
+  "Community outreach",
+  "Logistics",
+];
 
 export default function VolunteerPage() {
   const formUrl = process.env.NEXT_PUBLIC_FORM_VOLUNTEER_URL || undefined;
@@ -17,42 +31,49 @@ export default function VolunteerPage() {
     <div className="section">
       <div className="container">
         <RegistrationIntro
-          heading="Volunteer"
+          heading="Lend your hands"
           formUrl={formUrl}
-          formButtonLabel="Sign up to volunteer"
+          formButtonLabel="Open the volunteer form"
           intro={
             <>
               <p>
+                Great sessions need people. Help us set up, welcome
+                participants, capture the moment or spread the word.
+              </p>
+              <p>
+                <strong>Ways to help:</strong>{" "}
+                {WAYS.map((way, i) => (
+                  <span key={way}>
+                    {i > 0 && " · "}
+                    {way}
+                  </span>
+                ))}{" "}
                 <TodoPlaceholder
                   type="content"
-                  label="Why volunteer — what you will be part of and why it matters. See docs/19."
+                  label="Confirm the list of ways to help (A24 §7, proposal)"
                   inline
                 />
               </p>
               <p>
-                <strong>Areas:</strong> Event support · Fitness and sports activations ·
-                Media and photography · Community outreach · Logistics.
-                <br />
-                <em>(Proposed — client to confirm, see docs/19.)</em>
-              </p>
-              <p>
-                <strong>How it works:</strong>{" "}
+                <strong>How it works:</strong> 1. Fill the form. 2. We contact
+                you. 3. You get a role and a short briefing{" "}
                 <TodoPlaceholder
                   type="content"
-                  label="Sign-up → briefing → assignment process. See docs/19."
+                  label="Confirm the three-step process and briefing"
                   inline
                 />
+                .
               </p>
             </>
           }
           privacyNote={
             <p>
-              Your details go directly to Hon. Orimoloye&apos;s office via Google Forms and are not
-              stored on this site.{" "}
+              Your details go directly to the office via Google Forms and are
+              not stored on this site.{" "}
               <Link href="/privacy">Privacy notice</Link>.{" "}
               <TodoPlaceholder
                 type="legal"
-                label="Safeguarding note for volunteer activities involving under-18s. See docs/19."
+                label="Safeguarding note for volunteer activities (A24 §7)"
                 inline
               />
             </p>

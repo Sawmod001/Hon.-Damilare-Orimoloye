@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllAlbums } from "@/lib/sanity/queries";
 import Link from "next/link";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -19,10 +20,35 @@ export default async function GalleryPage() {
         <header className={styles.header}>
           <p className="eyebrow">Gallery</p>
           <h1 className={styles.heading}>Gallery</h1>
+          <p className={styles.intro}>
+            Moments from the field, the court and the community.
+          </p>
         </header>
 
         {albums.length === 0 ? (
-          <p className="muted">No albums yet. Check back soon.</p>
+          /* One real photo exists (A26 / PROMPT-NEXT-STEPS): show it with a
+             placeholder caption; the rest is the A24 §6 empty state. */
+          <div className={styles.solo}>
+            <figure className={styles.soloFigure}>
+              <img
+                src="/images/client-supplied/sport-pic-flag-football.jpg"
+                alt="Damilare Orimoloye holding a football at a flag football event"
+                width={646}
+                height={473}
+                loading="lazy"
+                decoding="async"
+                className={styles.soloImg}
+              />
+              <figcaption className="caption">
+                <TodoPlaceholder
+                  type="content"
+                  label="Caption: PLACE · EVENT · MONTH YEAR (event details unconfirmed)"
+                  inline
+                />
+              </figcaption>
+            </figure>
+            <p className="muted">Photos coming soon.</p>
+          </div>
         ) : (
           <ul role="list" className={styles.grid}>
             {albums.map((album) => (

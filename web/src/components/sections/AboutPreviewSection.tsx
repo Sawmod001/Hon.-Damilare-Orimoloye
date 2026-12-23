@@ -1,7 +1,6 @@
 /**
- * AboutPreviewSection — ~70 word about preview (docs/22, DRAFT)
- * Renders the draft copy from docs/22 with a TODO placeholder for the
- * client-supplied background sentence.
+ * AboutPreviewSection — A24 §2.3 "Meet Damilare" (DRAFT, client to approve).
+ * Credentials stay a visible TODO until the client confirms them (A24 §3).
  */
 
 import Link from "next/link";
@@ -16,23 +15,25 @@ export default function AboutPreviewSection() {
         <div className={styles.inner}>
           {/* Text */}
           <div className={styles.text}>
-            <p className="eyebrow">About</p>
+            <p className="eyebrow">Meet Damilare</p>
             <h2 id="about-preview-heading" className={styles.heading}>
-              Damilare Orimoloye
+              A sports administrator who starts with young people
             </h2>
-            {/* DRAFT copy from docs/22 — awaiting client approval */}
             <p className={styles.body}>
-              Damilare Orimoloye is a Lagos youth leader and sports advocate. He convenes Keep Fit
-              Lagos, a free monthly fitness programme at Mobolaji Johnson Arena that began in
-              December 2023, and has backed the growth of flag football and local football clubs.{" "}
+              Damilare Orimoloye is a Lagos youth leader, sports administrator
+              and project manager. He holds an MBA, a PMP and an MSc in
+              Industrial and Organisational Psychology{" "}
               <TodoPlaceholder
                 type="content"
-                label="One sentence on background and education, from client"
+                label="Client to confirm credentials: MBA, PMP, MSc I/O Psychology"
                 inline
               />
+              . Since December 2023 he has convened Keep Fit Lagos, a free
+              monthly workout at Mobolaji Johnson Arena, and he has backed flag
+              football and Lagos football clubs.
             </p>
             <Link href="/about" className={styles.link}>
-              Read full biography →
+              Read his story →
             </Link>
           </div>
 

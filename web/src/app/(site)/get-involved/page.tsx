@@ -1,5 +1,5 @@
 /**
- * Get Involved hub — explains the two ways to take part.
+ * Get Involved hub — A24 §7: "Two ways in."
  * No dropdown submenu — this is the hub page (docs/02 decision).
  */
 
@@ -8,11 +8,29 @@ import Link from "next/link";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Get involved",
+  // A24 §11 — absolute so the layout template does not append the name twice.
+  title: { absolute: "Get Involved | Register or Volunteer in Lagos" },
   description:
-    "Register as a young person or volunteer with Hon. Damilare Orimoloye's programmes.",
+    "Register your interest or volunteer for free fitness, sports and youth events in Lagos.",
   alternates: { canonical: "/get-involved" },
 };
+
+const WAYS = [
+  {
+    key: "youth",
+    title: "Register as a young person",
+    body: "Hear about sessions, sports and youth events.",
+    href: "/get-involved/youth",
+    cta: "Register as a young person",
+  },
+  {
+    key: "volunteer",
+    title: "Volunteer",
+    body: "Help run sessions, events and outreach.",
+    href: "/get-involved/volunteer",
+    cta: "Volunteer",
+  },
+];
 
 export default function GetInvolvedPage() {
   return (
@@ -22,42 +40,25 @@ export default function GetInvolvedPage() {
           <p className="eyebrow">Participation</p>
           <h1 className={styles.heading}>Take part</h1>
           <p className={styles.intro}>
-            There are two ways to get involved. Register your interest as a young person, or
-            volunteer your time and skills. Both use a simple Google Form.
+            Two ways in. Register as a young person, or give your time and
+            skills.
           </p>
         </header>
 
         <ul role="list" className={styles.cards}>
-          <li>
-            <article className={styles.card}>
-              <div className={styles.cardIcon} aria-hidden="true">▶</div>
-              <div className={styles.cardBody}>
-                <h2 className={styles.cardTitle}>Youth registration</h2>
-                <p className={styles.cardDesc}>
-                  Register to take part in Keep Fit Lagos, sports programmes, and youth
-                  engagement events across Lagos State.
-                </p>
-                <Link href="/get-involved/youth" className="btn">
-                  Youth registration
-                </Link>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article className={styles.card}>
-              <div className={styles.cardIcon} aria-hidden="true">◈</div>
-              <div className={styles.cardBody}>
-                <h2 className={styles.cardTitle}>Volunteer</h2>
-                <p className={styles.cardDesc}>
-                  Offer your time and skills to support events, outreach and community
-                  activations.
-                </p>
-                <Link href="/get-involved/volunteer" className="btn">
-                  Volunteer
-                </Link>
-              </div>
-            </article>
-          </li>
+          {WAYS.map((way) => (
+            <li key={way.key}>
+              <article className={styles.card}>
+                <div className={styles.cardBody}>
+                  <h2 className={styles.cardTitle}>{way.title}</h2>
+                  <p className={styles.cardDesc}>{way.body}</p>
+                  <Link href={way.href} className="btn">
+                    {way.cta}
+                  </Link>
+                </div>
+              </article>
+            </li>
+          ))}
         </ul>
       </div>
     </div>

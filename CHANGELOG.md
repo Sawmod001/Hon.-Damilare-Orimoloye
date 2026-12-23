@@ -142,9 +142,30 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Could not verify:** client approval of the Cormorant look vs the reference screenshot (palette/fonts remain Assumed — TODO(brand)); real-device Yoruba rendering; Lighthouse (hardening phase).
 
+### Phase 3 — 22 December 2026 — Content (A24) and hero (A25/A26)
+
+**Hero (A25/A26):** rebuilt as navy `--bg-hero` + radial vignette, gold eyebrow "Youth Leader · APC Lagos State" (verified, S9), A24 §2.1 H1/lead/buttons, fixed 4:5 portrait frame (no layout shift), portrait-first below 768, two-zone 7fr/5fr grid ≥1024, press-style caption with a visible `TODO(content)`. The bundled interim portrait `pic-2-studio.jpg` (447 px) sits behind a red **INTERIM** flag until CMS `siteSettings.heroImageStatus` is set to `final`; new Sanity fields `heroImage` + `heroImageStatus` are the one-step swap path for the 2400 px original (`width(1600).format("webp")` URL).
+- **Plain `<img>`, not `next/image`:** the CSP `style-src` is nonce-only, and `next/image`'s `fill` mode injects a `style` attribute the browser blocks (console error reproduced, then fixed). The optimizer is not needed for a 17 KB file.
+- **Build gate (A26):** `scripts/hero-image-check.mjs` wired into `pnpm run build` — warns <2000 px, fails <1200 px unless `ALLOW_TODO=1` (verified both ways: 447 px → exit 1 without, exit 0 with).
+- **Verification:** `scripts/hero-shots.mjs` at 360/390/768/1024/1280/1366/1440/1920 — no horizontal scroll, H1 in Cormorant SC, 447 px natural size, INTERIM flag visible, zero console errors → PASS.
+
+**A24 copy applied to every page (DRAFT, client to approve):** Home rebuilt in A24 §2 order (Hero → Method strip → Meet Damilare → Roles → Flagship → Initiatives → Highlights → Vision strip → Next event → In the news → From the office → photo strip → Get involved band) with three new sections (`MethodStripSection`, `FlagshipSection`, `InTheNewsSection` — 8 sourced press links) and A24 wording on the rest; About §3 (story + sourced, dated leadership timeline); Vision §4; Initiatives §5 with static fallback cards and detail pages for Keep Fit Lagos / Flag football / Sports Fiesta / Supporting local football (CMS is still empty); News/Events/Gallery §6; Get involved hub/youth/volunteer §7; Contact §8; footer §1 (tagline "Active youth. United communities.", Explore · Take part · Press and contact · Legal blocks, note + `TODO(legal)`); 404 §10 (H1 "Page not found" kept for e2e); microcopy §10 ("Form opening soon" disabled button); SEO titles/descriptions §11 as `title.absolute`.
+
+**Images:** `sport-pic-flag-football.jpg` now served (SHA-256 byte-identical copy in `web/public/images/client-supplied/`) on `/initiatives/flag-football` (A24 §5.2) and `/gallery` with the A24 §12 alt and a visible caption `TODO`. `hero-pic.jpg` (200 px) is **not** served — unusable without upscaling. `lagos-story-congratulation-graphic.jpg` is **not** served (fact source only, S22). `data/image-licences-addendum.csv` gained a `served_as` column recording all four decisions.
+
+**Conflicts reported, not silently resolved:**
+1. **A25 H1 is internally inconsistent** for this headline: `--fs-5` (88 px at 1280) + the 7fr/5fr 55/45 grid (607 px column) cannot produce "3–4 lines at 1280" — "Empowering Lagos" alone needs ~750 px. Four lines require either a ~70/30 split (violates 55/45) or an H1 ≤71 px (violates `--fs-5`). `reference/hero-preview.html` (same `--fs-5` + `14ch` + `7fr/5fr`) renders the same 5 lines. Kept `--fs-5` + 55/45; `hero-shots.mjs` caps the gate at 5 lines with the reasoning in-line.
+2. **A24 §2 does not list Initiatives or Next event**, but both exist in docs/02 and were kept (flagged here rather than dropped).
+3. News filters (All/Sports/Youth/…) from A24 §6 are not built — they need CMS posts to be meaningful.
+
+**Checks run:** typecheck 0 · lint 0 (2 documented `no-img-element` warnings) · build 0 · **e2e 78/78** · `hero-shots.mjs` PASS · screenshots at 360/768/1280 for home, About, Vision, Initiatives, flag football, Keep Fit Lagos, Gallery, Contact, Get involved, footer — **zero console errors on every route**.
+
+**Could not verify:** client approval of any A24 copy; the original 2400 px hero photo (still interim); Lighthouse and the full axe sweep (hardening phase); real-device rendering.
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
 | 20 Dec 2026 | 1 (Scaffold) | see table above | files created, structure verified | npm install, build, lint, typecheck, e2e |
 | 22 Dec 2026 | 1b (Hardening) | no new deps | typecheck, lint, build, hydration check, e2e 78/78 | Lighthouse, full axe sweep |
 | 22 Dec 2026 | 2 (Design v3) | Cormorant SC 500, Public Sans 400/600/700 (SIL OFL 1.1) | typecheck, lint, build, design-v3 + glyph-coverage checks, e2e 78/78 | client design approval, Lighthouse, real devices |
+| 22 Dec 2026 | 3 (Content + hero) | no new deps | typecheck, lint, build, e2e 78/78, hero-shots PASS (8 widths), route screenshots, zero console errors | client approval of all A24 copy, original 2400 px hero photo, A25 H1 line-count conflict, Lighthouse, full axe sweep |

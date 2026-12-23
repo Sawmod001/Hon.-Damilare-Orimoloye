@@ -3,10 +3,15 @@ import Link from "next/link";
 import RegistrationIntro from "@/components/ui/RegistrationIntro";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
 
+/**
+ * Youth registration — A24 §7 (DRAFT, client to approve).
+ * Data goes straight to the client's Google account; nothing is stored here.
+ */
+
 export const metadata: Metadata = {
   title: "Youth Registration",
   description:
-    "Register your interest in youth programmes with Hon. Damilare Orimoloye.",
+    "Tell us who you are and what you enjoy — free sessions, sports and events near you in Lagos.",
   alternates: { canonical: "/get-involved/youth" },
 };
 
@@ -17,38 +22,75 @@ export default function YouthRegistrationPage() {
     <div className="section">
       <div className="container">
         <RegistrationIntro
-          heading="Youth registration"
+          heading="Join the movement"
           formUrl={formUrl}
-          formButtonLabel="Register on Google Forms"
+          formButtonLabel="Open the registration form"
           intro={
             <>
               <p>
-                Register your interest to take part in Keep Fit Lagos, sports programmes and
-                youth stakeholder events across Lagos State. The form takes about two minutes.
+                Tell us who you are and what you enjoy. We will tell you about
+                free sessions, sports and events near you.
               </p>
               <p>
-                <strong>Who can register:</strong>{" "}
+                <strong>Who:</strong> Young people aged 18 and over in Lagos{" "}
                 <TodoPlaceholder
                   type="content"
-                  label="Eligibility criteria — ages, residency requirement. Default: 18+ Lagos residents."
+                  label="Confirm the age and residency line (A24 §7)"
+                  inline
+                />
+                .
+              </p>
+              <p>
+                <strong>What happens next:</strong> The team reviews each
+                response and contacts you about upcoming activities{" "}
+                <TodoPlaceholder
+                  type="content"
+                  label="Response time, from the office"
+                  inline
+                />
+                .
+              </p>
+              <p>
+                <strong>Is it free?</strong> Sessions such as Keep Fit Lagos are
+                free{" "}
+                <TodoPlaceholder
+                  type="content"
+                  label="Confirm whether every session is free"
+                  inline
+                />
+                .
+              </p>
+              <p>
+                <strong>I&apos;m outside Lagos:</strong>{" "}
+                <TodoPlaceholder
+                  type="content"
+                  label="Answer for people outside Lagos (A24 §7)"
                   inline
                 />
               </p>
               <p>
-                <strong>What happens next:</strong>{" "}
+                <strong>How do I remove my details?</strong> Email{" "}
                 <TodoPlaceholder
                   type="content"
-                  label="How the office uses the registration and expected response time."
+                  label="Office email address for data removal requests"
                   inline
                 />
+                .
               </p>
             </>
           }
           privacyNote={
             <p>
-              Your details go directly to Hon. Orimoloye&apos;s office via Google Forms and are not
-              stored on this site.{" "}
-              <Link href="/privacy">Privacy notice</Link>.
+              We only collect what we need to contact you. Your details are
+              kept in a secure Google account managed by the office and are not
+              used for advertising. Read the{" "}
+              <Link href="/privacy">Privacy notice</Link>{" "}
+              <TodoPlaceholder
+                type="legal"
+                label="Privacy notice wording for Google Forms sign-ups (A24 §7)"
+                inline
+              />
+              .
             </p>
           }
         />

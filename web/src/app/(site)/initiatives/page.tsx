@@ -1,32 +1,66 @@
 import type { Metadata } from "next";
 import { getAllInitiatives } from "@/lib/sanity/queries";
+import { FALLBACK_INITIATIVES } from "@/lib/initiative-fallback";
 import Link from "next/link";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import styles from "./page.module.css";
 
+/**
+ * Initiatives index — A24 §5 (DRAFT, client to approve).
+ * CMS cards win when documents exist; otherwise the four A24 §5 fallback
+ * cards render (Keep Fit Lagos · Flag football · Sports Fiesta · Supporting
+ * local football). "Youth stakeholder engagement" is on hold until approved
+ * (A24 §5), so it is not shown.
+ */
+
 export const metadata: Metadata = {
-  title: "Initiatives",
+  // A24 §11 — absolute so the layout template does not append the name twice.
+  title: { absolute: "Initiatives | Damilare Orimoloye" },
   description:
-    "Programmes and initiatives led by Hon. Damilare Orimoloye in Lagos.",
+    "Keep Fit Lagos, flag football and sport programmes for young people in Lagos.",
   alternates: { canonical: "/initiatives" },
 };
 
 export default async function InitiativesPage() {
   const initiatives = await getAllInitiatives();
+  const useFallback = initiatives.length === 0;
 
   return (
     <div className="section">
       <div className="container">
         <header className={styles.header}>
           <p className="eyebrow">Programmes</p>
-          <h1 className={styles.heading}>Initiatives</h1>
+          <h1 className={styles.heading}>What we are doing</h1>
           <p className={styles.intro}>
-            Work in sport, fitness and youth engagement across Lagos.
+            Programmes that get young people moving, playing and taking part.
           </p>
         </header>
 
-        {initiatives.length === 0 ? (
-          <p className="muted">No initiatives published yet. Check back soon.</p>
+        {useFallback ? (
+          <ul role="list" className={styles.grid}>
+            {FALLBACK_INITIATIVES.map((initiative) => (
+              <li key={initiative.slug}>
+                <article className={styles.card}>
+                  <Link
+                    href={`/initiatives/${initiative.slug}`}
+                    className={styles.cardLink}
+                  >
+                    <PhotoPlaceholder
+                      label={`Initiative: ${initiative.title}`}
+                      aspectRatio="4 / 3"
+                    />
+                    <div className={styles.cardBody}>
+                      <p className={`eyebrow ${styles.category}`}>
+                        {initiative.category}
+                      </p>
+                      <h2 className={styles.cardTitle}>{initiative.title}</h2>
+                      <p className={styles.cardSummary}>{initiative.summary}</p>
+                    </div>
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </ul>
         ) : (
           <ul role="list" className={styles.grid}>
             {initiatives.map((initiative) => (
@@ -42,7 +76,9 @@ export default async function InitiativesPage() {
                     />
                     <div className={styles.cardBody}>
                       {initiative.category && (
-                        <p className={`eyebrow ${styles.category}`}>{initiative.category}</p>
+                        <p className={`eyebrow ${styles.category}`}>
+                          {initiative.category}
+                        </p>
                       )}
                       <h2 className={styles.cardTitle}>{initiative.title}</h2>
                       <p className={styles.cardSummary}>{initiative.summary}</p>
