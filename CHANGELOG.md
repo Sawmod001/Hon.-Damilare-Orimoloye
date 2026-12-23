@@ -209,6 +209,8 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Could not verify:** Google Rich Results Test / Schema Markup Validator (needs a public URL — docs/14 item 41); OG/Twitter share cards (no approved 1200×630 image — item 39); Lighthouse re-run (Phase 4 numbers stand; no perf-affecting change was made); real-device rendering.
 
+**Merged to master (23 December 2026):** PRs #1–#6 merged in stacked order. Each PR was retargeted to `master` *before* merging because deleting a base branch **closes** (does not retarget) a downstream PR on GitHub — PR #2 was auto-closed this way and reopened after restoring its base branch. `git diff` between `master` and the Phase 5 tip is empty, so every check above applies to `master` exactly (typecheck re-verified on master: 0). No deploy was triggered — production remains a deliberate `vercel --prod` step (docs/DEPLOY.md). The two `.jfif` files dropped at the repo root on 23 December were deleted: SHA-256-identical duplicates of `hero-pic.jpg` (200×200) and `pic-2-studio.jpg` (447×447), so the genuine ≥1200 px hero original is still outstanding (docs/14 items 3/29; A26 production gate).
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
