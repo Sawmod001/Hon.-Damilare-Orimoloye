@@ -56,11 +56,20 @@
   border-radius: var(--radius-2);
   box-shadow: var(--shadow-1);
   overflow: hidden;
-  transition: box-shadow var(--dur-fast) var(--ease);
+  transition:
+    box-shadow var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
 .card:hover {
   box-shadow: var(--shadow-2);
+}
+
+/* Pointer-only lift so touch taps do not leave a sticky transform */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
 }
 
 /* The entire card is one link with one focus ring */

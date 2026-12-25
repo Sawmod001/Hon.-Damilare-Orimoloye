@@ -1,4 +1,9 @@
-/* SiteHeader styles — tokens only, no hard-coded values */
+/* SiteHeader styles — tokens only, no hard-coded values.
+   Mobile menu: the panel drops BELOW the sticky header (top: --header-h)
+   and the hamburger morphs into an X in the header, so the toggle is the
+   single, always-visible close control. (The old panel used inset: 0 and
+   sat UNDER the opaque header — its own ✕ button was hidden behind it,
+   which read as "the menu bar is not working".) */
 
 .header {
   position: sticky;
@@ -8,6 +13,33 @@
   background: var(--bg-page);
   border-bottom: 1px solid var(--border);
   /* Solid background — no blur only (legibility rule) */
+  transition:
+    background-color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease);
+}
+
+/* Menu open: the header turns ink so it reads as one continuous sheet
+   with the panel below it (paper wordmark/bars on ink). */
+.headerOpen {
+  background: var(--bg-inverse);
+  border-bottom-color: var(--border-inverse);
+}
+
+.headerOpen .wordmark {
+  color: var(--text-inverse);
+}
+
+.headerOpen .wordmark:hover {
+  color: var(--c-accent); /* gold text is allowed on ink (A05) */
+}
+
+.headerOpen .bar {
+  background: var(--text-inverse);
+}
+
+.headerOpen .menuToggle:focus-visible,
+.mobilePanel :focus-visible {
+  outline-color: var(--focus-ring-on-dark);
 }
 
 .inner {
@@ -28,6 +60,7 @@
   letter-spacing: 0.01em;
   flex-shrink: 0;
   line-height: 1;
+  transition: color var(--dur-fast) var(--ease);
 }
 
 .wordmark:hover {
@@ -107,47 +140,72 @@
   transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
 }
 
-/* Mobile full-screen panel ------------------------------------------------- */
+/* Hamburger → X morph: bar 1 drops one bar-height + one gap and rotates,
+   bar 2 fades, bar 3 rises and counter-rotates (calc mirrors the 2px bar
+   height and 5px gap declared above). This is state communication, so it
+   is NOT gated on no-preference — the global reduced-motion kill-switch
+   simply makes it instant. */
+.menuToggleOpen .bar:nth-child(1) {
+  transform: translateY(calc(2px + 5px)) rotate(45deg);
+}
+
+.menuToggleOpen .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menuToggleOpen .bar:nth-child(3) {
+  transform: translateY(calc(-2px - 5px)) rotate(-45deg);
+}
+
+/* Mobile panel — sits BELOW the header so the morphing toggle stays
+   visible; ink sheet with its own scroll and contained overscroll. */
 .mobilePanel {
   position: fixed;
-  inset: 0;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 99;
   background: var(--bg-inverse);
   color: var(--text-inverse);
   display: flex;
   flex-direction: column;
-  padding: var(--sp-6) var(--gutter);
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--gutter) var(--sp-6);
   overflow-y: auto;
-  /* Animate in */
-  animation: panelIn var(--dur-base) var(--ease) both;
+  /* No scroll chaining to the locked body behind the panel */
+  overscroll-behavior: contain;
+}
+
+/* Entrance choreography (docs/07: opacity/transform only, once). Gated on
+   no-preference so reduced motion renders the panel statically. Staggered
+   link delays use nth-child because inline style attributes are blocked
+   by the nonce CSP (style-src). */
+@media (prefers-reduced-motion: no-preference) {
+  .mobilePanel {
+    animation: panelIn var(--dur-base) var(--ease) backwards;
+  }
+
+  .mobileNavList li {
+    animation: linkIn var(--dur-base) var(--ease) backwards;
+  }
+
+  .mobileNavList li:nth-child(1) { animation-delay: 40ms; }
+  .mobileNavList li:nth-child(2) { animation-delay: 80ms; }
+  .mobileNavList li:nth-child(3) { animation-delay: 120ms; }
+  .mobileNavList li:nth-child(4) { animation-delay: 160ms; }
+  .mobileNavList li:nth-child(5) { animation-delay: 200ms; }
+  .mobileNavList li:nth-child(6) { animation-delay: 240ms; }
 }
 
 @keyframes panelIn {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mobilePanel {
-    animation: none;
-  }
-}
-
-.panelClose {
-  align-self: flex-end;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--tap-min);
-  min-height: var(--tap-min);
-  background: none;
-  border: 2px solid var(--c-muted-on-dark);
-  border-radius: var(--radius-1);
-  color: var(--text-inverse);
-  font-size: var(--fs-1);
-  cursor: pointer;
-  margin-bottom: var(--sp-6);
-  flex-shrink: 0;
+@keyframes linkIn {
+  from { opacity: 0; transform: translateY(var(--sp-3)); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .mobileNavList {
@@ -156,32 +214,43 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  flex: 1;
 }
 
 .mobileNavLink {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min); /* ≥44px rows for touch */
   font-family: var(--font-display);
   font-size: var(--fs-3);
   color: var(--text-inverse);
   text-decoration: none;
-  padding-block: var(--sp-4);
+  padding-block: var(--sp-3);
   border-bottom: 1px solid var(--border-inverse);
-  transition: color var(--dur-fast) var(--ease);
+  transition:
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
 .mobileNavLink:hover {
   color: var(--c-accent);
 }
 
+/* Pointer-only nudge so touch taps do not leave a sticky translate */
+@media (hover: hover) {
+  .mobileNavLink:hover {
+    transform: translateX(var(--sp-2));
+  }
+}
+
 .mobileNavLinkActive {
   color: var(--c-accent);
 }
 
+/* CTA pinned to the bottom of the panel: auto margin absorbs free space,
+   the panel gap keeps spacing when the list overflows on short screens. */
 .mobileCta {
-  margin-top: var(--sp-7);
-  padding-top: var(--sp-6);
+  margin-top: auto;
+  padding-top: var(--sp-5);
   border-top: 1px solid var(--border-inverse);
 }
 

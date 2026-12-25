@@ -13,9 +13,14 @@
   overflow: clip;
 }
 
-/* A26 INTERIM flag — red bar, white text (6.63:1) */
+/* A26 INTERIM flag — red bar, white text (6.63:1). Full-width bar above
+   the grid; max-width:none beats the global p{max-width:var(--measure)}
+   rule that was capping it at ~600px on desktop. */
 .interimFlag {
   margin: 0;
+  align-self: stretch;
+  width: 100%;
+  max-width: none;
   background: var(--c-danger);
   color: var(--c-white);
   font-family: var(--font-ui);
@@ -78,6 +83,35 @@
 .secondaryBtn {
   color: var(--text-inverse);
   border-color: var(--text-inverse-muted);
+}
+
+/* ── Load entrance (docs/07: fade-up once, opacity/transform only,
+   delays kept short so reading is never delayed). Gated on
+   no-preference so reduced motion gets static content. ───────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow,
+  .heading,
+  .lead,
+  .actions,
+  .photoCol {
+    animation: heroIn var(--dur-base) var(--ease) both;
+  }
+
+  .heading { animation-delay: 60ms; }
+  .lead { animation-delay: 120ms; }
+  .actions { animation-delay: 180ms; }
+  .photoCol { animation-delay: 90ms; }
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sp-3));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Portrait column ─────────────────────────────────────────────────── */
