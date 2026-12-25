@@ -42,9 +42,15 @@ export default function RegistrationIntro({
             <span className="visually-hidden">(opens in a new tab)</span>
           </a>
         ) : (
-          <button className="btn" disabled aria-disabled="true">
-            {/* A24 §10 microcopy for a form that is not wired yet */}
-            Form opening soon{" "}
+          <div className={styles.pending}>
+            <button className="btn" disabled aria-disabled="true">
+              {/* A24 §10 microcopy for a form that is not wired yet */}
+              Form opening soon
+            </button>
+            {/* The chip sits OUTSIDE the button on purpose: .btn is
+                white-space: nowrap, so the long label inside it stretched the
+                row to ~1400px and caused 1037px of horizontal overflow at
+                390px. Below the button it wraps freely. */}
             <span className={styles.unavailable}>
               <TodoPlaceholder
                 type="content"
@@ -52,7 +58,7 @@ export default function RegistrationIntro({
                 inline
               />
             </span>
-          </button>
+          </div>
         )}
       </div>
 
