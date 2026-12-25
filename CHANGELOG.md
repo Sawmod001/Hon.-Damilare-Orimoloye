@@ -211,6 +211,24 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Merged to master (23 December 2026):** PRs #1–#6 merged in stacked order. Each PR was retargeted to `master` *before* merging because deleting a base branch **closes** (does not retarget) a downstream PR on GitHub — PR #2 was auto-closed this way and reopened after restoring its base branch. `git diff` between `master` and the Phase 5 tip is empty, so every check above applies to `master` exactly (typecheck re-verified on master: 0). No deploy was triggered — production remains a deliberate `vercel --prod` step (docs/DEPLOY.md). The two `.jfif` files dropped at the repo root on 23 December were deleted: SHA-256-identical duplicates of `hero-pic.jpg` (200×200) and `pic-2-studio.jpg` (447×447), so the genuine ≥1200 px hero original is still outstanding (docs/14 items 3/29; A26 production gate).
 
+### Mobile polish — 25 December 2026 — menu fix, overflow fix, motion
+
+**Reported problems.** "The menu bar at the top is not working" and general mobile misalignment. Root cause of the menu bug: the panel used `position: fixed; inset: 0` with `z-index: 99` *inside* the sticky header (`z-index: 100`), so the opaque header covered the panel's own close button (a sliver only) and the hamburger never changed state — taps near the top hit the header. The failure did not reproduce in Chrome emulation at 390x844 (the emulated flow passed even before the fix), so the reporter's device/browser is still unknown.
+
+**Fixes.**
+- Menu: panel now sits below the header (`top: var(--header-h)`); the hamburger morphs into an X (single close control, no separate close button); the header turns ink while open; links stagger in at 40 ms steps (`nth-child` — the nonce CSP blocks inline `style`); gold active state; CTA pinned to the bottom; `overscroll-behavior: contain`. Closes on link tap, Esc, wordmark tap and `popstate`.
+- Horizontal overflow (1037 px at 390 px on `/get-involved/youth` and `/volunteer`): the long TODO chip sat inside the disabled `.btn` (`white-space: nowrap`); it now renders below the button where it wraps. Audit: all 14 routes `overflowPx: 0` at 390.
+- INTERIM flag stopped at ~599 px on desktop: the global `p { max-width: var(--measure) }` capped it; `max-width: none` added (verified 1440/1440).
+- Footer links are now >=44 px rows (tap-target DoD).
+
+**Motion (docs/07).** Hero load entrance (staggered fade-up, delays <=180 ms so reading is never delayed); one-shot home section reveal via the new `ScrollReveal` client component (IntersectionObserver; only offscreen sections are ever hidden; content visible without JS; skipped under `prefers-reduced-motion`; print guard added); card hover lift under `@media (hover: hover)`. Tokens only, opacity/transform only, no animation libraries.
+
+**Checks run:** typecheck 0 · lint 0 (3 documented `no-img-element` warnings) · **unit 30/30** · build 0 · **e2e 204/204** (3 projects, menu keyboard test + axe sweeps green) · `scripts/mobile-audit.mjs` 14 routes at 390 zero overflow + menu interaction pass · `scripts/reveal-check.mjs` 11/11 sections reveal, flag 1440/1440 · Impeccable detect: 1 false positive (pre-existing `.prose blockquote` rule).
+
+**Could not verify:** the original failing device/browser (details not yet provided); Lighthouse re-run; real-device rendering.
+
+**Merged to master (25 December 2026):** PR #7 (`feat/mobile-polish`, 4 commits) merged as merge commit `119d2da`. No new dependencies (AGENTS 9). No deploy was triggered — production remains a deliberate `vercel --prod` step (docs/DEPLOY.md). News-fallback WIP from the interrupted subagent was preserved on branch `feat/news-fallback` (commit `6535c97`), not merged.
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
@@ -220,3 +238,4 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 | 22 Dec 2026 | 3 (Content + hero) | no new deps | typecheck, lint, build, e2e 78/78, hero-shots PASS (8 widths), route screenshots, zero console errors | client approval of all A24 copy, original 2400 px hero photo, A25 H1 line-count conflict, Lighthouse, full axe sweep |
 | 22 Dec 2026 | 4 (Hardening) | @lhci/cli 0.18.0 | typecheck, lint, unit 14/14, build, e2e 144/144 (axe all routes), hero-shots PASS, lhci autorun exit 0 | Performance ≥90 (0.69–0.75 in this lab, see above), INP, real devices, 1366×768 exact |
 | 23 Dec 2026 | 5 (Launch readiness) | pnpm overrides: js-yaml 3.15.2, smol-toml 1.9.1, minimatch 11.0.10 | typecheck, lint, unit 30/30, build, e2e 204/204, header check ×4 routes, pnpm audit → 0 vulns (re-run after overrides) | Rich Results Test (needs public URL), OG cards (needs 1200×630 image), Lighthouse re-run, real devices |
+| 25 Dec 2026 | 7 (Mobile polish) | no new deps | typecheck, lint, unit 30/30, build, e2e 204/204 (incl. menu keyboard test), mobile-audit 14 routes overflow 0, reveal-check 11/11 sections, flag 1440/1440 | the reporter's original device/browser, Lighthouse re-run, real devices |
