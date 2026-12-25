@@ -26,7 +26,9 @@ import {
   getAlbumStrip,
   getHighlights,
   getVisionPriorities,
+  type PostCard,
 } from "@/lib/sanity/queries";
+import { FALLBACK_POSTS } from "@/lib/news-fallback";
 import { urlFor } from "@/lib/sanity/image";
 import { personJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 
@@ -82,6 +84,20 @@ export default async function HomePage() {
   const youthFormUrl =
     siteSettings?.youthFormUrl ?? process.env.NEXT_PUBLIC_FORM_YOUTH_URL ?? undefined;
 
+  // "From the office": CMS posts win; the sourced press fallback fills the
+  // section while the CMS has none (src/lib/news-fallback.ts).
+  const officePosts: PostCard[] =
+    latestPosts.length > 0
+      ? latestPosts
+      : FALLBACK_POSTS.slice(0, 3).map((post) => ({
+          _id: `fallback:${post.slug}`,
+          title: post.title,
+          slug: { current: post.slug },
+          publishedAt: post.publishedAt,
+          category: post.category,
+          summary: post.summary,
+        }));
+
   // Hero image: CMS siteSettings.heroImage when the client uploads the
   // original (A26 swap path), else the bundled interim portrait.
   const heroImageSrc =
@@ -112,7 +128,7 @@ export default async function HomePage() {
       <VisionStripSection priorities={visionPriorities} />
       <NextEventSection event={upcomingEvents[0] ?? null} />
       <InTheNewsSection />
-      <LatestNewsSection posts={latestPosts} />
+      <LatestNewsSection posts={officePosts} />
       <GalleryStripSection photos={galleryPhotos} />
       <GetInvolvedBand youthFormUrl={youthFormUrl} />
     </>

@@ -8,6 +8,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { FALLBACK_INITIATIVES } from "../src/lib/initiative-fallback";
+import { FALLBACK_POSTS } from "../src/lib/news-fallback";
 
 const WEB = path.resolve(__dirname, "..");
 const ROOT = path.resolve(WEB, "..");
@@ -116,6 +117,72 @@ test("initiative fallbacks are unique, sourced and within the summary budget", (
         `${item.slug}: unsourced delivery claim`,
       ).toBe(false);
     }
+  }
+});
+
+// ── News fallback (sourced press posts) ──────────────────────────────────────
+
+const NEWS_CATEGORIES = ["Youth", "Sports", "Community", "Statements", "Media"];
+
+test("news fallback posts are unique, sourced and within the copy budgets", () => {
+  const slugs = FALLBACK_POSTS.map((p) => p.slug);
+  expect(new Set(slugs).size, "duplicate news fallback slugs").toBe(slugs.length);
+  expect(slugs).toEqual([
+    "2025-sports-fiesta",
+    "keep-fit-lagos-expansion",
+    "flag-football-national-sports-festival",
+    "showtime-flag-football-hailed",
+    "keep-fit-lagos-one-year",
+    "keep-fit-lagos-november",
+    "ikorodu-city-visit",
+    "support-for-lagos-clubs",
+  ]);
+
+  // The eight register entries this feature is allowed to use.
+  const usedIds = FALLBACK_POSTS.flatMap((p) => p.sources.map((s) => s.id));
+  expect([...usedIds].sort()).toEqual(
+    ["S1", "S17", "S2", "S21", "S3", "S6", "S7", "S8"].sort(),
+  );
+
+  for (const post of FALLBACK_POSTS) {
+    expect(
+      NEWS_CATEGORIES,
+      `${post.slug}: category outside the CMS post values`,
+    ).toContain(post.category);
+
+    // Dates are the register dates, written as ISO 8601 for Africa/Lagos.
+    expect(
+      post.publishedAt,
+      `${post.slug}: publishedAt must be ISO 8601 with +01:00`,
+    ).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+01:00$/);
+
+    expect(post.summary.length, `${post.slug} summary > 160 chars`).toBeLessThanOrEqual(160);
+    expect(post.seoTitle.length, `${post.slug} seoTitle > 60 chars`).toBeLessThanOrEqual(60);
+    expect(post.seoDescription.length, `${post.slug} seoDescription > 155 chars`).toBeLessThanOrEqual(155);
+    expect(post.body.length, `${post.slug} needs 2-4 paragraphs`).toBeGreaterThanOrEqual(2);
+    expect(post.body.length, `${post.slug} has too many paragraphs`).toBeLessThanOrEqual(4);
+
+    expect(post.sources.length, `${post.slug} has no sources`).toBeGreaterThan(0);
+    for (const s of post.sources) expectSource(s.id, s.href, post.slug);
+
+    // Titles are the press headlines as published in the register — no
+    // invented titles (AGENTS rule 1).
+    const row = SOURCES.find((s) => s.id === post.sources[0]?.id);
+    expect(post.title, `${post.slug}: title must match the register`).toBe(row?.title);
+
+    const copy = [post.summary, post.seoTitle, post.seoDescription, ...post.body].join("\n");
+    // AGENTS rule 12: no delivery claims in fallback copy
+    expect(
+      /\b(completed|commissioned|delivered|inaugurated)\b/i.test(copy),
+      `${post.slug}: unsourced delivery claim`,
+    ).toBe(false);
+    // AGENTS rule 7 / docs/12: no political wording anywhere
+    expect(
+      /\b(votes?|ballots?|elections?|campaigns?|candidacy)\b/i.test(copy),
+      `${post.slug}: political wording`,
+    ).toBe(false);
+    // AGENTS rule 13: no personal contact details in fallback copy
+    expect(/\b\d{7,}\b/.test(copy), `${post.slug}: looks like a phone number`).toBe(false);
   }
 });
 
