@@ -283,7 +283,9 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 - **A04's "<100 KB total" is knowingly EXCEEDED — recorded, not hidden:** pair runtime on a Yoruba page ≈ **182 KB** (Fraunces 40.5 + Inter Tight 141.8; ≈166 KB preloaded across the same 4 files). The in-budget alternative (Plus Jakarta Sans, pair ≈96.6 KB) stays documented in `web/src/lib/fonts/index.ts` and can be restored by swapping the `fontUI` call — `guardrails.spec.ts` asserts whichever family list ships.
 - Licence verified: Inter Tight © Inter Project Authors, 2022, **SIL OFL 1.1** (google/fonts `OFL.txt`).
 - Files: `fonts/index.ts` (byte table + override rationale), both token files, root `addendum-overrides.css`, `style-tile.html`, `guardrails.spec.ts`, `glyph-coverage.mjs`, `design-v3-check.mjs`, `font-candidate-test.mjs`.
-- **Checks run:** typecheck 0 · lint 0 (3 documented `no-img-element` warnings) · **unit 31/31** · build 0 · glyph-coverage / design-v3-check / hero-shots / e2e — see the 8b row below.
+- **Checks run:** typecheck 0 · lint 0 (3 documented `no-img-element` warnings) · **unit 31/31** · build 0 (`ALLOW_TODO=1`) · **e2e 204/204** · glyph-coverage PASS · design-v3-check PASS · shipped-cmap union PASS 21/21 · hero-shots PASS (8 widths) · 1440 hero eyeballed.
+
+**Merged to master (26 December 2026):** PR #10 (`feat/inter-tight`, 2 commits) merged as `8f241d2`.
 
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
@@ -296,3 +298,5 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 | 23 Dec 2026 | 5 (Launch readiness) | pnpm overrides: js-yaml 3.15.2, smol-toml 1.9.1, minimatch 11.0.10 | typecheck, lint, unit 30/30, build, e2e 204/204, header check ×4 routes, pnpm audit → 0 vulns (re-run after overrides) | Rich Results Test (needs public URL), OG cards (needs 1200×630 image), Lighthouse re-run, real devices |
 | 25 Dec 2026 | 7 (Mobile polish) | no new deps | typecheck, lint, unit 30/30, build, e2e 204/204 (incl. menu keyboard test), mobile-audit 14 routes overflow 0, reveal-check 11/11 sections, flag 1440/1440 | the reporter's original device/browser, Lighthouse re-run, real devices |
 | 26 Dec 2026 | 8 (Typography + Lenis) | lenis 1.3.32 (user-requested, docs/07 conflict recorded); Fraunces 500 + Plus Jakarta Sans 400/600/700 (SIL OFL 1.1) | typecheck, lint, unit 30/30, build, e2e 204/204, glyph-coverage PASS, design-v3-check PASS, cmap union 21/21, hero-shots 8 widths PASS, hydration PASS, reveal 11/11, mobile-audit overflow 0, screenshot-audit 0 console errors, lhci autorun exit 0 (A11y/SEO/BP 1.00, perf warn unchanged) | mobile-hero eyeball (image-viewer byte bug), client approval of faces, Inter Tight budget override, real devices |
+| 26 Dec 2026 | 9 (News fallback, PR #9) | no new deps | typecheck, lint, unit 31/31, build, e2e 204/204 in the branch worktree | rendering with a real CMS, client approval of fallback copy |
+| 26 Dec 2026 | 8b (Inter Tight override, PR #10) | Inter Tight 400/600/700 replaces Plus Jakarta Sans (client-approved A04 <100 KB exceed; pair ≈182 KB) | typecheck, lint, unit 31/31, build, e2e 204/204, glyph-coverage PASS, design-v3-check PASS, cmap union 21/21, hero-shots 8 widths PASS, 1440 hero eyeballed | mobile-hero eyeball (image-viewer byte bug), real devices |

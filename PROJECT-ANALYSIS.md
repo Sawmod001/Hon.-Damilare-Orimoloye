@@ -8,7 +8,7 @@
 
 A mobile-first, server-rendered personal leadership website for Hon. Damilare Orimoloye (Youth Leader, APC Lagos State; Senior Special Assistant to the Lagos State Governor on Sports — only client-confirmed titles are published). Built as a Next.js App Router application with Sanity as the headless CMS, Google Forms for registration, and Vercel for hosting.
 
-**State of the build:** eight pull requests merged to `master` (Phases 0–8); the full quality gate is green — typecheck 0, lint 0 (3 documented warnings), unit **30/30**, build 0, e2e **204/204** (chromium + 390 px + 360 px projects, axe sweeps on every route), zero console errors in the production build, `pnpm audit --prod` 0 vulnerabilities. A preview deployment is live and team-protected.
+**State of the build:** nine pull requests merged to `master` (Phases 0–8); the full quality gate is green — typecheck 0, lint 0 (3 documented warnings), unit **31/31**, build 0, e2e **204/204** (chromium + 390 px + 360 px projects, axe sweeps on every route), zero console errors in the production build, `pnpm audit --prod` 0 vulnerabilities. A preview deployment is live and team-protected.
 
 **What blocks launch** is not code: client-owned accounts (Sanity project, Vercel production env), real content (biography, hero photo ≥1200 px, form URLs, legal text), domain DNS, and explicit launch approval. Everything client-dependent is tracked as a visible `TODO(content|brand|legal|tech)` placeholder and logged in `docs/14-open-items.md` (43 items; 1 closed).
 
