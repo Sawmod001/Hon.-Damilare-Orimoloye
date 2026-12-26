@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { fontDisplay, fontUI, fontBody } from "@/lib/fonts";
+import { fontDisplay, fontUI } from "@/lib/fonts";
 import "@/styles/globals.css";
 
 /**
@@ -46,11 +46,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en-NG"
-      className={[
-        fontDisplay.variable,
-        fontUI.variable,
-        fontBody.variable,
-      ].join(" ")}
+      className={[fontDisplay.variable, fontUI.variable].join(" ")}
     >
       <head>
         {/*

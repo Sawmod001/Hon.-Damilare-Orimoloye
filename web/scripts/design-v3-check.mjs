@@ -1,8 +1,9 @@
 ﻿/**
  * Phase 2 (design v3) verification â€” docs/A04-typography-v3.md,
  * docs/A05-colour-v3.md.
- *   1. Fonts actually loaded (Cormorant SC, Public Sans)
- *   2. Display face renders lowercase as SMALL CAPS (the signature move)
+ *   1. Fonts actually loaded (Fraunces, Plus Jakarta Sans)
+ *   2. Display headings use SMALL CAPS via font-variant-caps (the
+ *      signature move — Fraunces has no smcp, so caps are synthesised)
  *   3. Yoruba test string: no tofu (glyph present) in display + body
  *   4. Gold palette applied (button fill = #D4A35A, ink text on it)
  *   5. Console errors; screenshots for eyeball check
@@ -31,9 +32,9 @@ const report = await page.evaluate(async () => {
   // Subset faces (unicode-range) load lazily â€” force every face that can
   // serve this text to load before measuring.
   try {
-    await document.fonts.load(`64px 'Cormorant SC'`, YORUBA);
-    await document.fonts.load(`64px 'Public Sans'`, YORUBA);
-    await document.fonts.load(`700 64px 'Public Sans'`, YORUBA);
+    await document.fonts.load(`64px 'Fraunces'`, YORUBA);
+    await document.fonts.load(`64px 'Plus Jakarta Sans'`, YORUBA);
+    await document.fonts.load(`700 64px 'Plus Jakarta Sans'`, YORUBA);
   } catch { /* some browsers reject per-char loads */ }
 
   // Coverage: width in target family vs width with ONLY a nonexistent
@@ -54,9 +55,10 @@ const report = await page.evaluate(async () => {
     return suspect;
   }
 
-  // Small caps: in a SC face BOTH "h" and "x" render as small-cap glyphs at
-  // ~0.7-0.9 of full cap height. In a normal face "x" is an x-height glyph
-  // (~0.5) while "h" is a full ascender (~0.95-1.1).
+  // Small caps: Fraunces has no smcp feature, so display rules set
+  // `font-variant-caps: small-caps` (browser synthesises scaled caps).
+  // Verdict = the h1's computed style; canvas ratios of the raw face
+  // (always ~0.5 for x) are kept as controls.
   function ratios(family) {
     ctx.font = `100px ${family}`;
     const H = ctx.measureText("H").actualBoundingBoxAscent;
@@ -78,13 +80,14 @@ const report = await page.evaluate(async () => {
     displayFamily: h1 ? cs(h1).fontFamily : "(no h1)",
     bodyFamily: cs(document.body).fontFamily,
     smallCapsRatio: {
-      cormorant: ratios("'Cormorant SC', NoSuchFontXYZ"),
+      h1Computed: h1 ? cs(h1).fontVariantCaps : "(no h1)",
+      frauncesRaw: ratios("'Fraunces', NoSuchFontXYZ"),
       georgiaControl: ratios("Georgia, NoSuchFontXYZ"),
       verdanaControl: ratios("Verdana, NoSuchFontXYZ"),
     },
     yoruba: {
-      displaySuspectChars: coverage("Cormorant SC", yorubaChars),
-      bodySuspectChars: coverage("Public Sans", yorubaChars),
+      displaySuspectChars: coverage("Fraunces", yorubaChars),
+      bodySuspectChars: coverage("Plus Jakarta Sans", yorubaChars),
       sample: YORUBA,
     },
     gold: btn ? {
@@ -99,9 +102,9 @@ const report = await page.evaluate(async () => {
 // Verdicts
 const sc = report.smallCapsRatio;
 sc.verdict =
-  sc.cormorant.x >= 0.65 && Math.abs(sc.cormorant.h - sc.cormorant.x) < 0.15
-    ? "PASS: lowercase renders as small caps (h and x both ~cap height)"
-    : "CHECK: h=" + sc.cormorant.h + " x=" + sc.cormorant.x;
+  sc.h1Computed === "small-caps"
+    ? "PASS: h1 uses font-variant-caps: small-caps (synthesised for Fraunces)"
+    : "FAIL: h1 font-variant-caps = " + sc.h1Computed;
 report.yoruba.displayPass = report.yoruba.displaySuspectChars.length === 0;
 report.yoruba.bodyPass = report.yoruba.bodySuspectChars.length === 0;
 report.gold.expected = "rgb(212, 163, 90) fill, rgb(11, 27, 46) text";

@@ -1,5 +1,5 @@
 .header { margin-bottom: var(--sp-8); max-width: var(--measure); }
-.heading { font-family: var(--font-display); font-size: var(--fs-4); letter-spacing: var(--tracking-display); margin: var(--sp-3) 0 var(--sp-2); line-height: var(--lh-tight); }
+.heading { font-family: var(--font-display); font-variant-caps: small-caps; font-size: var(--fs-4); letter-spacing: var(--tracking-display); margin: var(--sp-3) 0 var(--sp-2); line-height: var(--lh-tight); }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-5); }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 .figure { margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); }

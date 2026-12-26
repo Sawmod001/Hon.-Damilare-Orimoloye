@@ -39,9 +39,12 @@ h1, h2, h3, h4 {
 
 h1, .display {
   font-family: var(--font-display);
-  font-weight: 500; /* A04 display weight; Cormorant SC 500 is the only
+  font-weight: 500; /* A04 display weight; Fraunces 500 is the only
                        display weight loaded — explicit so no heading
                        inherits the UA bold default (faux bold) */
+  /* Fraunces has no smcp feature: synthesised small caps match the
+     ayoolawande.com reference look (A04 sanctions font-variant-caps). */
+  font-variant-caps: small-caps;
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
 }

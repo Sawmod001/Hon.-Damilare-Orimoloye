@@ -42,10 +42,13 @@
   --border-inverse: rgb(255 255 255 / 0.1);    /* hairline on ink/navy */
 
   /* ---------- Typography ---------- */
-  /* TODO(tech): confirm final families + licences, self-host WOFF2 (see docs/04-typography.md). Fallbacks are system stacks. */
-  --font-display: "Cormorant SC", Georgia, "Times New Roman", serif;
-  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Final families (docs/A04-typography-v3.md, CHANGELOG.md): Fraunces 500
+     display + Plus Jakarta Sans 400/600/700 body/UI, both SIL OFL 1.1,
+     self-hosted via next/font (WOFF2 in /_next/static/media). Fraunces has
+     no smcp feature — display rules add font-variant-caps: small-caps. */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);      /* body 16-18px */
   --fs-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
