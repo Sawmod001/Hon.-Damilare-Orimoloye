@@ -50,12 +50,17 @@
   --border-inverse: rgb(255 255 255 / 0.1);    /* hairline on ink/navy */
 
   /* ---------- Typography (docs/A04-typography-v3.md) ----------
-     Two families only: serif small-caps display + one sans for body/UI.
-     Display face changed from Playfair Display SC to Cormorant SC —
-     Playfair lacks Ṣ/ṣ (Yoruba test string fails); see CHANGELOG.md. */
-  --font-display: "Cormorant SC", Georgia, "Times New Roman", serif;
-  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+     Two families only: display serif + one sans for body/UI.
+     FACE CHANGE (CHANGELOG.md): Cormorant SC → Fraunces, Public Sans →
+     Plus Jakarta Sans — to match the ayoolawande.com reference look while
+     staying Yoruba-safe and inside the A04 <100 KB budget (Playfair
+     Display SC, the reference's face, lacks Ṣ/ṣ and cannot ship; Inter
+     Tight was closest to the reference's Satoshi but measured 141.8 KB
+     runtime fetch — see fonts/index.ts). Fraunces has no smcp feature,
+     so display rules add font-variant-caps: small-caps. */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --fs-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);

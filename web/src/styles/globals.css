@@ -39,9 +39,12 @@ h1, h2, h3, h4 {
 
 h1, .display {
   font-family: var(--font-display);
-  font-weight: 500; /* A04 display weight; Cormorant SC 500 is the only
+  font-weight: 500; /* A04 display weight; Fraunces 500 is the only
                        display weight loaded — explicit so no heading
                        inherits the UA bold default (faux bold) */
+  /* Fraunces has no smcp feature: synthesised small caps match the
+     ayoolawande.com reference look (A04 sanctions font-variant-caps). */
+  font-variant-caps: small-caps;
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
 }
@@ -300,6 +303,52 @@ a:hover {
 .prose th {
   background: var(--bg-surface);
   font-weight: 700;
+}
+
+/* ── Scroll reveal (home sections; see components/ui/ScrollReveal) ──────
+   JS adds .reveal-pending ONLY to offscreen sections, and the transition
+   lives on the .reveal-in rule so hiding is instant (no flash) while the
+   reveal itself fades up. Content is visible by default without JS. */
+.reveal-ready .reveal-pending {
+  opacity: 0;
+  transform: translateY(var(--sp-3));
+}
+
+.reveal-ready .reveal-pending.reveal-in {
+  transition:
+    opacity var(--dur-base) var(--ease),
+    transform var(--dur-base) var(--ease);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Belt and braces: never leave content hidden under reduced motion or in
+   print (full-page captures and printers do not scroll/intersect) */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Lenis smooth scrolling (client-requested) ─────────────────────────────
+   docs/07 says "CSS only, no animation libraries" — the client asked for
+   Lenis, so this is a recorded conflict (CHANGELOG.md), not a silent one.
+   Official Lenis interop rules; Lenis is never started under
+   prefers-reduced-motion (components/layout/SmoothScroll.tsx). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 /* ── Reduced motion ──────────────────────────────────────────────────────── */

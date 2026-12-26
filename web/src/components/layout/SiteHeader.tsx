@@ -4,7 +4,10 @@
  * SiteHeader
  * - Sticky, solid background (no blur-only: legibility rule)
  * - Desktop ≥1024: inline nav
- * - Mobile <1024: hamburger → full-screen panel with focus trap
+ * - Mobile <1024: hamburger → panel BELOW the header (top: --header-h)
+ *   with focus trap. The hamburger morphs into an X, so the toggle in the
+ *   header is the single close control — the old inset:0 panel sat under
+ *   the opaque header and hid its own ✕ button behind it.
  * - Esc closes menu, focus returns to toggle button
  * - aria-expanded on toggle, aria-modal on panel
  * - Get involved = accent button (rightmost nav item)
@@ -14,6 +17,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { startSmoothScroll, stopSmoothScroll } from "@/lib/smooth-scroll";
 import styles from "./SiteHeader.module.css";
 
 const NAV_ITEMS = [
@@ -65,7 +69,8 @@ export default function SiteHeader() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Esc to close
+  // Esc to close; browser back/forward also closes because the route is
+  // changing (both fire from event handlers, not from the effect body).
   useEffect(() => {
     if (!menuOpen) return;
     function handleEsc(e: KeyboardEvent) {
@@ -74,14 +79,27 @@ export default function SiteHeader() {
         toggleRef.current?.focus();
       }
     }
+    function handlePopState() {
+      setMenuOpen(false);
+    }
     document.addEventListener("keydown", handleEsc);
-    return () => document.removeEventListener("keydown", handleEsc);
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      document.removeEventListener("keydown", handleEsc);
+      window.removeEventListener("popstate", handlePopState);
+    };
   }, [menuOpen]);
 
-  // Prevent body scroll when menu open
+  // Prevent body scroll when menu open. Lenis must pause too — otherwise
+  // it keeps a stale scroll target and the page jumps when the lock lifts.
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (menuOpen) stopSmoothScroll();
+    else startSmoothScroll();
+    return () => {
+      document.body.style.overflow = "";
+      startSmoothScroll();
+    };
   }, [menuOpen]);
 
   useFocusTrap(panelRef, menuOpen);
@@ -92,13 +110,20 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header className={styles.header} role="banner">
+    <header
+      className={[styles.header, menuOpen ? styles.headerOpen : ""].join(" ")}
+      role="banner"
+    >
       <div className={`container ${styles.inner}`}>
         {/* Wordmark - text until a logo is approved (TODO(brand)).
             The accessible name must contain the visible text "D. Orimoloye",
             so no aria-label is used: the link's own text is its name, and the
             "home" hint is added as visually hidden text. */}
-        <Link href="/" className={styles.wordmark}>
+        <Link
+          href="/"
+          className={styles.wordmark}
+          onClick={() => setMenuOpen(false)}
+        >
           D. Orimoloye
           <span className="visually-hidden"> — home</span>
         </Link>
@@ -128,10 +153,13 @@ export default function SiteHeader() {
           </ul>
         </nav>
 
-        {/* Mobile menu toggle */}
+        {/* Mobile menu toggle — the single close control: the bars morph
+            into an X while the panel is open (CSS handles the transform). */}
         <button
           ref={toggleRef}
-          className={styles.menuToggle}
+          className={[styles.menuToggle, menuOpen ? styles.menuToggleOpen : ""].join(
+            " "
+          )}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -143,7 +171,8 @@ export default function SiteHeader() {
         </button>
       </div>
 
-      {/* Mobile full-screen panel */}
+      {/* Mobile panel — fixed BELOW the header (top: --header-h), so the
+          morphing toggle above it always stays visible and clickable. */}
       {menuOpen && (
         <div
           ref={panelRef}
@@ -153,15 +182,6 @@ export default function SiteHeader() {
           aria-modal="true"
           aria-label="Navigation menu"
         >
-          {/* Close button at top of panel */}
-          <button
-            className={styles.panelClose}
-            onClick={closeMenu}
-            aria-label="Close navigation menu"
-          >
-            ✕
-          </button>
-
           <nav aria-label="Mobile navigation">
             <ul role="list" className={styles.mobileNavList}>
               {NAV_ITEMS.map(({ href, label }) => (
@@ -182,7 +202,7 @@ export default function SiteHeader() {
             </ul>
           </nav>
 
-          {/* CTA pinned at bottom of mobile panel */}
+          {/* CTA pinned at the bottom of the panel */}
           <div className={styles.mobileCta}>
             <Link href={CTA.href} className="btn" onClick={closeMenu}>
               {CTA.label}
