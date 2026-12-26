@@ -8,7 +8,7 @@
 
 A mobile-first, server-rendered personal leadership website for Hon. Damilare Orimoloye (Youth Leader, APC Lagos State; Senior Special Assistant to the Lagos State Governor on Sports — only client-confirmed titles are published). Built as a Next.js App Router application with Sanity as the headless CMS, Google Forms for registration, and Vercel for hosting.
 
-**State of the build:** seven pull requests merged to `master` (Phases 0–7); the full quality gate is green — typecheck 0, lint 0 (3 documented warnings), unit **30/30**, build 0, e2e **204/204** (chromium + 390 px + 360 px projects, axe sweeps on every route), zero console errors in the production build, `pnpm audit --prod` 0 vulnerabilities. A preview deployment is live and team-protected.
+**State of the build:** eight pull requests merged to `master` (Phases 0–8); the full quality gate is green — typecheck 0, lint 0 (3 documented warnings), unit **30/30**, build 0, e2e **204/204** (chromium + 390 px + 360 px projects, axe sweeps on every route), zero console errors in the production build, `pnpm audit --prod` 0 vulnerabilities. A preview deployment is live and team-protected.
 
 **What blocks launch** is not code: client-owned accounts (Sanity project, Vercel production env), real content (biography, hero photo ≥1200 px, form URLs, legal text), domain DNS, and explicit launch approval. Everything client-dependent is tracked as a visible `TODO(content|brand|legal|tech)` placeholder and logged in `docs/14-open-items.md` (42 items; 1 closed).
 
@@ -272,6 +272,7 @@ Accessibility/SEO/Best-Practices are all 1.00; LCP ≤2.5 s met (0.99–1.72 s);
 ### 7.2 In our control (immediate)
 
 - [x] PR #7 mobile polish merged; CHANGELOG recorded; preview redeployed from `e3efe77` (`web-76dlte7v8`, alias updated, headers verified)
+- [x] PR #8 typography + Lenis merged (26 Dec, `ea90054`); CHANGELOG Phase 8 recorded; preview should redeploy automatically — verify the alias serves Fraunces
 - [ ] **News fallback** — finish `feat/news-fallback` (`6535c97`): 8 sourced posts from `data/sources-addendum.csv` (S1, S2, S3, S6, S7, S8, S17, S21) mirroring `FALLBACK_INITIATIVES`; link out, never copy article text; then typecheck/lint/unit/build/e2e and PR
 - [ ] Identify the original menu-failure device/browser (ask reporter for phone model + browser) and re-test on it
 - [x] Lighthouse re-run done (26 Dec, §6.10): A11y/SEO/BP 1.00, LCP/CLS met, perf warn unchanged (0.71–0.74) — Phase 4 causes still apply (§6.7)

@@ -274,6 +274,8 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Could not verify:** the eyeball of the mobile (390) hero capture — the image viewer served stale bytes for portrait PNGs (file on disk verified 780×1688 by dimensions + SHA-256; the desktop 1440 capture and the Yoruba display line were eyeballed and correct); client approval of the new faces (TODO(brand)); the Inter Tight override offer (awaiting client choice); real-device Yoruba rendering; the original menu-failure device/browser.
 
+**Merged to master (26 December 2026):** PR #8 (`feat/typography-lenis`, 3 commits) merged as merge commit `ea90054`. New dependency: `lenis@1.3.32` (user-requested — AGENTS rule 9; docs/07 conflict recorded above). No deploy was triggered — production remains a deliberate `vercel --prod` step (docs/DEPLOY.md).
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
