@@ -58,7 +58,7 @@ A mobile-first, server-rendered personal leadership website for Hon. Damilare Or
 ### 2.5 Infrastructure
 
 - **Hosting:** Vercel project `abdusawmod/web`, root directory `web/`, region `cpt1` (Cape Town — nearest to Lagos, ~90 ms), production branch `master`, package manager pnpm.
-- **Preview:** alias https://hon-damilare-orimoloye.vercel.app → latest deployment `web-76dlte7v8` (built from `e3efe77`), team-protected, flags `ALLOW_TODO=1`, `ROBOTS_NOINDEX=1` (serves `x-robots-tag: noindex, nofollow`), placeholder Sanity project `todo0001`.
+- **Preview:** alias https://hon-damilare-orimoloye.vercel.app → latest deployment `web-7bfn4kqds` (built from `01ecc58`, Fraunces + Inter Tight + Lenis), team-protected, flags `ALLOW_TODO=1`, `ROBOTS_NOINDEX=1` (serves `x-robots-tag: noindex, nofollow`), placeholder Sanity project `todo0001`.
 - **Security headers** (verified live): nonce CSP, HSTS `max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, frame denial, Permissions-Policy.
 - **Production:** requires a deliberate `vercel --prod` with real environment variables and explicit launch approval (docs/DEPLOY.md). Never run without both.
 
@@ -104,7 +104,7 @@ The preview/placeholder environment exposed a real performance bug: probing the 
 
 ### 3.4 Editorial workflow and roles (docs/13)
 
-- **Administrator** (client's nominated person): users, settings, publish. **Editor**: create/edit/publish with approval. **Contributor**: drafts only. Two-factor sign-in for all.
+- **Administrator** (client's nominated person): users, settings, publish. **Viewer** (free view-only seat): read/review only. **Plan decision (27 Dec 2026): start on Sanity's Free plan ($0)** — Free has only these 2 roles, so the Administrator does all creating/editing/publishing; **Editor** (publish with approval) and **Contributor** (drafts only) are Growth-only ($15/seat) and deferred until a second publisher is needed. Two-factor sign-in for all.
 - Draft preview; publish triggers the revalidation webhook (`/api/revalidate`, secret-validated, tag-based).
 - Client owns all accounts; SAWMOD holds admin access only by invitation and can be removed. Weekly CMS export (backup) to be automated or documented.
 - Studio is embedded in the app at `/studio` but excluded from robots and the sitemap; there is no admin route on the public site (AGENTS rule 10).
@@ -116,8 +116,8 @@ The bundled interim portrait (`pic-2-studio.jpg`, 447 px) renders behind a visib
 ### 3.6 What is not yet real
 
 - Sanity project is the placeholder `todo0001` — no live content; designed empty states everywhere (docs/14 items 36, 15).
-- News fallback (sourced static posts) is in progress on branch `feat/news-fallback` (commit `6535c97`) so `/news` and the home news section are not empty before the client publishes.
-- Approval roles may require a paid Sanity plan — unverified (docs/20 decision gate 1).
+- News fallback (8 sourced static posts) **merged to master** (PR #9 → `3ed1079`) so `/news` and the home news section are not empty before the client publishes.
+- **Resolved (27 Dec 2026): approval roles do not block launch** — the site starts on the Sanity **Free plan**, whose 2-role model (Administrator + Viewer) covers the workflow (§3.4); Editor/Contributor are a paid Growth upgrade, deferred.
 
 ---
 
@@ -263,7 +263,7 @@ Accessibility/SEO/Best-Practices are all 1.00; LCP ≤2.5 s met (0.99–1.72 s);
 - [ ] **8 / 37** Google Form URLs (youth, volunteer, event RSVP) via env vars or CMS
 - [ ] **13** Legal pages (privacy, terms, cookies) drafted by Nigerian counsel — `TODO(legal)`
 - [ ] **14** Domain name + registrar + DNS access (suggested `damilareorimoloye.com`, unchecked)
-- [ ] **15 / 16 / 36** Client-owned Sanity project + Vercel production env; nominate Administrator/Editor/Contributor
+- [ ] **15 / 16 / 36** Client-owned Sanity project (**Free plan decided 27 Dec** — sign up, create project, supply Project ID + `production` dataset) + Vercel production env; nominate the Administrator (Free plan: Administrator + free Viewer seats only)
 - [ ] **17 / 18** Launch date + election-period guidance; approved tagline
 - [ ] **20** Missing client-brief sections 8–12
 - [ ] **25 / 26 / 27 / 28 / 30** Keep Fit Lagos schedule; vision text approval; quote permission; volunteer safeguarding; party-activity decision
@@ -294,7 +294,7 @@ Accessibility/SEO/Best-Practices are all 1.00; LCP ≤2.5 s met (0.99–1.72 s);
 - The reporter's original device/browser for the menu bug; real-device rendering (iOS Safari, Android, screen readers)
 - Lighthouse Performance ≥90 in this lab (documented warn, §6.7); INP (field-only metric, no field data)
 - 1366×768 exact height; client design approval of the navy/gold direction (still *Assumed*)
-- Sanity free-tier limits and whether approval roles are paid features (docs/20 gate 1)
+- ~~Sanity free-tier limits and whether approval roles are paid features~~ — **resolved 27 Dec 2026: Free plan chosen**; its limits verified against the site's needs (docs/13 roles note), Editor/Contributor deferred to Growth
 - Benchmark teardown incomplete (fewer sites opened than the Master Brief's 8–10 — docs/15)
 
 ---

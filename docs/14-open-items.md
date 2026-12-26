@@ -19,7 +19,7 @@ Purpose: everything still needed from the client (the 18-item list in the client
 | 13 | Legal pages (privacy, terms, cookies) | legal | Placeholders, counsel to draft | Footer |
 | 14 | Domain name and registrar; DNS access | tech | Suggest damilareorimoloye.com (unchecked) | Launch |
 | 15 | Hosting/CMS accounts under client's name; admin person | tech | Vercel + Sanity | Phase 4 |
-| 16 | Admin users and roles (who is Administrator/Editor/Contributor) | tech | Client nominates | CMS |
+| 16 | Admin users and roles | tech | **Free plan (decided 27 Dec 2026): 2 roles only — Administrator + Viewer.** Client nominates the Administrator (does all editing/publishing); optional free Viewer seats for reviewers. Editor/Contributor need a Growth upgrade ($15/seat) — revisit only if a second publisher is needed | CMS |
 | 17 | Launch date and election-period guidance | content | Unknown | Planning |
 | 18 | Approved hero line and tagline | content | "Youth leader. Sports advocate. Lagos." (draft) | Hero |
 | 19 | Languages beyond English | content | English only | Scope |
@@ -53,7 +53,7 @@ Both roles shown but separated; no party/State marks; no donations; no manifesto
 | 33 | Confirm --btn-bg-hover (#ff7d3a) contrast in production (computed ≈ 5.52:1 on ink — passes AA; verify visually on calibrated screen) | brand | QA |
 | 34 | Run npm install in web/ and record actual installed versions in CHANGELOG | tech | Dev start |
 | 35 | Verify Anton font has sufficient latin-ext coverage for Yoruba test string (docs/04). If not, switch to Archivo Narrow variable and log change. | tech | Fonts |
-| 36 | Sanity project ID, dataset, and account setup (client owns the account) | tech | Phase 4 |
+| 36 | Sanity project ID, dataset, and account setup (client owns the account) | tech | **Start on the Free plan ($0, decided 27 Dec 2026)** — covers all technical needs (see docs/13 roles note). Client signs up at sanity.io, creates a project, supplies Project ID + dataset (`production`) | Phase 4 |
 | 37 | Google Form URLs for youth, volunteer, and event RSVP — supply via env vars or CMS siteSettings | content | Get Involved pages |
 | 38 | Confirm Next.js 16 Cache Components API is compatible with how next-sanity 13.5.5 uses revalidatePath/revalidateTag | tech | Phase 4 |
 

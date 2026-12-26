@@ -287,6 +287,8 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Merged to master (26 December 2026):** PR #10 (`feat/inter-tight`, 2 commits) merged as `8f241d2`.
 
+**CMS plan decision (27 December 2026):** start on the **Sanity Free plan ($0)**. Free covers every technical need of the site (unlimited content types, 2 public datasets, 10k documents, 1M CDN req/month, 100 GB assets/bandwidth, 2 GROQ webhooks for publish→revalidation, hosted Studio, live preview, visual editing). Roles are limited to **Administrator + Viewer** on Free, so the practical workflow is: the client's Administrator does all editing/publishing, optional free Viewer seats for reviewers; Editor/Contributor are Growth-only ($15/seat) and are deferred until a second publisher is needed. Recorded in docs/13 (roles note) and docs/14 (items 16, 36).
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
