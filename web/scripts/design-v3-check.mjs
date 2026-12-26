@@ -1,7 +1,7 @@
 ﻿/**
  * Phase 2 (design v3) verification â€” docs/A04-typography-v3.md,
  * docs/A05-colour-v3.md.
- *   1. Fonts actually loaded (Fraunces, Plus Jakarta Sans)
+ *   1. Fonts actually loaded (Fraunces, Inter Tight)
  *   2. Display headings use SMALL CAPS via font-variant-caps (the
  *      signature move — Fraunces has no smcp, so caps are synthesised)
  *   3. Yoruba test string: no tofu (glyph present) in display + body
@@ -33,8 +33,8 @@ const report = await page.evaluate(async () => {
   // serve this text to load before measuring.
   try {
     await document.fonts.load(`64px 'Fraunces'`, YORUBA);
-    await document.fonts.load(`64px 'Plus Jakarta Sans'`, YORUBA);
-    await document.fonts.load(`700 64px 'Plus Jakarta Sans'`, YORUBA);
+    await document.fonts.load(`64px 'Inter Tight'`, YORUBA);
+    await document.fonts.load(`700 64px 'Inter Tight'`, YORUBA);
   } catch { /* some browsers reject per-char loads */ }
 
   // Coverage: width in target family vs width with ONLY a nonexistent
@@ -87,7 +87,7 @@ const report = await page.evaluate(async () => {
     },
     yoruba: {
       displaySuspectChars: coverage("Fraunces", yorubaChars),
-      bodySuspectChars: coverage("Plus Jakarta Sans", yorubaChars),
+      bodySuspectChars: coverage("Inter Tight", yorubaChars),
       sample: YORUBA,
     },
     gold: btn ? {

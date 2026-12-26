@@ -32,10 +32,9 @@ const CANDIDATES = [
   // ── body + UI (sans) ──
   "Public Sans",          // previous pick — control
   "Inter",                // neutral, superb readability
-  "Inter Tight",          // closest to reference Satoshi — FAILS A04 budget (141.8 KB)
-  "Plus Jakarta Sans",    // SHIPPED body/UI face — Yoruba-safe, in budget
+  "Inter Tight",          // SHIPPED body/UI face — client budget override (141.8 KB, see CHANGELOG)
+  "Plus Jakarta Sans",    // previous pick (PR #8) — Yoruba-safe, in budget
   "Figtree",              // friendly geometric
-  "Plus Jakarta Sans",    // modern, characterful
   "Source Sans 3",        // humanist, highly readable
   "Manrope",              // modern semi-geometric
   "Outfit",               // A04 alternative

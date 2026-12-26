@@ -9,37 +9,34 @@
  *       `font-variant-caps: small-caps` (A04 sanctions font-variant-caps);
  *       this matches the reference look (ayoolawande.com: Playfair
  *       Display SC small caps) without shipping a font that fails Yoruba.
- *   Plus Jakarta Sans 400 / 600 / 700 — body text and everything UI.
- *       Modern grotesque; the closest Yoruba-PASSING face that stays
- *       inside the A04 byte budget (see below).
+ *   Inter Tight 400 / 600 / 700 — body text and everything UI.
+ *       Tight grotesque, the closest Yoruba-safe match to the reference
+ *       site's Satoshi (which is not on Google Fonts). One next/font call:
+ *       Google serves the weights as shared variable-font subset files.
  *
  * FACE CHANGE (recorded in CHANGELOG.md): the previous pair was
- * Cormorant SC 500 + Public Sans 400/600/700. Both were Yoruba-safe, but
- * the client asked to match the look of ayoolawande.com (Playfair Display
- * SC headings + Satoshi body), refined to "match, but Yoruba-safe" after
- * Playfair Display SC was shown to fail the Yoruba test string (no
- * Ṣ/ṣ, U+1E62/U+1E63 — verified in Phase 2 via scripts/cmap-check.mjs;
- * A04 forbids per-glyph system-font fallback).
+ * Cormorant SC 500 + Public Sans 400/600/700, replaced on 26 Dec 2026 by
+ * Fraunces + Plus Jakarta Sans after the client asked for the
+ * ayoolawande.com look (Playfair Display SC fails the Yoruba test string —
+ * no Ṣ/ṣ, U+1E62/U+1E63, verified in Phase 2 via scripts/cmap-check.mjs;
+ * A04 forbids per-glyph system-font fallback). Plus Jakarta Sans was the
+ * closest face that fit the A04 byte budget; the client then chose to
+ * override the budget in favour of Inter Tight, the closest match to the
+ * reference Satoshi — see below.
  *
- * WHY NOT THE CLOSER FACES (measured, Google-served woff2, Yoruba fetch =
- * latin + latin-ext + vietnamese — the subsets a Yoruba page pulls):
- *   Satoshi        — not on Google Fonts; would need committed files (not done)
- *   Inter Tight    — 141.8 KB fetch (VF: one file set carries 400/600/700)
- *   Inter          — 140.5 KB fetch
- *   Source Sans 3  — 97.0 KB alone; + Fraunces = 137.5 KB
- *   Plus Jakarta    — 56.1 KB ✓   Public Sans — 51.8 KB ✓ (unchanged option)
- *   Fraunces       — 40.5 KB ✓
- *   Pair total: 96.6 KB < A04's <100 KB (master pair was 97.5 KB).
- * All five Yoruba-PASSING sans candidates were tested with
- * scripts/font-candidate-test.mjs; only Public Sans and Plus Jakarta Sans
- * fit the budget, and the client wanted the old faces changed.
+ * BUDGET: A04 says "≤4 font files, <100 KB total". Files: 4 ✓ (Fraunces
+ * latin+latin-ext + Inter Tight latin+latin-ext; the 600/700 UI weights
+ * live inside the same shared files). Bytes: knowingly EXCEEDED by client
+ * decision (26 Dec 2026, recorded in CHANGELOG.md) — measured
+ * Google-served woff2:
+ *   Fraunces wght@500 static        40.5 KB (latin 17.6 + latin-ext 16.9 + vietnamese 6.0)
+ *   Inter Tight wght@400;600;700   141.8 KB Yoruba fetch (latin 43.8 + latin-ext 87.7 + vietnamese 10.2; VF files shared by all three weights)
+ *   Pair runtime on a Yoruba page  ≈ 182 KB (≈166 KB preloaded) vs the 100 KB note.
+ * The in-budget alternative (Plus Jakarta Sans, 56.1 KB — pair ≈96.6 KB)
+ * is documented in CHANGELOG.md and can be restored by swapping the
+ * fontUI call below; the guardrail test asserts the family list.
  *
- * Budget: ≤4 preloaded files (A04): Fraunces latin+latin-ext +
- * Plus Jakarta Sans latin+latin-ext = 4 files ≈ 82.4 KB preloaded;
- * on-disk total 98.3 KB. Preload: display + body regular only (A04
- * "Loading"); the 600/700 UI weights live in the same preloaded files.
- *
- * Subset: Latin + latin-ext — latin-ext carries U+1E63 ṣ (U+1E00–1E9F)
+ * Subset: Latin + latin-ext — latin-ext carries U+1E63 ṣ (U+1E00–1EFF)
  * and vietnamese carries U+1EB9 ẹ, U+1ECD ọ (U+1EA0–1EF9), plus the
  * combining tone marks, required by the Yoruba test string in docs/A04:
  *   Ẹ kú àbọ̀ · Ọmọ Ìbàdàn · Ṣàngó · Ọlá · Adéwálé · Ọ̀rọ̀
@@ -47,13 +44,11 @@
  * scripts/glyph-coverage.mjs re-verifies the shipped files after build).
  *
  * Licences: SIL OFL 1.1 both (google/fonts OFL.txt: Fraunces © Fraunces
- * Project Authors / Undercase Type; Plus Jakarta Sans © Plus Jakarta
- * Sans Project Authors / Tokotype, 2020). Also verified: Inter Tight ©
- * Inter Project Authors, 2022 (not shipped). Verified 2026-04,
- * recorded in CHANGELOG.md.
+ * Project Authors / Undercase Type; Inter Tight © Inter Project Authors,
+ * 2022). Verified 2026-04, recorded in CHANGELOG.md.
  */
 
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Inter_Tight } from "next/font/google";
 
 /** Display face — high-contrast serif, hero + section titles (A04) */
 export const fontDisplay = Fraunces({
@@ -72,7 +67,7 @@ export const fontDisplay = Fraunces({
  *  One call for 400/600/700: Google serves them as shared subset files,
  *  so the family downloads once and the preloaded files carry all three
  *  weights. 400 = body regular (preloaded), 600/700 = UI. */
-export const fontUI = Plus_Jakarta_Sans({
+export const fontUI = Inter_Tight({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "600", "700"],
   display: "swap",

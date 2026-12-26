@@ -156,7 +156,7 @@ test("tokens define exactly two font families", () => {
   expect(
     [...families],
     "A04: two families only — serif small-caps display + one sans",
-  ).toEqual(["Fraunces", "Plus Jakarta Sans"]);
+  ).toEqual(["Fraunces", "Inter Tight"]);
 });
 
 // ── Tokens stay in sync with the build pack copy ────────────────────────────
