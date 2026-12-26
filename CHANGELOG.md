@@ -229,6 +229,51 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Merged to master (25 December 2026):** PR #7 (`feat/mobile-polish`, 4 commits) merged as merge commit `119d2da`. No new dependencies (AGENTS 9). No deploy was triggered — production remains a deliberate `vercel --prod` step (docs/DEPLOY.md). News-fallback WIP from the interrupted subagent was preserved on branch `feat/news-fallback` (commit `6535c97`), not merged.
 
+### Typography + smooth scroll — 26 December 2026 — Fraunces + Plus Jakarta Sans, Lenis
+
+**Client request:** replace the site fonts with the look of ayoolawande.com (Playfair Display SC small caps headings + Satoshi body), refined to "match, but Yoruba-safe"; and add Lenis smooth scrolling.
+
+**Conflict reported, not silently resolved (AGENTS reading order):** **docs/07 says "CSS only, no animation libraries"** — the client asked for Lenis, so `lenis@1.3.32` (exact pin, AGENTS rule 9: user-requested) ships. Recorded here and in a comment on the Lenis interop block in `web/src/styles/globals.css`. Mitigations: wheel/trackpad only (`smoothWheel: true`, `syncTouch: false` — touch scrolling stays native, no phone scroll hijack), `anchors: false` (the skip link and in-page links keep native focus behaviour), never started under `prefers-reduced-motion: reduce`, destroyed on unmount.
+
+**Font research (28 families, `scripts/font-candidate-test.mjs` + measured Google woff2 bytes):**
+- The reference site's own faces cannot ship: **Playfair Display SC fails the Yoruba string** (no Ṣ/ṣ — Phase 2, verified by cmap parse) and **Satoshi is not on Google Fonts** (would need committed font files; not done).
+- Display candidates passing Yoruba: Cormorant SC, Fraunces, Source Serif 4, EB Garamond, Spectral, Petrona, Literata. **Fraunces 500 chosen** — closest high-contrast serif to Playfair Display SC.
+- Body candidates passing Yoruba, measured (Yoruba fetch = latin + latin-ext + vietnamese, the subsets a Yoruba page pulls):
+
+| Body candidate | Runtime fetch | Verdict |
+|---|---|---|
+| Public Sans (previous) | 51.8 KB | in budget, but client asked for a change |
+| **Plus Jakarta Sans** | **56.1 KB** | **in budget — chosen** |
+| Source Sans 3 | 97.0 KB | + Fraunces 40.5 = 137.5 KB, over |
+| Inter | 140.5 KB | over |
+| Inter Tight (closest to Satoshi) | 141.8 KB | over — closest match rejected on budget |
+
+- **Shipped pair: Fraunces 500 + Plus Jakarta Sans 400/600/700.** Budget (A04 ≤4 files, <100 KB): 4 preloaded files ≈ **82.4 KB**, total runtime fetch ≈ **96.6 KB** (master's pair was 97.5 KB), on-disk 98.3 KB — passes every reading of A04. `weight: "500"` static for Fraunces (`axes` would force the full VF); one `Plus_Jakarta_Sans` call for 400/600/700 (Google serves shared subset files, so all three weights live in the preloaded files); `fontBody` export removed — layout applies `fontDisplay.variable, fontUI.variable`.
+- **Licences verified** from google/fonts `OFL.txt`: Fraunces © Fraunces Project Authors / Undercase Type, **SIL OFL 1.1**; Plus Jakarta Sans © Plus Jakarta Sans Project Authors / Tokotype, 2020, **SIL OFL 1.1** (Inter Tight © Inter Project Authors, 2022 — checked, not shipped).
+- **Small caps:** Fraunces has no `smcp` feature, so `font-variant-caps: small-caps` was added to every display rule (24 insertions across 22 CSS modules + globals + root `styles/addendum-overrides.css`) — browser-synthesised caps match the reference look; A04 sanctions `font-variant-caps`.
+- **Yoruba proof strengthened:** 21/21 A04 codepoints present in the *shipped* woff2 family cmaps (union across subsets, parsed from the built files). The lone combining grave U+0300 comes from the vietnamese subset file (`U+300-301,U+303-304`) that also carries ọ/ẹ (`U+1EA0–1EF9`) — the same file every Yoruba page loads, so per-glyph system mixing is impossible. `glyph-coverage.mjs` now excludes the inkless lone mark (canvas cannot judge it) and exits non-zero on FAIL.
+
+**Lenis 1.3.32 (client request):**
+- New `web/src/lib/smooth-scroll.ts` (registry: `registerLenis` / `stopSmoothScroll` / `startSmoothScroll`, no-ops when Lenis is inactive) + `web/src/components/layout/SmoothScroll.tsx` (client; `autoRaf: true`, `smoothWheel: true`; reduced-motion opt-out; destroy on unmount), rendered in the root `<body>`.
+- SiteHeader stops/starts Lenis around the mobile-menu body lock — otherwise Lenis animates towards a stale target and the page jumps when the lock lifts.
+- Official Lenis interop CSS added to `globals.css` (`html.lenis { height: auto }`, `.lenis.lenis-smooth { scroll-behavior: auto !important }`).
+
+**Tests/scripts updated:** `guardrails.spec.ts` two-family assertion → `["Fraunces", "Plus Jakarta Sans"]`; `design-v3-check.mjs` small-caps verdict now reads the h1's computed `font-variant-caps` (canvas ratios kept as controls); `hero-shots.mjs` confirms `h1Font: Fraunces` and the ≤5-line gate; `font-candidate-test.mjs` keeps the 28-family research harness with "previous pick / SHIPPED" labels.
+
+**Checks run:** typecheck 0 · lint 0 (3 documented `no-img-element` warnings) · **unit 30/30** · build 0 (`ALLOW_TODO=1`; A26 hero warn documented) · **e2e 204/204** (menu keyboard test, axe sweeps, no-horizontal-scroll at 360/390/768/1024/1280/1440 all green with Lenis active) · `glyph-coverage.mjs` PASS exit 0 · `design-v3-check.mjs` PASS (h1 `font-variant-caps: small-caps`, Yoruba both PASS, gold PASS, zero console errors) · shipped-cmap union PASS 21/21 · `hero-shots.mjs` PASS (8 widths, `h1Font: Fraunces`, `h1WithinLimit: true`) · `hydration-check.mjs` PASS · `reveal-check.mjs` 11/11 sections · `mobile-audit.mjs` 14 routes `overflowPx: 0` + menu open/nav/close/reopen · `screenshot-audit.mjs` zero console errors at 390 and 1440 · **`lhci autorun` exit 0** (4 URLs × 3 runs, 3-run averages):
+
+| Route | Perf | A11y | SEO | BP | FCP | LCP | TBT | CLS | TTFB |
+|---|---|---|---|---|---|---|---|---|---|
+| `/` | **0.71** (0.68–0.74) | 1.00 | 1.00 | 1.00 | 1507 ms | 1507 ms | 2126 ms | 0.000 | 467 ms |
+| `/about` | **0.72** (0.70–0.74) | 1.00 | 1.00 | 1.00 | 1019 ms | 1019 ms | 2123 ms | 0.000 | 44 ms |
+| `/initiatives` | **0.72** (0.71–0.74) | 1.00 | 1.00 | 1.00 | 1173 ms | 1173 ms | 1928 ms | 0.000 | 40 ms |
+| `/get-involved/youth` | **0.71** (0.70–0.72) | 1.00 | 1.00 | 1.00 | 1055 ms | 1055 ms | 2241 ms | 0.000 | 49 ms |
+
+- **Met:** A11y ≥95 → **1.00**, SEO ≥95 → **1.00**, Best Practices ≥95 → **1.00** (asserted as errors, all pass). LCP ≤2.5 s met (1.02–1.51 s); CLS ≤0.1 met (0.000).
+- **NOT met: Performance ≥90 — the same documented warn as Phase 4** (§6.7 causes unchanged: nonce CSP forces dynamic rendering; lab machine is an Intel Celeron N4100; TBT 1.9–2.2 s is the score driver). Perf is *unchanged* vs Phase 4 (0.69–0.75 → 0.71–0.74): the face swap and Lenis cost no measurable performance.
+
+**Could not verify:** the eyeball of the mobile (390) hero capture — the image viewer served stale bytes for portrait PNGs (file on disk verified 780×1688 by dimensions + SHA-256; the desktop 1440 capture and the Yoruba display line were eyeballed and correct); client approval of the new faces (TODO(brand)); the Inter Tight override offer (awaiting client choice); real-device Yoruba rendering; the original menu-failure device/browser.
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |
@@ -239,3 +284,4 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 | 22 Dec 2026 | 4 (Hardening) | @lhci/cli 0.18.0 | typecheck, lint, unit 14/14, build, e2e 144/144 (axe all routes), hero-shots PASS, lhci autorun exit 0 | Performance ≥90 (0.69–0.75 in this lab, see above), INP, real devices, 1366×768 exact |
 | 23 Dec 2026 | 5 (Launch readiness) | pnpm overrides: js-yaml 3.15.2, smol-toml 1.9.1, minimatch 11.0.10 | typecheck, lint, unit 30/30, build, e2e 204/204, header check ×4 routes, pnpm audit → 0 vulns (re-run after overrides) | Rich Results Test (needs public URL), OG cards (needs 1200×630 image), Lighthouse re-run, real devices |
 | 25 Dec 2026 | 7 (Mobile polish) | no new deps | typecheck, lint, unit 30/30, build, e2e 204/204 (incl. menu keyboard test), mobile-audit 14 routes overflow 0, reveal-check 11/11 sections, flag 1440/1440 | the reporter's original device/browser, Lighthouse re-run, real devices |
+| 26 Dec 2026 | 8 (Typography + Lenis) | lenis 1.3.32 (user-requested, docs/07 conflict recorded); Fraunces 500 + Plus Jakarta Sans 400/600/700 (SIL OFL 1.1) | typecheck, lint, unit 30/30, build, e2e 204/204, glyph-coverage PASS, design-v3-check PASS, cmap union 21/21, hero-shots 8 widths PASS, hydration PASS, reveal 11/11, mobile-audit overflow 0, screenshot-audit 0 console errors, lhci autorun exit 0 (A11y/SEO/BP 1.00, perf warn unchanged) | mobile-hero eyeball (image-viewer byte bug), client approval of faces, Inter Tight budget override, real devices |

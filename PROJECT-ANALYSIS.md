@@ -12,7 +12,7 @@ A mobile-first, server-rendered personal leadership website for Hon. Damilare Or
 
 **What blocks launch** is not code: client-owned accounts (Sanity project, Vercel production env), real content (biography, hero photo ≥1200 px, form URLs, legal text), domain DNS, and explicit launch approval. Everything client-dependent is tracked as a visible `TODO(content|brand|legal|tech)` placeholder and logged in `docs/14-open-items.md` (42 items; 1 closed).
 
-**Design integrity:** navy/gold palette (A05), exactly two font families (Cormorant SC + Public Sans, both SIL OFL 1.1, Yoruba glyph coverage verified by cmap parsing and pixel tests), tokens-only styling, no horizontal scroll at any tested width (360–1920).
+**Design integrity:** navy/gold palette (A05), exactly two font families (Fraunces 500 + Plus Jakarta Sans 400/600/700, both SIL OFL 1.1, Yoruba glyph coverage verified by cmap parsing and pixel tests), tokens-only styling, no horizontal scroll at any tested width (360–1920).
 
 ---
 
@@ -49,10 +49,10 @@ A mobile-first, server-rendered personal leadership website for Hon. Damilare Or
 
 ### 2.4 Deliberate constraints
 
-- **No animation libraries** — docs/07 motion is CSS-only (`--dur-fast` 150 ms, `--dur-base` 250 ms, `--ease`, opacity/transform only, `prefers-reduced-motion` respected).
+- **No animation libraries** — docs/07 motion is CSS-only (`--dur-fast` 150 ms, `--dur-base` 250 ms, `--ease`, opacity/transform only, `prefers-reduced-motion` respected). **Conflict, reported:** the client asked for Lenis smooth scrolling, so `lenis@1.3.32` (exact pin, AGENTS rule 9) is now the one animation library — recorded in CHANGELOG.md and in a comment in `globals.css`; wheel-only (`syncTouch: false`), never started under `prefers-reduced-motion`.
 - **No custom backend** beyond the CMS (AGENTS rule 8); registration lives on external Google Forms; no personal data stored server-side.
 - **No new dependencies without asking** (AGENTS rule 9). Three `pnpm.overrides` (js-yaml 3.15.2, smol-toml 1.9.1, minimatch 11.0.10) were user-approved to close the audit — scoped so they only touch vulnerable CLI-toolchain copies.
-- **Exactly two font families** (unit-tested): Cormorant SC 500 (display, true small caps) + Public Sans 400/600/700 (UI/body), self-hosted via `next/font`. First paint ≈ 63.9 KB across 4 preload files.
+- **Exactly two font families** (unit-tested): Fraunces 500 (display, `font-variant-caps: small-caps` — the face has no `smcp` feature) + Plus Jakarta Sans 400/600/700 (UI/body), self-hosted via `next/font`, both SIL OFL 1.1. First paint ≈ 82.4 KB across 4 preload files; total runtime fetch ≈ 96.6 KB (A04 <100 KB). Inter Tight was the closest match to the reference site's Satoshi but measured 141.8 KB runtime and was rejected on budget — offer the client an override if they accept it.
 - **Plain `<img>`, not `next/image`**: the nonce-only CSP blocks the `style` attribute that `next/image` `fill` mode injects (console error reproduced, then fixed).
 
 ### 2.5 Infrastructure
@@ -208,7 +208,7 @@ Next.js 16.4.x had security CVEs → pinned **16.5.2** (patched 15 Dec; later 16
 **The worst bug of the build.** `src/middleware.ts` did not publish the CSP on *request* headers, so Next never stamped the per-request nonce onto inline scripts — production hydration was silently blocked. Fix: migrate `src/middleware.ts` → `src/proxy.ts` (Next 16 deprecation) and set the CSP on request headers; root layout opts into dynamic rendering with `connection()`. Follow-ups: two `style-src` console errors from `PhotoPlaceholder` inline `style="aspect-ratio"` (replaced with CSS classes), wordmark accessible name, opaque `.todo` chip (6.57:1), favicon placeholder, log-spam reduction. e2e went **58 failed / 20 passed → 78/78**.
 
 ### 6.4 Phase 2 — the Yoruba glyph failure (22 Dec)
-**Playfair Display SC lacks Ṣ/ṣ (U+1E62/U+1E63)** even though Google's unicode-range claims coverage — the browser silently fell back to Georgia per glyph, which A04 forbids. Found by parsing built woff2 `cmap` tables (`cmap-check.mjs`) and pixel comparison (`glyph-coverage.mjs`). All A04 candidates were tested programmatically (coverage union + GSUB `smcp` scan): **Cormorant SC** chosen (PASS Yoruba, true small caps, SIL OFL 1.1). Also: display headings dropped `text-transform: uppercase` (17 rules) so lowercase renders as true small caps; display weight set to 500 explicitly (no faux bold). Budget recorded honestly: 11 subset woff2 = 145.0 KB on disk vs the ≤100 KB note, but only ~63.9 KB preloaded/fetched by browsers at first paint.
+**Playfair Display SC lacks Ṣ/ṣ (U+1E62/U+1E63)** even though Google's unicode-range claims coverage — the browser silently fell back to Georgia per glyph, which A04 forbids. Found by parsing built woff2 `cmap` tables (`cmap-check.mjs`) and pixel comparison (`glyph-coverage.mjs`). All A04 candidates were tested programmatically (coverage union + GSUB `smcp` scan): **Cormorant SC** chosen at the time (PASS Yoruba, true small caps, SIL OFL 1.1) — replaced on 26 Dec by Fraunces + Plus Jakarta Sans at the client's request (§6.10). Also: display headings dropped `text-transform: uppercase` (17 rules) so lowercase renders as true small caps; display weight set to 500 explicitly (no faux bold). Budget recorded honestly: 11 subset woff2 = 145.0 KB on disk vs the ≤100 KB note, but only ~63.9 KB preloaded/fetched by browsers at first paint.
 
 ### 6.5 Phase 3 — hero, `next/image`, and reported conflicts (22 Dec)
 - `next/image` `fill` mode injects a `style` attribute blocked by the nonce-only `style-src` (error reproduced, then fixed) → plain `<img>` for the 17 KB hero; the optimizer is unnecessary.
@@ -242,6 +242,13 @@ Accessibility/SEO/Best-Practices are all 1.00; LCP ≤2.5 s met (0.99–1.72 s);
 **Also fixed:** horizontal overflow 1037 px → 0 on all 14 routes at 390 px (long TODO chip inside a `white-space: nowrap` disabled button — chip moved below the button); INTERIM flag stopped at ~599 px (global `p { max-width: var(--measure) }` capped it → `max-width: none`, verified 1440/1440); footer links → ≥44 px rows.
 **Motion added (docs/07-compliant):** hero entrance (delays ≤180 ms), one-shot home section reveal (`ScrollReveal`, IntersectionObserver, offscreen-only hiding, visible without JS, reduced-motion skip, print guard), card hover lift under `@media (hover: hover)`.
 
+### 6.10 Typography refresh + Lenis smooth scroll (26 Dec)
+**Client request:** replace the fonts with the look of ayoolawande.com (Playfair Display SC small caps + Satoshi), Yoruba-safe; and add Lenis smooth scrolling.
+- **Faces shipped: Fraunces 500 (display) + Plus Jakarta Sans 400/600/700 (body/UI)**, both SIL OFL 1.1 (verified from google/fonts `OFL.txt`). The reference's own faces cannot ship: Playfair Display SC fails the Yoruba string (no Ṣ/ṣ, §6.4) and Satoshi is not on Google Fonts. Of the Yoruba-PASSING candidates, Fraunces is the closest high-contrast serif to Playfair Display SC; the body pick was decided by byte budget (table in CHANGELOG): Inter Tight (closest to Satoshi) measures **141.8 KB** runtime vs A04's <100 KB, so **Plus Jakarta Sans (56.1 KB)** was chosen — pair total 96.6 KB, 4 preloaded files ≈ 82.4 KB.
+- Fraunces has no `smcp` feature → `font-variant-caps: small-caps` added to every display rule (24 insertions across 22 CSS modules + globals + root addendum) — browser-synthesised caps match the reference look; A04 sanctions `font-variant-caps`.
+- **Yoruba proof strengthened:** 21/21 A04 codepoints present in the *shipped* woff2 family cmaps (union across subsets, parsed from disk) — including the lone combining grave U+0300, which lives in the same vietnamese-subset file as ọ/ẹ (`U+1EA0–1EF9`), a file every Yoruba page loads, so system-font mixing is impossible. `glyph-coverage.mjs` now excludes the inkless lone mark and exits non-zero on FAIL.
+- **Lenis 1.3.32** (exact pin): `SmoothScroll.tsx` + a small registry (`lib/smooth-scroll.ts`); `smoothWheel` only (`syncTouch: false` — touch stays native), `anchors: false` (skip link keeps native focus), never started under `prefers-reduced-motion`, destroyed on unmount; SiteHeader stops/starts it around the mobile-menu body lock. **docs/07 says "no animation libraries" — reported conflict, resolved in the client's favour and recorded here + in `globals.css`.**
+
 ---
 
 ## 7. Next-steps checklist
@@ -267,7 +274,8 @@ Accessibility/SEO/Best-Practices are all 1.00; LCP ≤2.5 s met (0.99–1.72 s);
 - [x] PR #7 mobile polish merged; CHANGELOG recorded; preview redeployed from `e3efe77` (`web-76dlte7v8`, alias updated, headers verified)
 - [ ] **News fallback** — finish `feat/news-fallback` (`6535c97`): 8 sourced posts from `data/sources-addendum.csv` (S1, S2, S3, S6, S7, S8, S17, S21) mirroring `FALLBACK_INITIATIVES`; link out, never copy article text; then typecheck/lint/unit/build/e2e and PR
 - [ ] Identify the original menu-failure device/browser (ask reporter for phone model + browser) and re-test on it
-- [ ] Lighthouse re-run after the merge (Phase 4 numbers currently stand; no perf-affecting change since)
+- [x] Lighthouse re-run done (26 Dec, §6.10): A11y/SEO/BP 1.00, LCP/CLS met, perf warn unchanged (0.71–0.74) — Phase 4 causes still apply (§6.7)
+- [ ] Client decision: accept Plus Jakarta Sans (in budget) or override to Inter Tight (closest to the reference Satoshi, 141.8 KB runtime vs A04's <100 KB)
 
 ### 7.3 Launch gates (all required, in order)
 
