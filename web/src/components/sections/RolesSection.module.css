@@ -8,7 +8,7 @@
 }
 
 .heading {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-variant-caps: small-caps;
   font-size: var(--fs-3);
   font-weight: 500;
   line-height: var(--lh-tight);

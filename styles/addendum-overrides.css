@@ -7,13 +7,13 @@
   --c-accent: #d4a35a;        /* gold: button fill; text only on ink/navy */
   --c-accent-dark: #7a4e0f;   /* links/text accent on paper */
   --btn-bg-hover: #e0b574;
-  --font-display: "Playfair Display SC", "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: var(--font-ui);
   --bg-hero: var(--c-ink);
   --lh-tight: 1.08;
   --tracking-display: 0.005em;
 }
 /* If your existing tokens.css names differ, map them: accent -> --c-accent, link colour -> --c-accent-dark. */
-h1, .display { font-family: var(--font-display); font-weight: 500; line-height: var(--lh-tight); letter-spacing: var(--tracking-display); text-transform: none; }
+h1, .display { font-family: var(--font-display); font-weight: 500; font-variant-caps: small-caps; line-height: var(--lh-tight); letter-spacing: var(--tracking-display); text-transform: none; }
 .eyebrow--gold { color: var(--c-accent); } /* only on ink/navy backgrounds */

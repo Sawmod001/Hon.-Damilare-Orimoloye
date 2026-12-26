@@ -32,7 +32,7 @@
 }
 
 .heading {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-variant-caps: small-caps;
   font-size: var(--fs-4);
   font-weight: 500; /* A04 display weight */
   letter-spacing: var(--tracking-display);

@@ -220,7 +220,7 @@
   display: flex;
   align-items: center;
   min-height: var(--tap-min); /* ≥44px rows for touch */
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-variant-caps: small-caps;
   font-size: var(--fs-3);
   color: var(--text-inverse);
   text-decoration: none;

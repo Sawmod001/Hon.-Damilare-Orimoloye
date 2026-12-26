@@ -14,13 +14,36 @@
 import { analyzeWoff2 } from "./cmap-check.mjs";
 
 const CANDIDATES = [
-  "Playfair Display SC",   // current pick (A04 primary)
-  "Playfair Display",      // A04: "...or Playfair Display with font-variant-caps"
-  "Cormorant Garamond",   // A04 alternative
-  "Cormorant SC",         // small-caps sibling of the Cormorant family
-  "DM Serif Display",      // A04 alternative
-  "Fraunces",             // A04 alternative
-  "EB Garamond",          // extra: known for smcp + wide Latin coverage
+  // ── display (serif) ──
+  "Cormorant SC",         // previous pick — control
+  "Playfair Display",     // known Yoruba failure — control
+  "Fraunces",             // SHIPPED display face — A04 alternative, warm editorial authority
+  "Newsreader",           // editorial, optical sizes
+  "Source Serif 4",       // sturdy, credible
+  "Libre Caslon Display", // classic statesmanlike
+  "EB Garamond",          // classic, smcp feature
+  "Spectral",             // screen-first serif
+  "Lora",                 // balanced brushed serif
+  "Bodoni Moda",          // high-contrast luxury
+  "Petrona",              // contemporary serif
+  "Literata",             // reading serif
+  "Instrument Serif",     // modern editorial display
+  "Marcellus",            // roman inscriptional
+  // ── body + UI (sans) ──
+  "Public Sans",          // previous pick — control
+  "Inter",                // neutral, superb readability
+  "Inter Tight",          // closest to reference Satoshi — FAILS A04 budget (141.8 KB)
+  "Plus Jakarta Sans",    // SHIPPED body/UI face — Yoruba-safe, in budget
+  "Figtree",              // friendly geometric
+  "Plus Jakarta Sans",    // modern, characterful
+  "Source Sans 3",        // humanist, highly readable
+  "Manrope",              // modern semi-geometric
+  "Outfit",               // A04 alternative
+  "Jost",                 // A04 alternative
+  "IBM Plex Sans",        // institutional credibility
+  "Geist",                // contemporary grotesque
+  "Hanken Grotesk",       // warm grotesque
+  "DM Sans",              // geometric, clean
 ];
 
 // Yoruba test string (docs/A04): Ẹ kú àbọ̀ · Ọmọ Ìbàdàn · Ṣàngó · Ọlá · Adéwálé · Ọ̀rọ̀

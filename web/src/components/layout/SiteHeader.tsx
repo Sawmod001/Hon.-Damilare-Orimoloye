@@ -17,6 +17,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { startSmoothScroll, stopSmoothScroll } from "@/lib/smooth-scroll";
 import styles from "./SiteHeader.module.css";
 
 const NAV_ITEMS = [
@@ -89,10 +90,16 @@ export default function SiteHeader() {
     };
   }, [menuOpen]);
 
-  // Prevent body scroll when menu open
+  // Prevent body scroll when menu open. Lenis must pause too — otherwise
+  // it keeps a stale scroll target and the page jumps when the lock lifts.
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (menuOpen) stopSmoothScroll();
+    else startSmoothScroll();
+    return () => {
+      document.body.style.overflow = "";
+      startSmoothScroll();
+    };
   }, [menuOpen]);
 
   useFocusTrap(panelRef, menuOpen);
