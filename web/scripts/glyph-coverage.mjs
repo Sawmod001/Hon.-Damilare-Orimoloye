@@ -27,7 +27,7 @@ await page.goto(base + "/", { waitUntil: "load" });
 const result = await page.evaluate(async ({ chars, YORUBA }) => {
   try {
     await document.fonts.load(`64px 'Fraunces'`, YORUBA);
-    await document.fonts.load(`64px 'Plus Jakarta Sans'`, YORUBA);
+    await document.fonts.load(`64px 'Inter Tight'`, YORUBA);
   } catch {}
   await document.fonts.ready;
 
@@ -48,7 +48,7 @@ const result = await page.evaluate(async ({ chars, YORUBA }) => {
   for (const ch of chars) {
     const a = render(ch, "'Fraunces', NoSuchFontXYZ");
     const b = render(ch, "NoSuchFontXYZ");
-    const c = render(ch, "'Plus Jakarta Sans', NoSuchFontXYZ");
+    const c = render(ch, "'Inter Tight', NoSuchFontXYZ");
     if ([a, b, c].some((s) => !s.includes("255"))) {
       out[ch] = { error: "harness drew no ink â€” test invalid" };
       continue;

@@ -276,6 +276,15 @@ Conflict note: Vercel region cpt1 (Cape Town) chosen as nearest to Lagos; latenc
 
 **Merged to master (26 December 2026):** PR #8 (`feat/typography-lenis`, 3 commits) merged as merge commit `ea90054`. New dependency: `lenis@1.3.32` (user-requested — AGENTS rule 9; docs/07 conflict recorded above). No deploy was triggered — production remains a deliberate `vercel --prod` step (docs/DEPLOY.md).
 
+**Merged to master (26 December 2026):** PR #9 (`feat/news-fallback`, rebased on master via merge) merged as `3ed1079` — sourced news fallback (8 posts from `data/sources-addendum.csv`, link out to sources, never copy article text), news card accessible names + tablet overflow fixes. Checks run in the branch worktree: typecheck 0 · lint 0 (3 documented warnings) · **unit 31/31** · build 0 · **e2e 204/204**.
+
+**Body face override — Plus Jakarta Sans → Inter Tight (client decision, 26 December 2026):**
+- The client chose the closest match to the reference's Satoshi over the byte budget: **Inter Tight 400/600/700** replaces Plus Jakarta Sans as the body/UI face (Fraunces 500 display unchanged). Inter Tight was the closest Yoruba-safe candidate measured in the table above.
+- **A04's "<100 KB total" is knowingly EXCEEDED — recorded, not hidden:** pair runtime on a Yoruba page ≈ **182 KB** (Fraunces 40.5 + Inter Tight 141.8; ≈166 KB preloaded across the same 4 files). The in-budget alternative (Plus Jakarta Sans, pair ≈96.6 KB) stays documented in `web/src/lib/fonts/index.ts` and can be restored by swapping the `fontUI` call — `guardrails.spec.ts` asserts whichever family list ships.
+- Licence verified: Inter Tight © Inter Project Authors, 2022, **SIL OFL 1.1** (google/fonts `OFL.txt`).
+- Files: `fonts/index.ts` (byte table + override rationale), both token files, root `addendum-overrides.css`, `style-tile.html`, `guardrails.spec.ts`, `glyph-coverage.mjs`, `design-v3-check.mjs`, `font-candidate-test.mjs`.
+- **Checks run:** typecheck 0 · lint 0 (3 documented `no-img-element` warnings) · **unit 31/31** · build 0 · glyph-coverage / design-v3-check / hero-shots / e2e — see the 8b row below.
+
 | Date | Phase | Versions pinned | Checks run | Not verified |
 |---|---|---|---|---|
 | 20 Dec 2026 | 0 (Orientation) | see above | docs read, versions researched | npm install |

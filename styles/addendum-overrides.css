@@ -8,7 +8,7 @@
   --c-accent-dark: #7a4e0f;   /* links/text accent on paper */
   --btn-bg-hover: #e0b574;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: var(--font-ui);
   --bg-hero: var(--c-ink);
   --lh-tight: 1.08;
