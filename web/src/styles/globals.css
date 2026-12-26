@@ -338,6 +338,19 @@ a:hover {
   }
 }
 
+/* ── Lenis smooth scrolling (client-requested) ─────────────────────────────
+   docs/07 says "CSS only, no animation libraries" — the client asked for
+   Lenis, so this is a recorded conflict (CHANGELOG.md), not a silent one.
+   Official Lenis interop rules; Lenis is never started under
+   prefers-reduced-motion (components/layout/SmoothScroll.tsx). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 /* ── Reduced motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,

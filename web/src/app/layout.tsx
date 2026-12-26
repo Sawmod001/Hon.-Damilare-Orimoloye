@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { fontDisplay, fontUI } from "@/lib/fonts";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import "@/styles/globals.css";
 
 /**
@@ -57,6 +58,7 @@ export default async function RootLayout({
         */}
       </head>
       <body>
+        <SmoothScroll />
         {children}
       </body>
     </html>
