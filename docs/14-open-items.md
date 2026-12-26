@@ -15,7 +15,7 @@ Purpose: everything still needed from the client (the 18-item list in the client
 | 9 | Who may register; under-18 policy | legal | 18+ only | Form copy |
 | 10 | Initiatives list with verified descriptions/dates | content | Three candidates in docs/02 | Initiatives |
 | 11 | Upcoming events | content | Empty state | Events |
-| 12 | First 3-5 news posts | content | Empty state | News |
+| 12 | First 3-5 news posts | content | Eight sourced press fallbacks from data/sources-addendum.csv (S1, S2, S3, S6, S7, S8, S17, S21) until CMS posts exist | News |
 | 13 | Legal pages (privacy, terms, cookies) | legal | Placeholders, counsel to draft | Footer |
 | 14 | Domain name and registrar; DNS access | tech | Suggest damilareorimoloye.com (unchecked) | Launch |
 | 15 | Hosting/CMS accounts under client's name; admin person | tech | Vercel + Sanity | Phase 4 |

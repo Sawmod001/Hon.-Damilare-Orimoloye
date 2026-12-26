@@ -15,6 +15,7 @@ import path from "node:path";
 import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 import { FALLBACK_INITIATIVES } from "../src/lib/initiative-fallback";
+import { FALLBACK_POSTS } from "../src/lib/news-fallback";
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -294,6 +295,11 @@ test("sitemap.xml lists every publishable route and nothing noindexed", async ()
   // A24 §5 fallback initiatives are real, reachable pages.
   for (const fallback of FALLBACK_INITIATIVES) {
     expect(urls).toContain(`${SITE_URL}/initiatives/${fallback.slug}`);
+  }
+
+  // Sourced press fallbacks are real, reachable pages too.
+  for (const fallback of FALLBACK_POSTS) {
+    expect(urls).toContain(`${SITE_URL}/news/${fallback.slug}`);
   }
 
   for (const banned of ["/achievements", "/studio", "/api/", "/robots.txt", "/sitemap.xml"]) {

@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/sanity/queries";
+import { FALLBACK_POSTS } from "@/lib/news-fallback";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import styles from "./page.module.css";
+
+/**
+ * News index — A24 §6.
+ * CMS cards win when documents exist; otherwise the eight sourced press
+ * fallbacks render (see src/lib/news-fallback.ts). The empty state is kept
+ * only for the case where neither the CMS nor the fallback has anything.
+ */
 
 export const metadata: Metadata = {
   title: "News",
@@ -11,8 +19,36 @@ export const metadata: Metadata = {
   alternates: { canonical: "/news" },
 };
 
+interface NewsCard {
+  key: string;
+  href: string;
+  title: string;
+  publishedAt: string;
+  category?: string | undefined;
+  summary?: string | undefined;
+}
+
 export default async function NewsPage() {
   const posts = await getAllPosts();
+
+  const cards: NewsCard[] =
+    posts.length > 0
+      ? posts.map((post) => ({
+          key: post._id,
+          href: `/news/${post.slug.current}`,
+          title: post.title,
+          publishedAt: post.publishedAt,
+          category: post.category,
+          summary: post.summary,
+        }))
+      : FALLBACK_POSTS.map((post) => ({
+          key: post.slug,
+          href: `/news/${post.slug}`,
+          title: post.title,
+          publishedAt: post.publishedAt,
+          category: post.category,
+          summary: post.summary,
+        }));
 
   return (
     <div className="section">
@@ -26,18 +62,20 @@ export default async function NewsPage() {
           </p>
         </header>
 
-        {posts.length === 0 ? (
+        {cards.length === 0 ? (
           <p className="muted">No updates yet. Check back soon.</p>
         ) : (
           <ul role="list" className={styles.grid}>
-            {posts.map((post) => (
-              <li key={post._id}>
+            {cards.map((post) => (
+              <li key={post.key}>
                 <article className={styles.card}>
-                  <Link href={`/news/${post.slug.current}`} className={styles.cardLink}>
+                  <Link href={post.href} className={styles.cardLink}>
                     <PhotoPlaceholder label={post.title} aspectRatio="16 / 9" />
                     <div className={styles.cardBody}>
                       {post.category && (
-                        <p className={`eyebrow ${styles.category}`}>{post.category}</p>
+                        <p className={`eyebrow ${styles.category}`}>
+                          {post.category}
+                        </p>
                       )}
                       <h2 className={styles.cardTitle}>{post.title}</h2>
                       <time dateTime={post.publishedAt} className={styles.date}>
@@ -48,7 +86,9 @@ export default async function NewsPage() {
                           timeZone: "Africa/Lagos",
                         })}
                       </time>
-                      {post.summary && <p className={styles.summary}>{post.summary}</p>}
+                      {post.summary && (
+                        <p className={styles.summary}>{post.summary}</p>
+                      )}
                     </div>
                   </Link>
                 </article>

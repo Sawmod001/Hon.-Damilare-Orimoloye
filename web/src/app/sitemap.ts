@@ -18,6 +18,7 @@
 
 import type { MetadataRoute } from "next";
 import { FALLBACK_INITIATIVES } from "@/lib/initiative-fallback";
+import { FALLBACK_POSTS } from "@/lib/news-fallback";
 import {
   getAllAlbums,
   getAllEvents,
@@ -76,6 +77,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push({
       url: absoluteUrl(`/news/${post.slug.current}`),
       lastModified: post._updatedAt ?? post.publishedAt,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    });
+  }
+
+  // Press fallbacks render whenever the CMS has no document for that slug
+  // (news/[slug]/page.tsx), so they are real, reachable URLs.
+  const cmsPostSlugs = new Set(posts.map((p) => p.slug.current));
+  for (const fallback of FALLBACK_POSTS) {
+    if (cmsPostSlugs.has(fallback.slug)) continue;
+    entries.push({
+      url: absoluteUrl(`/news/${fallback.slug}`),
+      lastModified: fallback.publishedAt,
       changeFrequency: "weekly",
       priority: 0.7,
     });

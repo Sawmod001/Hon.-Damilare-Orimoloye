@@ -27,7 +27,6 @@ function PostCardComponent({ post }: { post: PostCard }) {
       <Link
         href={`/news/${post.slug.current}`}
         className={styles.cardLink}
-        aria-label={`Read: ${post.title}`}
       >
         <div className={styles.cardImage}>
           <PhotoPlaceholder
