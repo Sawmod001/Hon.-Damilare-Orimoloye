@@ -106,36 +106,39 @@ test("Mobile menu: open, trap focus, Esc closes, focus returns", async ({ page }
 // ── Accessibility (axe) — full route sweep (Phase 4) ────────────────────────
 
 /**
- * Scroll like a user so every one-shot reveal fires, then wait for the
- * opacity/transform transitions to finish. Two reasons axe needs this:
- *   1. mid-animation, muted text blends with the paper background and axe
- *      reports a false color-contrast failure (e.g. #4a5568 at ~78% opacity
- *      reads as #717981 → 4.02:1);
- *   2. reveals below the fold sit at opacity 0 until scrolled to, and axe
- *      skips invisible nodes — sweeping before settling misses real content.
+ * Prepare a page for the axe sweep by emulating `prefers-reduced-motion`.
+ *
+ * globals.css pins every `[data-reveal]` to `opacity: 1 !important` under
+ * reduced motion, which beats both the stylesheet's hidden base state and
+ * any inline style motion writes — so the page is fully rendered the
+ * instant axe runs. Deterministic, and two bugs avoided:
+ *   1. no sampling mid-fade (muted text blended with paper reads as a false
+ *      color-contrast failure, e.g. #4a5568 at ~78% → #717981 → 4.02:1);
+ *   2. no skipping below-fold content that sits at opacity 0 until scrolled
+ *      to — axe ignores invisible nodes, which silently hid real content
+ *      from the sweep.
+ * The animated path itself is verified by scripts/reveal-check.mjs (57/57).
  */
-async function settleReveals(page: Page) {
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y < height; y += 600) {
-    await page.evaluate((nextY) => window.scrollTo(0, nextY), y);
-    await page.waitForTimeout(50);
-  }
-  await page.waitForFunction(
+async function prepareForAxe(page: Page) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+}
+
+/** Sanity: reduced motion must actually force every reveal visible. */
+async function expectNoHiddenReveals(page: Page, path: string) {
+  const hidden = await page.evaluate(
     () =>
-      [...document.querySelectorAll("[data-reveal]")].every(
-        (el) => Number.parseFloat(getComputedStyle(el).opacity ?? "1") >= 0.99
-      ),
-    undefined,
-    { timeout: 15000 }
+      [...document.querySelectorAll("[data-reveal]")].filter(
+        (el) => Number.parseFloat(getComputedStyle(el).opacity ?? "1") < 0.99
+      ).length
   );
-  // Hero's CSS load entrance + the last staggered children.
-  await page.waitForTimeout(800);
+  expect(hidden, `${path}: ${hidden} reveal(s) still hidden under reduced motion`).toBe(0);
 }
 
 for (const { path, name } of ROUTES) {
   test(`${name} page has no critical or serious axe violations`, async ({ page }) => {
+    await prepareForAxe(page);
     await page.goto(path);
-    await settleReveals(page);
+    await expectNoHiddenReveals(page, path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
@@ -150,8 +153,9 @@ for (const { path, name } of ROUTES) {
 }
 
 test("404 page has no critical or serious axe violations", async ({ page }) => {
+  await prepareForAxe(page);
   await page.goto("/this-path-does-not-exist-xyzzy");
-  await settleReveals(page);
+  await expectNoHiddenReveals(page, "/404");
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
