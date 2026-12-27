@@ -305,37 +305,63 @@ a:hover {
   font-weight: 700;
 }
 
-/* ── Scroll reveal (home sections; see components/ui/ScrollReveal) ──────
-   JS adds .reveal-pending ONLY to offscreen sections, and the transition
-   lives on the .reveal-in rule so hiding is instant (no flash) while the
-   reveal itself fades up. Content is visible by default without JS. */
-.reveal-ready .reveal-pending {
+/* ── Scroll-triggered motion (components/ui/Reveal + ScrollProgress) ──────
+   The `motion` library reveals each [data-reveal] block when it scrolls
+   into view (client-approved override of docs/07 "CSS only" — recorded in
+   CHANGELOG.md). Two CSP-driven design points:
+     1. The INITIAL hidden state lives HERE in the stylesheet, never as a
+        motion inline style attribute — style-src is nonce-only and
+        server-rendered style attributes would be blocked (console errors).
+        motion takes over client-side; React applies those styles via CSSOM,
+        which CSP does not restrict.
+     2. Belt-and-braces: content must NEVER stay hidden where there is no
+        one to trigger the reveal. */
+[data-reveal="item"] {
   opacity: 0;
-  transform: translateY(var(--sp-3));
+  transform: translateY(20px);
 }
 
-.reveal-ready .reveal-pending.reveal-in {
-  transition:
-    opacity var(--dur-base) var(--ease),
-    transform var(--dur-base) var(--ease);
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Belt and braces: never leave content hidden under reduced motion or in
-   print (full-page captures and printers do not scroll/intersect) */
 @media (prefers-reduced-motion: reduce) {
-  .reveal-pending {
+  [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .scroll-progress {
+    display: none;
   }
 }
 
 @media print {
-  .reveal-pending {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* No JS → no IntersectionObserver → motion never runs; force everything
+   visible (scripting: none = browsers with JS disabled). */
+@media (scripting: none) {
+  [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* Reading-progress bar (ui/ScrollProgress). Gold fill on the top edge;
+   pointer-events none so it can never block the header/menu. The base
+   transform pins it at scaleX(0) until the MotionValue attaches after
+   hydration (no server-rendered style attribute — CSP). */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  z-index: 300;
+  pointer-events: none;
 }
 
 /* ── Lenis smooth scrolling (client-requested) ─────────────────────────────

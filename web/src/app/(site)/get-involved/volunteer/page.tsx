@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import RegistrationIntro from "@/components/ui/RegistrationIntro";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal } from "@/components/ui/Reveal";
 
 /**
  * Volunteer page — A24 §7 (DRAFT, client to approve).
@@ -32,55 +33,57 @@ export default function VolunteerPage() {
     <div className="section">
       <Breadcrumbs path="/get-involved/volunteer" name="Volunteer" />
       <div className="container">
-        <RegistrationIntro
-          heading="Lend your hands"
-          formUrl={formUrl}
-          formButtonLabel="Open the volunteer form"
-          intro={
-            <>
+        <Reveal>
+          <RegistrationIntro
+            heading="Lend your hands"
+            formUrl={formUrl}
+            formButtonLabel="Open the volunteer form"
+            intro={
+              <>
+                <p>
+                  Great sessions need people. Help us set up, welcome
+                  participants, capture the moment or spread the word.
+                </p>
+                <p>
+                  <strong>Ways to help:</strong>{" "}
+                  {WAYS.map((way, i) => (
+                    <span key={way}>
+                      {i > 0 && " · "}
+                      {way}
+                    </span>
+                  ))}{" "}
+                  <TodoPlaceholder
+                    type="content"
+                    label="Confirm the list of ways to help (A24 §7, proposal)"
+                    inline
+                  />
+                </p>
+                <p>
+                  <strong>How it works:</strong> 1. Fill the form. 2. We contact
+                  you. 3. You get a role and a short briefing{" "}
+                  <TodoPlaceholder
+                    type="content"
+                    label="Confirm the three-step process and briefing"
+                    inline
+                  />
+                  .
+                </p>
+              </>
+            }
+            privacyNote={
               <p>
-                Great sessions need people. Help us set up, welcome
-                participants, capture the moment or spread the word.
-              </p>
-              <p>
-                <strong>Ways to help:</strong>{" "}
-                {WAYS.map((way, i) => (
-                  <span key={way}>
-                    {i > 0 && " · "}
-                    {way}
-                  </span>
-                ))}{" "}
+                Your details go directly to the office via Google Forms and are
+                not stored on this site.{" "}
+                <Link href="/privacy">Privacy notice</Link>.{" "}
                 <TodoPlaceholder
-                  type="content"
-                  label="Confirm the list of ways to help (A24 §7, proposal)"
+                  type="legal"
+                  label="Safeguarding note for volunteer activities (A24 §7)"
                   inline
                 />
               </p>
-              <p>
-                <strong>How it works:</strong> 1. Fill the form. 2. We contact
-                you. 3. You get a role and a short briefing{" "}
-                <TodoPlaceholder
-                  type="content"
-                  label="Confirm the three-step process and briefing"
-                  inline
-                />
-                .
-              </p>
-            </>
-          }
-          privacyNote={
-            <p>
-              Your details go directly to the office via Google Forms and are
-              not stored on this site.{" "}
-              <Link href="/privacy">Privacy notice</Link>.{" "}
-              <TodoPlaceholder
-                type="legal"
-                label="Safeguarding note for volunteer activities (A24 §7)"
-                inline
-              />
-            </p>
-          }
-        />
+            }
+          />
+        </Reveal>
       </div>
     </div>
   );

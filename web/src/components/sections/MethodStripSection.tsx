@@ -5,6 +5,7 @@
  */
 
 import styles from "./MethodStripSection.module.css";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 
 const STEPS = [
   {
@@ -28,14 +29,16 @@ export default function MethodStripSection() {
   return (
     <section className={`section ${styles.section}`} aria-labelledby="method-heading">
       <div className="container">
-        <p className="eyebrow">How it works</p>
-        <h2 id="method-heading" className={styles.heading}>
-          Sport first. Then structure.
-        </h2>
+        <Reveal>
+          <p className="eyebrow">How it works</p>
+          <h2 id="method-heading" className={styles.heading}>
+            Sport first. Then structure.
+          </h2>
+        </Reveal>
 
-        <ol role="list" className={styles.grid}>
+        <RevealGroup as="ol" role="list" className={styles.grid}>
           {STEPS.map((step, i) => (
-            <li key={step.title} className={styles.step}>
+            <Reveal as="li" key={step.title} className={styles.step} y={24}>
               <span className={styles.number} aria-hidden="true">
                 {i + 1}
               </span>
@@ -44,14 +47,16 @@ export default function MethodStripSection() {
                 <p className={styles.stepBody}>{step.body}</p>
                 <p className={`caption ${styles.stepNote}`}>{step.note}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
-        </ol>
+        </RevealGroup>
 
-        <p className={styles.footnote}>
-          Draft. Reflects his background in sports administration and project
-          management.
-        </p>
+        <Reveal delay={0.1}>
+          <p className={styles.footnote}>
+            Draft. Reflects his background in sports administration and project
+            management.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

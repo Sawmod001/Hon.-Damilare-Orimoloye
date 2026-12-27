@@ -6,6 +6,7 @@
 import Link from "next/link";
 import type { PostCard } from "@/lib/sanity/queries";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./LatestNewsSection.module.css";
 
 interface LatestNewsSectionProps {
@@ -55,7 +56,7 @@ export default function LatestNewsSection({ posts }: LatestNewsSectionProps) {
   return (
     <section className={`section ${styles.section}`} aria-labelledby="latest-news-heading">
       <div className="container">
-        <div className={styles.header}>
+        <Reveal className={styles.header}>
           <div>
             <p className="eyebrow">News</p>
             <h2 id="latest-news-heading" className={styles.heading}>
@@ -66,18 +67,20 @@ export default function LatestNewsSection({ posts }: LatestNewsSectionProps) {
           <Link href="/news" className={styles.allLink}>
             All updates →
           </Link>
-        </div>
+        </Reveal>
 
         {posts.length === 0 ? (
-          <p className="muted">No updates yet. Check back soon.</p>
+          <Reveal>
+            <p className="muted">No updates yet. Check back soon.</p>
+          </Reveal>
         ) : (
-          <ul role="list" className={styles.grid}>
+          <RevealGroup as="ul" role="list" className={styles.grid}>
             {posts.map((post) => (
-              <li key={post._id}>
+              <Reveal as="li" key={post._id} y={28}>
                 <PostCardComponent post={post} />
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         )}
       </div>
     </section>

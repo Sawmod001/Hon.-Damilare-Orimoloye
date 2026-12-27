@@ -9,6 +9,7 @@ import {
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 interface Props {
@@ -74,41 +75,43 @@ export default async function InitiativeDetailPage({ params }: Props) {
           name={fallback.title}
         />
         <div className="container">
-          <header className={styles.header}>
+          <Reveal as="header" className={styles.header}>
             <p className="eyebrow">{fallback.category}</p>
             <h1 className={styles.heading}>{fallback.title}</h1>
             <p className={styles.summary}>{fallback.summary}</p>
-          </header>
+          </Reveal>
 
-          {isFlagFootball ? (
-            <figure className={styles.photo}>
-              <img
-                src={FLAG_FOOTBALL_PHOTO.src}
-                alt={FLAG_FOOTBALL_PHOTO.alt}
-                width={FLAG_FOOTBALL_PHOTO.width}
-                height={FLAG_FOOTBALL_PHOTO.height}
-                loading="lazy"
-                decoding="async"
-                className={styles.photoImg}
-              />
-              <figcaption className="caption">
-                <TodoPlaceholder
-                  type="content"
-                  label="Caption: PLACE · EVENT · MONTH YEAR (event details and people in frame unconfirmed)"
-                  inline
+          <Reveal>
+            {isFlagFootball ? (
+              <figure className={styles.photo}>
+                <img
+                  src={FLAG_FOOTBALL_PHOTO.src}
+                  alt={FLAG_FOOTBALL_PHOTO.alt}
+                  width={FLAG_FOOTBALL_PHOTO.width}
+                  height={FLAG_FOOTBALL_PHOTO.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={styles.photoImg}
                 />
-              </figcaption>
-            </figure>
-          ) : (
-            <div className={styles.coverImage}>
-              <PhotoPlaceholder
-                label={`Initiative photo: ${fallback.title}`}
-                aspectRatio="16 / 9"
-              />
-            </div>
-          )}
+                <figcaption className="caption">
+                  <TodoPlaceholder
+                    type="content"
+                    label="Caption: PLACE · EVENT · MONTH YEAR (event details and people in frame unconfirmed)"
+                    inline
+                  />
+                </figcaption>
+              </figure>
+            ) : (
+              <div className={styles.coverImage}>
+                <PhotoPlaceholder
+                  label={`Initiative photo: ${fallback.title}`}
+                  aspectRatio="16 / 9"
+                />
+              </div>
+            )}
+          </Reveal>
 
-          <div className={styles.body}>
+          <Reveal className={styles.body}>
             {fallback.body.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
@@ -125,7 +128,7 @@ export default async function InitiativeDetailPage({ params }: Props) {
             {fallback.todo && (
               <TodoPlaceholder type="content" label={fallback.todo} />
             )}
-          </div>
+          </Reveal>
 
           <p className={styles.sources}>
             Sources:{" "}
@@ -141,11 +144,11 @@ export default async function InitiativeDetailPage({ params }: Props) {
           </p>
 
           {fallback.slug === "keep-fit-lagos" && (
-            <div className={styles.cta}>
+            <Reveal className={styles.cta}>
               <Link href="/events" className="btn">
                 Come to the next session
               </Link>
-            </div>
+            </Reveal>
           )}
         </div>
       </article>
@@ -159,27 +162,27 @@ export default async function InitiativeDetailPage({ params }: Props) {
         name={initiative.title}
       />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           {initiative.category && (
             <p className="eyebrow">{initiative.category}</p>
           )}
           <h1 className={styles.heading}>{initiative.title}</h1>
           <p className={styles.summary}>{initiative.summary}</p>
-        </header>
+        </Reveal>
 
-        <div className={styles.coverImage}>
+        <Reveal className={styles.coverImage}>
           <PhotoPlaceholder
             label={`Initiative photo: ${initiative.title}`}
             aspectRatio="16 / 9"
           />
-        </div>
+        </Reveal>
 
         {initiative.highlights && initiative.highlights.length > 0 && (
           <section aria-label="What has been done" className={styles.highlights}>
             <h2 className={styles.sectionTitle}>What has been done</h2>
-            <ul className={styles.highlightList}>
+            <RevealGroup as="ul" className={styles.highlightList}>
               {initiative.highlights.map((h, i) => (
-                <li key={i} className={styles.highlightItem}>
+                <Reveal as="li" key={i} className={styles.highlightItem}>
                   <time dateTime={h.date}>
                     {new Date(h.date).toLocaleDateString("en-NG", {
                       day: "numeric",
@@ -195,14 +198,14 @@ export default async function InitiativeDetailPage({ params }: Props) {
                       <span className="visually-hidden"> (opens in a new tab)</span>
                     </a>
                   )}
-                </li>
+                </Reveal>
               ))}
-            </ul>
+            </RevealGroup>
           </section>
         )}
 
         {initiative.rsvpUrl && (
-          <div className={styles.cta}>
+          <Reveal className={styles.cta}>
             <a
               href={initiative.rsvpUrl}
               className="btn"
@@ -212,7 +215,7 @@ export default async function InitiativeDetailPage({ params }: Props) {
               Take part
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
-          </div>
+          </Reveal>
         )}
       </div>
     </article>

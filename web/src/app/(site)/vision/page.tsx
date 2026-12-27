@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 /**
@@ -50,7 +51,7 @@ export default function VisionPage() {
     <article className="section">
       <Breadcrumbs path="/vision" name="Vision" />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">Vision</p>
           <h1>Our vision for young Lagos</h1>
           <p className={styles.intro}>
@@ -62,11 +63,11 @@ export default function VisionPage() {
               inline
             />
           </p>
-        </header>
+        </Reveal>
 
-        <ol className={styles.list}>
+        <RevealGroup as="ol" className={styles.list}>
           {PRIORITIES.map((p) => (
-            <li key={p.key} className={styles.card}>
+            <Reveal as="li" key={p.key} className={styles.card}>
               <span className={styles.number} aria-hidden="true">
                 {p.number}
               </span>
@@ -82,9 +83,9 @@ export default function VisionPage() {
                   ))}
                 </p>
               </div>
-            </li>
+            </Reveal>
           ))}
-          <li className={styles.card}>
+          <Reveal as="li" className={styles.card}>
             <span className={styles.number} aria-hidden="true">
               4
             </span>
@@ -95,21 +96,21 @@ export default function VisionPage() {
                 label="Fourth priority: programmes only if the client supplies them (A24 §4)"
               />
             </div>
-          </li>
-        </ol>
+          </Reveal>
+        </RevealGroup>
 
-        <div className={styles.quoteSlot}>
+        <Reveal className={styles.quoteSlot}>
           <TodoPlaceholder
             type="content"
             label="Approved quote with source and date (A24 §4 quote slot)"
           />
-        </div>
+        </Reveal>
 
-        <div className={styles.cta}>
+        <Reveal className={styles.cta}>
           <Link href="/get-involved/youth" className="btn">
             Join the movement
           </Link>
-        </div>
+        </Reveal>
       </div>
     </article>
   );

@@ -8,6 +8,7 @@
  */
 
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./RolesSection.module.css";
 
 interface Role {
@@ -57,15 +58,17 @@ export default function RolesSection({ roles }: RolesSectionProps) {
   return (
     <section className={styles.section} aria-labelledby="roles-heading">
       <div className="container">
-        <p className={`eyebrow ${styles.eyebrow}`}>Current roles</p>
-        <h2 id="roles-heading" className={styles.heading}>
-          Where he serves
-        </h2>
+        <Reveal>
+          <p className={`eyebrow ${styles.eyebrow}`}>Current roles</p>
+          <h2 id="roles-heading" className={styles.heading}>
+            Where he serves
+          </h2>
+        </Reveal>
 
         {displayRoles ? (
-          <ul role="list" className={styles.list}>
+          <RevealGroup as="ul" role="list" className={styles.list}>
             {displayRoles.map((role, i) => (
-              <li key={i} className={styles.row}>
+              <Reveal as="li" key={i} className={styles.row} y={16}>
                 <span className={styles.roleTitle}>{role.title}</span>
                 <span className={styles.sep} aria-hidden="true">·</span>
                 <span className={styles.org}>{role.organisation}</span>
@@ -75,14 +78,14 @@ export default function RolesSection({ roles }: RolesSectionProps) {
                     <span className={styles.period}>Since {role.period}</span>
                   </>
                 )}
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         ) : (
-          <ul role="list" className={styles.list}>
+          <RevealGroup as="ul" role="list" className={styles.list}>
             {FALLBACK_ROWS.map((row) =>
               row.kind === "role" ? (
-                <li key={row.title} className={styles.row}>
+                <Reveal as="li" key={row.title} className={styles.row} y={16}>
                   <span className={styles.roleTitle}>{row.title}</span>
                   <span className={styles.sep} aria-hidden="true">·</span>
                   <span className={styles.org}>{row.organisation}</span>
@@ -91,20 +94,22 @@ export default function RolesSection({ roles }: RolesSectionProps) {
                     {row.sinceLabel}{" "}
                     <TodoPlaceholder type="content" label={row.todo} inline />
                   </span>
-                </li>
+                </Reveal>
               ) : (
-                <li key={row.todo} className={styles.row}>
+                <Reveal as="li" key={row.todo} className={styles.row} y={16}>
                   <TodoPlaceholder type="content" label={row.todo} />
-                </li>
+                </Reveal>
               ),
             )}
-          </ul>
+          </RevealGroup>
         )}
 
-        <p className={styles.note}>
-          Party responsibilities and government appointments are listed
-          separately. (Counsel to review.)
-        </p>
+        <Reveal delay={0.1}>
+          <p className={styles.note}>
+            Party responsibilities and government appointments are listed
+            separately. (Counsel to review.)
+          </p>
+        </Reveal>
       </div>
     </section>
   );

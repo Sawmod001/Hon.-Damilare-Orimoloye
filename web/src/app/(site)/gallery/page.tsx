@@ -4,6 +4,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -19,18 +20,18 @@ export default async function GalleryPage() {
     <div className="section">
       <Breadcrumbs path="/gallery" name="Gallery" />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">Gallery</p>
           <h1 className={styles.heading}>Gallery</h1>
           <p className={styles.intro}>
             Moments from the field, the court and the community.
           </p>
-        </header>
+        </Reveal>
 
         {albums.length === 0 ? (
           /* One real photo exists (A26 / PROMPT-NEXT-STEPS): show it with a
              placeholder caption; the rest is the A24 §6 empty state. */
-          <div className={styles.solo}>
+          <Reveal className={styles.solo}>
             <figure className={styles.soloFigure}>
               <img
                 src="/images/client-supplied/sport-pic-flag-football.jpg"
@@ -50,11 +51,11 @@ export default async function GalleryPage() {
               </figcaption>
             </figure>
             <p className="muted">Photos coming soon.</p>
-          </div>
+          </Reveal>
         ) : (
-          <ul role="list" className={styles.grid}>
+          <RevealGroup as="ul" role="list" className={styles.grid}>
             {albums.map((album) => (
-              <li key={album._id}>
+              <Reveal as="li" key={album._id}>
                 <article className={styles.card}>
                   <Link href={`/gallery/${album.slug.current}`} className={styles.cardLink}>
                     <PhotoPlaceholder label={`Album cover: ${album.title}`} aspectRatio="4 / 3" />
@@ -74,9 +75,9 @@ export default async function GalleryPage() {
                     </div>
                   </Link>
                 </article>
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         )}
       </div>
     </div>

@@ -5,6 +5,7 @@
  */
 
 import Link from "next/link";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./GetInvolvedBand.module.css";
 
 interface GetInvolvedBandProps {
@@ -15,8 +16,8 @@ export default function GetInvolvedBand({ youthFormUrl }: GetInvolvedBandProps) 
   return (
     <section className={`section ${styles.band}`} aria-labelledby="get-involved-band-heading">
       <div className="container">
-        <div className={styles.inner}>
-          <div className={styles.text}>
+        <RevealGroup className={styles.inner} stagger={0.12}>
+          <Reveal className={styles.text}>
             <p className={`eyebrow ${styles.eyebrow}`}>Get involved</p>
             <h2 id="get-involved-band-heading" className={styles.heading}>
               Be part of it
@@ -25,9 +26,9 @@ export default function GetInvolvedBand({ youthFormUrl }: GetInvolvedBandProps) 
               Join a session, play a sport, lend your skills or just stay in
               the loop. There is a place for you.
             </p>
-          </div>
+          </Reveal>
 
-          <div className={styles.actions}>
+          <Reveal className={styles.actions}>
             {youthFormUrl ? (
               <a
                 href={youthFormUrl}
@@ -46,15 +47,15 @@ export default function GetInvolvedBand({ youthFormUrl }: GetInvolvedBandProps) 
             <Link href="/get-involved/volunteer" className={`btn btn--secondary ${styles.secondaryBtn}`}>
               Volunteer
             </Link>
-          </div>
+          </Reveal>
 
-          <p className={styles.privacy}>
+          <Reveal as="p" className={styles.privacy}>
             We only ask for what we need.{" "}
             <Link href="/privacy" className={styles.privacyLink}>
               Privacy notice
             </Link>
-          </p>
-        </div>
+          </Reveal>
+        </RevealGroup>
       </div>
     </section>
   );

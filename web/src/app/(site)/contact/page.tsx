@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 /**
@@ -22,16 +23,16 @@ export default function ContactPage() {
     <div className="section">
       <Breadcrumbs path="/contact" name="Contact" />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">Contact</p>
           <h1 className={styles.heading}>Contact the office</h1>
           <p className={styles.intro}>
             For partnerships, invitations and media requests, please reach the
             office.
           </p>
-        </header>
+        </Reveal>
 
-        <div className={styles.grid}>
+        <Reveal className={styles.grid}>
           <section aria-labelledby="office-contact">
             <h2 id="office-contact" className={styles.sectionTitle}>Office</h2>
             <dl className={styles.details}>
@@ -62,24 +63,26 @@ export default function ContactPage() {
               />
             </p>
           </section>
-        </div>
+        </Reveal>
 
         <section aria-labelledby="short-bio" className={styles.bio}>
-          <h2 id="short-bio" className={styles.sectionTitle}>Short bio</h2>
-          <p className={styles.bioText}>
-            Damilare Orimoloye is a Lagos youth leader, sports administrator and
-            project manager. Since December 2023 he has convened Keep Fit Lagos,
-            a free monthly fitness programme, and has backed flag football and
-            Lagos football clubs.{" "}
-            <TodoPlaceholder
-              type="content"
-              label="Confirmed titles and credentials to finish the 50-word bio (A24 §8)"
-              inline
-            />
-          </p>
-          <p className={styles.bioNote}>
-            DRAFT — for client approval (A24 §8).
-          </p>
+          <Reveal>
+            <h2 id="short-bio" className={styles.sectionTitle}>Short bio</h2>
+            <p className={styles.bioText}>
+              Damilare Orimoloye is a Lagos youth leader, sports administrator and
+              project manager. Since December 2023 he has convened Keep Fit Lagos,
+              a free monthly fitness programme, and has backed flag football and
+              Lagos football clubs.{" "}
+              <TodoPlaceholder
+                type="content"
+                label="Confirmed titles and credentials to finish the 50-word bio (A24 §8)"
+                inline
+              />
+            </p>
+            <p className={styles.bioNote}>
+              DRAFT — for client approval (A24 §8).
+            </p>
+          </Reveal>
         </section>
       </div>
     </div>

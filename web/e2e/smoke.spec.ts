@@ -7,7 +7,7 @@
  * Requires: production build started on port 3000 and ALLOW_TODO=1 (preview mode).
  */
 
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // All public routes, including the static initiative fallbacks (A24 §5)
@@ -105,9 +105,40 @@ test("Mobile menu: open, trap focus, Esc closes, focus returns", async ({ page }
 
 // ── Accessibility (axe) — full route sweep (Phase 4) ────────────────────────
 
+/**
+ * Prepare a page for the axe sweep by emulating `prefers-reduced-motion`.
+ *
+ * globals.css pins every `[data-reveal]` to `opacity: 1 !important` under
+ * reduced motion, which beats both the stylesheet's hidden base state and
+ * any inline style motion writes — so the page is fully rendered the
+ * instant axe runs. Deterministic, and two bugs avoided:
+ *   1. no sampling mid-fade (muted text blended with paper reads as a false
+ *      color-contrast failure, e.g. #4a5568 at ~78% → #717981 → 4.02:1);
+ *   2. no skipping below-fold content that sits at opacity 0 until scrolled
+ *      to — axe ignores invisible nodes, which silently hid real content
+ *      from the sweep.
+ * The animated path itself is verified by scripts/reveal-check.mjs (57/57).
+ */
+async function prepareForAxe(page: Page) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+}
+
+/** Sanity: reduced motion must actually force every reveal visible. */
+async function expectNoHiddenReveals(page: Page, path: string) {
+  const hidden = await page.evaluate(
+    () =>
+      [...document.querySelectorAll("[data-reveal]")].filter(
+        (el) => Number.parseFloat(getComputedStyle(el).opacity ?? "1") < 0.99
+      ).length
+  );
+  expect(hidden, `${path}: ${hidden} reveal(s) still hidden under reduced motion`).toBe(0);
+}
+
 for (const { path, name } of ROUTES) {
   test(`${name} page has no critical or serious axe violations`, async ({ page }) => {
+    await prepareForAxe(page);
     await page.goto(path);
+    await expectNoHiddenReveals(page, path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
@@ -122,7 +153,9 @@ for (const { path, name } of ROUTES) {
 }
 
 test("404 page has no critical or serious axe violations", async ({ page }) => {
+  await prepareForAxe(page);
   await page.goto("/this-path-does-not-exist-xyzzy");
+  await expectNoHiddenReveals(page, "/404");
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

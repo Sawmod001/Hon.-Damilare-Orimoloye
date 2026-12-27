@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getAllAlbums, getAlbumBySlug } from "@/lib/sanity/queries";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 interface Props { params: Promise<{ slug: string }>; }
@@ -32,7 +33,7 @@ export default async function AlbumDetailPage({ params }: Props) {
     <div className="section">
       <Breadcrumbs path={`/gallery/${slug}`} name={album.title} />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">Gallery</p>
           <h1 className={styles.heading}>{album.title}</h1>
           <p className="caption">
@@ -43,21 +44,23 @@ export default async function AlbumDetailPage({ params }: Props) {
               timeZone: "Africa/Lagos",
             }).toUpperCase()}
           </p>
-        </header>
+        </Reveal>
 
         {!album.photos || album.photos.length === 0 ? (
-          <p className="muted">No photos in this album yet.</p>
+          <Reveal>
+            <p className="muted">No photos in this album yet.</p>
+          </Reveal>
         ) : (
-          <ul role="list" className={styles.grid}>
+          <RevealGroup as="ul" role="list" className={styles.grid}>
             {album.photos.map((photo) => (
-              <li key={photo._key}>
+              <Reveal as="li" key={photo._key}>
                 <figure className={styles.figure}>
                   <PhotoPlaceholder label={photo.alt} aspectRatio="4 / 3" />
                   <figcaption className="caption">{photo.caption}</figcaption>
                 </figure>
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         )}
       </div>
     </div>

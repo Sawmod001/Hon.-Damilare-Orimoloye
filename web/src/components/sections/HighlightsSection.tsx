@@ -7,6 +7,7 @@
  */
 
 import type { Highlight } from "@/lib/sanity/queries";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./HighlightsSection.module.css";
 
 interface HighlightsSectionProps {
@@ -100,13 +101,15 @@ export default function HighlightsSection({ highlights }: HighlightsSectionProps
   return (
     <section className={`section ${styles.section}`} aria-labelledby="highlights-heading">
       <div className="container">
-        <p className="eyebrow">Highlights</p>
-        <h2 id="highlights-heading" className={styles.heading}>
-          What it looks like in practice
-        </h2>
-        <ul role="list" className={styles.list}>
+        <Reveal>
+          <p className="eyebrow">Highlights</p>
+          <h2 id="highlights-heading" className={styles.heading}>
+            What it looks like in practice
+          </h2>
+        </Reveal>
+        <RevealGroup as="ul" role="list" className={styles.list} stagger={0.07}>
           {items.map((h) => (
-            <li key={h.key} className={styles.item}>
+            <Reveal as="li" key={h.key} className={styles.item} y={16}>
               <time
                 className={styles.date}
                 dateTime={h.dateTime}
@@ -130,9 +133,9 @@ export default function HighlightsSection({ highlights }: HighlightsSectionProps
                   <span className={styles.source}>Source: {h.source}</span>
                 )}
               </div>
-            </li>
+            </Reveal>
           ))}
-        </ul>
+        </RevealGroup>
       </div>
     </section>
   );

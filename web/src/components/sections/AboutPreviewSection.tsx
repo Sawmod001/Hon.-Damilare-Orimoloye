@@ -6,6 +6,7 @@
 import Link from "next/link";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal } from "@/components/ui/Reveal";
 import styles from "./AboutPreviewSection.module.css";
 
 export default function AboutPreviewSection() {
@@ -14,7 +15,7 @@ export default function AboutPreviewSection() {
       <div className="container">
         <div className={styles.inner}>
           {/* Text */}
-          <div className={styles.text}>
+          <Reveal className={styles.text}>
             <p className="eyebrow">Meet Damilare</p>
             <h2 id="about-preview-heading" className={styles.heading}>
               A sports administrator who starts with young people
@@ -35,10 +36,16 @@ export default function AboutPreviewSection() {
             <Link href="/about" className={styles.link}>
               Read his story →
             </Link>
-          </div>
+          </Reveal>
 
           {/* Headshot placeholder */}
-          <figure className={styles.image} aria-label="Photo of Damilare Orimoloye">
+          <Reveal
+            as="figure"
+            className={styles.image}
+            delay={0.15}
+            y={28}
+            aria-label="Photo of Damilare Orimoloye"
+          >
             <PhotoPlaceholder
               label="Headshot or portrait (from client, see docs/21)"
               aspectRatio="4 / 5"
@@ -46,7 +53,7 @@ export default function AboutPreviewSection() {
             <figcaption className="caption">
               <TodoPlaceholder type="content" label="Caption: PLACE · EVENT · MONTH YEAR" inline />
             </figcaption>
-          </figure>
+          </Reveal>
         </div>
       </div>
     </section>

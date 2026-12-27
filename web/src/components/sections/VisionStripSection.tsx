@@ -7,6 +7,7 @@
 
 import Link from "next/link";
 import type { VisionPriority } from "@/lib/sanity/queries";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./VisionStripSection.module.css";
 
 interface VisionStripSectionProps {
@@ -43,7 +44,7 @@ export default function VisionStripSection({ priorities }: VisionStripSectionPro
   return (
     <section className={`section ${styles.section}`} aria-labelledby="vision-strip-heading">
       <div className="container">
-        <div className={styles.header}>
+        <Reveal className={styles.header}>
           <div>
             <p className="eyebrow">Vision</p>
             <h2 id="vision-strip-heading" className={styles.heading}>
@@ -53,11 +54,11 @@ export default function VisionStripSection({ priorities }: VisionStripSectionPro
           <Link href="/vision" className={styles.link}>
             Read the vision →
           </Link>
-        </div>
+        </Reveal>
 
-        <ul role="list" className={styles.grid}>
+        <RevealGroup as="ul" role="list" className={styles.grid}>
           {cards.map((card) => (
-            <li key={card.key} className={styles.card}>
+            <Reveal as="li" key={card.key} className={styles.card} y={24}>
               <h3 className={styles.cardTitle}>{card.title}</h3>
               <p className={styles.cardDesc}>{card.description}</p>
               {card.href && (
@@ -65,9 +66,9 @@ export default function VisionStripSection({ priorities }: VisionStripSectionPro
                   See initiative →
                 </Link>
               )}
-            </li>
+            </Reveal>
           ))}
-        </ul>
+        </RevealGroup>
       </div>
     </section>
   );

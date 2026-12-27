@@ -4,6 +4,7 @@ import { FALLBACK_INITIATIVES } from "@/lib/initiative-fallback";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 /**
@@ -30,18 +31,18 @@ export default async function InitiativesPage() {
     <div className="section">
       <Breadcrumbs path="/initiatives" name="Initiatives" />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">Programmes</p>
           <h1 className={styles.heading}>What we are doing</h1>
           <p className={styles.intro}>
             Programmes that get young people moving, playing and taking part.
           </p>
-        </header>
+        </Reveal>
 
         {useFallback ? (
-          <ul role="list" className={styles.grid}>
+          <RevealGroup as="ul" role="list" className={styles.grid}>
             {FALLBACK_INITIATIVES.map((initiative) => (
-              <li key={initiative.slug}>
+              <Reveal as="li" key={initiative.slug}>
                 <article className={styles.card}>
                   <Link
                     href={`/initiatives/${initiative.slug}`}
@@ -60,13 +61,13 @@ export default async function InitiativesPage() {
                     </div>
                   </Link>
                 </article>
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         ) : (
-          <ul role="list" className={styles.grid}>
+          <RevealGroup as="ul" role="list" className={styles.grid}>
             {initiatives.map((initiative) => (
-              <li key={initiative._id}>
+              <Reveal as="li" key={initiative._id}>
                 <article className={styles.card}>
                   <Link
                     href={`/initiatives/${initiative.slug.current}`}
@@ -87,9 +88,9 @@ export default async function InitiativesPage() {
                     </div>
                   </Link>
                 </article>
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         )}
       </div>
     </div>

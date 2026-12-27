@@ -7,6 +7,7 @@
 
 import type { Metadata } from "next";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Achievements",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function AchievementsPage() {
   return (
     <article className="section">
-      <div className="container prose">
+      <Reveal className="container prose">
         <h1>Achievements</h1>
         <p className="muted">
           This page will be published once at least five verified, dated achievement entries
@@ -27,7 +28,7 @@ export default function AchievementsPage() {
           type="content"
           label="Achievements page — requires ≥5 verified entries with source and date in CMS highlight schema. See docs/18."
         />
-      </div>
+      </Reveal>
     </article>
   );
 }
