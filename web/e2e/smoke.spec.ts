@@ -7,7 +7,7 @@
  * Requires: production build started on port 3000 and ALLOW_TODO=1 (preview mode).
  */
 
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // All public routes, including the static initiative fallbacks (A24 §5)
@@ -105,9 +105,37 @@ test("Mobile menu: open, trap focus, Esc closes, focus returns", async ({ page }
 
 // ── Accessibility (axe) — full route sweep (Phase 4) ────────────────────────
 
+/**
+ * Scroll like a user so every one-shot reveal fires, then wait for the
+ * opacity/transform transitions to finish. Two reasons axe needs this:
+ *   1. mid-animation, muted text blends with the paper background and axe
+ *      reports a false color-contrast failure (e.g. #4a5568 at ~78% opacity
+ *      reads as #717981 → 4.02:1);
+ *   2. reveals below the fold sit at opacity 0 until scrolled to, and axe
+ *      skips invisible nodes — sweeping before settling misses real content.
+ */
+async function settleReveals(page: Page) {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 600) {
+    await page.evaluate((nextY) => window.scrollTo(0, nextY), y);
+    await page.waitForTimeout(50);
+  }
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll("[data-reveal]")].every(
+        (el) => Number.parseFloat(getComputedStyle(el).opacity ?? "1") >= 0.99
+      ),
+    undefined,
+    { timeout: 15000 }
+  );
+  // Hero's CSS load entrance + the last staggered children.
+  await page.waitForTimeout(800);
+}
+
 for (const { path, name } of ROUTES) {
   test(`${name} page has no critical or serious axe violations`, async ({ page }) => {
     await page.goto(path);
+    await settleReveals(page);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
@@ -123,6 +151,7 @@ for (const { path, name } of ROUTES) {
 
 test("404 page has no critical or serious axe violations", async ({ page }) => {
   await page.goto("/this-path-does-not-exist-xyzzy");
+  await settleReveals(page);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

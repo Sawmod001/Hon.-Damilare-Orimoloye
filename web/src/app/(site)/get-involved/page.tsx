@@ -6,6 +6,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -38,18 +39,18 @@ export default function GetInvolvedPage() {
     <div className="section">
       <Breadcrumbs path="/get-involved" name="Get involved" />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">Participation</p>
           <h1 className={styles.heading}>Take part</h1>
           <p className={styles.intro}>
             Two ways in. Register as a young person, or give your time and
             skills.
           </p>
-        </header>
+        </Reveal>
 
-        <ul role="list" className={styles.cards}>
+        <RevealGroup as="ul" role="list" className={styles.cards}>
           {WAYS.map((way) => (
-            <li key={way.key}>
+            <Reveal as="li" key={way.key}>
               <article className={styles.card}>
                 <div className={styles.cardBody}>
                   <h2 className={styles.cardTitle}>{way.title}</h2>
@@ -59,9 +60,9 @@ export default function GetInvolvedPage() {
                   </Link>
                 </div>
               </article>
-            </li>
+            </Reveal>
           ))}
-        </ul>
+        </RevealGroup>
       </div>
     </div>
   );

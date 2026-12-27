@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllEvents } from "@/lib/sanity/queries";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -45,33 +46,35 @@ export default async function EventsPage() {
     <div className="section">
       <Breadcrumbs path="/events" name="Events" />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">Events</p>
           <h1 className={styles.heading}>Events</h1>
           <p className={styles.intro}>Join a session, a match or a meeting.</p>
-        </header>
+        </Reveal>
 
         <section aria-labelledby="upcoming-events-heading">
           <h2 id="upcoming-events-heading" className={styles.sectionTitle}>Upcoming</h2>
           {upcoming.length === 0 ? (
-            <p className="muted">No upcoming events right now. See what happened before.</p>
+            <Reveal>
+              <p className="muted">No upcoming events right now. See what happened before.</p>
+            </Reveal>
           ) : (
-            <ul role="list" className={styles.list}>
+            <RevealGroup as="ul" role="list" className={styles.list}>
               {upcoming.map((e) => (
-                <li key={e._id}><EventItem event={e} /></li>
+                <Reveal as="li" key={e._id}><EventItem event={e} /></Reveal>
               ))}
-            </ul>
+            </RevealGroup>
           )}
         </section>
 
         {past.length > 0 && (
           <section aria-labelledby="past-events-heading" className={styles.pastSection}>
             <h2 id="past-events-heading" className={styles.sectionTitle}>Past events</h2>
-            <ul role="list" className={styles.list}>
+            <RevealGroup as="ul" role="list" className={styles.list}>
               {past.map((e) => (
-                <li key={e._id}><EventItem event={e} /></li>
+                <Reveal as="li" key={e._id}><EventItem event={e} /></Reveal>
               ))}
-            </ul>
+            </RevealGroup>
           </section>
         )}
       </div>

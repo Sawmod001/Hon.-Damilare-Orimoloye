@@ -10,6 +10,7 @@ import { articleJsonLd } from "@/lib/seo/jsonld";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/ui/JsonLd";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 interface Props { params: Promise<{ slug: string }>; }
@@ -69,7 +70,7 @@ export default async function NewsPostPage({ params }: Props) {
           })}
         />
         <div className="container">
-          <header className={styles.header}>
+          <Reveal as="header" className={styles.header}>
             <p className="eyebrow">{fallback.category}</p>
             <h1 className={styles.heading}>{fallback.title}</h1>
             <time dateTime={fallback.publishedAt} className={styles.date}>
@@ -80,20 +81,20 @@ export default async function NewsPostPage({ params }: Props) {
                 timeZone: "Africa/Lagos",
               })}
             </time>
-          </header>
+          </Reveal>
 
-          <div className={styles.coverImage}>
+          <Reveal className={styles.coverImage}>
             <PhotoPlaceholder
               label={`Cover image: ${fallback.title}`}
               aspectRatio="16 / 9"
             />
-          </div>
+          </Reveal>
 
-          <div className={`prose ${styles.body}`}>
+          <Reveal className={`prose ${styles.body}`}>
             {fallback.body.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
-          </div>
+          </Reveal>
 
           <p className={styles.sources}>
             Sources:{" "}
@@ -129,7 +130,7 @@ export default async function NewsPostPage({ params }: Props) {
         })}
       />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           {post.category && <p className="eyebrow">{post.category}</p>}
           <h1 className={styles.heading}>{post.title}</h1>
           <time dateTime={post.publishedAt} className={styles.date}>
@@ -140,19 +141,19 @@ export default async function NewsPostPage({ params }: Props) {
               timeZone: "Africa/Lagos",
             })}
           </time>
-        </header>
+        </Reveal>
 
-        <div className={styles.coverImage}>
+        <Reveal className={styles.coverImage}>
           <PhotoPlaceholder label={`Cover image: ${post.title}`} aspectRatio="16 / 9" />
           {post.coverImage?.caption && (
             <figcaption className="caption">{post.coverImage.caption}</figcaption>
           )}
-        </div>
+        </Reveal>
 
-        <div className={`prose ${styles.body}`}>
+        <Reveal className={`prose ${styles.body}`}>
           {/* Portable Text rendered here in Phase 4 */}
           <p className="muted">Post body — will be rendered from CMS rich text in Phase 4.</p>
-        </div>
+        </Reveal>
       </div>
     </article>
   );

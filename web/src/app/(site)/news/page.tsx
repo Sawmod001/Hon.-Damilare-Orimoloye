@@ -4,6 +4,7 @@ import { FALLBACK_POSTS } from "@/lib/news-fallback";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 /**
@@ -54,20 +55,22 @@ export default async function NewsPage() {
     <div className="section">
       <Breadcrumbs path="/news" name="News" />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">News</p>
           <h1 className={styles.heading}>From the office</h1>
           <p className={styles.intro}>
             Updates and recaps from Damilare Orimoloye&apos;s office.
           </p>
-        </header>
+        </Reveal>
 
         {cards.length === 0 ? (
-          <p className="muted">No updates yet. Check back soon.</p>
+          <Reveal>
+            <p className="muted">No updates yet. Check back soon.</p>
+          </Reveal>
         ) : (
-          <ul role="list" className={styles.grid}>
+          <RevealGroup as="ul" role="list" className={styles.grid}>
             {cards.map((post) => (
-              <li key={post.key}>
+              <Reveal as="li" key={post.key}>
                 <article className={styles.card}>
                   <Link href={post.href} className={styles.cardLink}>
                     <PhotoPlaceholder label={post.title} aspectRatio="16 / 9" />
@@ -92,9 +95,9 @@ export default async function NewsPage() {
                     </div>
                   </Link>
                 </article>
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         )}
       </div>
     </div>

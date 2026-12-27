@@ -7,6 +7,7 @@
  * Keep this list in sync with that file; it is the only source of truth.
  */
 
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./InTheNewsSection.module.css";
 
 interface PressItem {
@@ -92,7 +93,7 @@ export default function InTheNewsSection() {
   return (
     <section className={`section ${styles.section}`} aria-labelledby="in-the-news-heading">
       <div className="container">
-        <div className={styles.header}>
+        <Reveal className={styles.header}>
           <div>
             <p className="eyebrow">Press</p>
             <h2 id="in-the-news-heading" className={styles.heading}>
@@ -100,11 +101,11 @@ export default function InTheNewsSection() {
             </h2>
             <p className={styles.intro}>Read what the press has reported.</p>
           </div>
-        </div>
+        </Reveal>
 
-        <ul role="list" className={styles.list}>
+        <RevealGroup as="ul" role="list" className={styles.list} stagger={0.06}>
           {PRESS.map((item) => (
-            <li key={item.id} className={styles.item}>
+            <Reveal as="li" key={item.id} className={styles.item} y={16}>
               <div className={styles.meta}>
                 <span className={styles.outlet}>{item.outlet}</span>
                 <span className={styles.sep} aria-hidden="true">
@@ -127,9 +128,9 @@ export default function InTheNewsSection() {
                   (opens in a new tab, {item.outlet}, {item.id})
                 </span>
               </a>
-            </li>
+            </Reveal>
           ))}
-        </ul>
+        </RevealGroup>
       </div>
     </section>
   );

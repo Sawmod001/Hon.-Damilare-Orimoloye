@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/ui/JsonLd";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import { personJsonLd } from "@/lib/seo/jsonld";
 import styles from "./page.module.css";
 
@@ -99,7 +100,7 @@ export default function AboutPage() {
           confirms official accounts (docs/14 item 6). */}
       <JsonLd data={personJsonLd()} />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">About</p>
           <h1>Meet Damilare Orimoloye</h1>
           <p className={styles.intro}>
@@ -120,52 +121,54 @@ export default function AboutPage() {
               inline
             />
           </p>
-        </header>
+        </Reveal>
 
         <section aria-labelledby="story-heading" className={styles.block}>
-          <h2 id="story-heading" className={styles.sectionTitle}>
-            His story
-          </h2>
+          <Reveal>
+            <h2 id="story-heading" className={styles.sectionTitle}>
+              His story
+            </h2>
 
-          <h3 className={styles.subTitle}>Background</h3>
-          <TodoPlaceholder
-            type="content"
-            label="Hometown and upbringing, from client (A24 §3)"
-          />
-
-          <h3 className={styles.subTitle}>Education</h3>
-          <p>
-            He holds an MBA, an MSc in Industrial and Organisational
-            Psychology and the Project Management Professional (PMP)
-            certification{" "}
+            <h3 className={styles.subTitle}>Background</h3>
             <TodoPlaceholder
               type="content"
-              label="Institutions and years of study, from client"
-              inline
+              label="Hometown and upbringing, from client (A24 §3)"
             />
-            .
-          </p>
 
-          <h3 className={styles.subTitle}>What shaped his approach</h3>
-          <p className={styles.draft}>
-            Industrial and organisational psychology looks at why people work
-            well together. Project management turns plans into dates and
-            results. Add sport, and you have the mix behind Keep Fit Lagos.{" "}
-            <TodoPlaceholder
-              type="content"
-              label="DRAFT line for client to confirm or delete (A24 §3)"
-              inline
-            />
-          </p>
+            <h3 className={styles.subTitle}>Education</h3>
+            <p>
+              He holds an MBA, an MSc in Industrial and Organisational
+              Psychology and the Project Management Professional (PMP)
+              certification{" "}
+              <TodoPlaceholder
+                type="content"
+                label="Institutions and years of study, from client"
+                inline
+              />
+              .
+            </p>
+
+            <h3 className={styles.subTitle}>What shaped his approach</h3>
+            <p className={styles.draft}>
+              Industrial and organisational psychology looks at why people work
+              well together. Project management turns plans into dates and
+              results. Add sport, and you have the mix behind Keep Fit Lagos.{" "}
+              <TodoPlaceholder
+                type="content"
+                label="DRAFT line for client to confirm or delete (A24 §3)"
+                inline
+              />
+            </p>
+          </Reveal>
         </section>
 
         <section aria-labelledby="journey-heading" className={styles.block}>
           <h2 id="journey-heading" className={styles.sectionTitle}>
             Leadership journey
           </h2>
-          <ol className={styles.timeline}>
+          <RevealGroup as="ol" className={styles.timeline}>
             {JOURNEY.map((item) => (
-              <li key={item.key} className={styles.item}>
+              <Reveal as="li" key={item.key} className={styles.item}>
                 <span className={styles.date}>{item.date}</span>
                 <div className={styles.entry}>
                   <p className={styles.text}>
@@ -205,9 +208,9 @@ export default function AboutPage() {
                     ))}
                   </p>
                 </div>
-              </li>
+              </Reveal>
             ))}
-          </ol>
+          </RevealGroup>
         </section>
 
         <section aria-labelledby="recognitions-heading" className={styles.block}>
@@ -220,7 +223,7 @@ export default function AboutPage() {
           />
         </section>
 
-        <div className={styles.cta}>
+        <Reveal className={styles.cta}>
           <p className={styles.ctaText}>Want to work with him? Contact the office.</p>
           <div className={styles.ctaActions}>
             <Link href="/contact" className="btn">
@@ -234,7 +237,7 @@ export default function AboutPage() {
               />
             </span>
           </div>
-        </div>
+        </Reveal>
       </div>
     </article>
   );

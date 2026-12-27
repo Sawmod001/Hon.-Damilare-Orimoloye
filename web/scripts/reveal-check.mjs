@@ -1,8 +1,8 @@
 /**
- * Scroll-through verification for the home page reveal + hero INTERIM flag.
- * Full-page screenshots do not scroll, so IntersectionObserver never fires
- * and reveal-pending sections stay hidden in captures. This script scrolls
- * like a user (which triggers the reveal), then screenshots the full page.
+ * Scroll-through verification for the home page reveals + hero INTERIM flag.
+ * Full-page screenshots do not scroll, so whileInView never fires and
+ * [data-reveal] blocks stay hidden in captures. This script scrolls like a
+ * user (which triggers the reveals), then screenshots the full page.
  *
  * Usage: node scripts/reveal-check.mjs [baseURL] [outDir]
  */
@@ -34,14 +34,21 @@ const report = {};
   }
   await p.waitForTimeout(600); // let the last transitions finish
   report.revealed = await p.evaluate(() => {
-    const pending = [...document.querySelectorAll(".reveal-pending")];
+    const blocks = [...document.querySelectorAll("[data-reveal]")];
     return {
-      total: pending.length,
-      stillHidden: pending.filter((el) => !el.classList.contains("reveal-in")).map((el) => ({
-        id: el.getAttribute("aria-labelledby") ?? el.getAttribute("aria-label") ?? el.className,
-        top: Math.round(el.getBoundingClientRect().top),
-        height: Math.round(el.getBoundingClientRect().height),
-      })),
+      total: blocks.length,
+      stillHidden: blocks
+        .filter(
+          (el) => Number.parseFloat(getComputedStyle(el).opacity ?? "1") < 0.99
+        )
+        .map((el) => ({
+          id:
+            el.getAttribute("aria-labelledby") ??
+            el.getAttribute("aria-label") ??
+            el.className,
+          top: Math.round(el.getBoundingClientRect().top),
+          height: Math.round(el.getBoundingClientRect().height),
+        })),
       sectionsSeen: document.querySelectorAll("main > section").length,
     };
   });

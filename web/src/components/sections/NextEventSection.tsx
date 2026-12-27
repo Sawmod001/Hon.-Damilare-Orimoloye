@@ -6,6 +6,7 @@
 
 import Link from "next/link";
 import type { EventCard } from "@/lib/sanity/queries";
+import { Reveal } from "@/components/ui/Reveal";
 import styles from "./NextEventSection.module.css";
 
 interface NextEventSectionProps {
@@ -36,12 +37,12 @@ export default function NextEventSection({ event }: NextEventSectionProps) {
     <section className={`section ${styles.section}`} aria-labelledby="next-event-heading">
       <div className="container">
         <div className={styles.inner}>
-          <div className={styles.label}>
+          <Reveal className={styles.label}>
             <p className="eyebrow">Next event</p>
-          </div>
+          </Reveal>
 
           {event ? (
-            <div className={styles.eventCard}>
+            <Reveal className={styles.eventCard} y={28}>
               {/* Date block */}
               <div className={styles.dateBlock} aria-label={`Date: ${formatEventDate(event.startDate)}`}>
                 <span className={styles.dateDay}>
@@ -94,9 +95,13 @@ export default function NextEventSection({ event }: NextEventSectionProps) {
                   </Link>
                 )}
               </div>
-            </div>
+            </Reveal>
           ) : (
-            <div className={styles.emptyState} aria-labelledby="next-event-heading">
+            <Reveal
+              className={styles.emptyState}
+              aria-labelledby="next-event-heading"
+              y={28}
+            >
               <h2 id="next-event-heading" className={styles.emptyHeading}>
                 No upcoming events right now
               </h2>
@@ -106,7 +111,7 @@ export default function NextEventSection({ event }: NextEventSectionProps) {
               <Link href="/events" className="btn btn--secondary">
                 See all events
               </Link>
-            </div>
+            </Reveal>
           )}
         </div>
       </div>

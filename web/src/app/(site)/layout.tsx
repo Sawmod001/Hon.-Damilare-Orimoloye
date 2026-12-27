@@ -1,5 +1,6 @@
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 
 /**
  * (site) route group layout.
@@ -17,6 +18,8 @@ export default function SiteLayout({
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
+      {/* Gold reading-progress bar (ui/ScrollProgress) — aria-hidden */}
+      <ScrollProgress />
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         {children}

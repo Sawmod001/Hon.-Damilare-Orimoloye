@@ -5,6 +5,7 @@ import { eventJsonLd } from "@/lib/seo/jsonld";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/ui/JsonLd";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal } from "@/components/ui/Reveal";
 import styles from "./page.module.css";
 
 interface Props { params: Promise<{ slug: string }>; }
@@ -50,7 +51,7 @@ export default async function EventDetailPage({ params }: Props) {
         })}
       />
       <div className="container">
-        <header className={styles.header}>
+        <Reveal as="header" className={styles.header}>
           <p className="eyebrow">{isPast ? "Past event" : "Upcoming event"}</p>
           <h1 className={styles.heading}>{event.title}</h1>
           <time dateTime={event.startDate} className={styles.date}>
@@ -70,16 +71,20 @@ export default async function EventDetailPage({ params }: Props) {
             })}
           </time>
           {event.venue && <p className={styles.venue}>{event.venue}</p>}
-        </header>
+        </Reveal>
 
-        <div className={styles.coverImage}>
+        <Reveal className={styles.coverImage}>
           <PhotoPlaceholder label={`Event: ${event.title}`} aspectRatio="16 / 9" />
-        </div>
+        </Reveal>
 
-        {event.summary && <p className={styles.summary}>{event.summary}</p>}
+        {event.summary && (
+          <Reveal as="p" className={styles.summary}>
+            {event.summary}
+          </Reveal>
+        )}
 
         {!isPast && event.rsvpUrl && (
-          <div className={styles.rsvp}>
+          <Reveal className={styles.rsvp}>
             <a
               href={event.rsvpUrl}
               className="btn"
@@ -89,7 +94,7 @@ export default async function EventDetailPage({ params }: Props) {
               RSVP on Google Forms
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
-          </div>
+          </Reveal>
         )}
       </div>
     </article>

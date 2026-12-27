@@ -7,6 +7,7 @@
 import Link from "next/link";
 import type { Photo } from "@/lib/sanity/queries";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./GalleryStripSection.module.css";
 
 interface GalleryStripSectionProps {
@@ -20,7 +21,7 @@ export default function GalleryStripSection({ photos }: GalleryStripSectionProps
   return (
     <section className={`section ${styles.section}`} aria-labelledby="gallery-strip-heading">
       <div className="container">
-        <div className={styles.header}>
+        <Reveal className={styles.header}>
           <div>
             <p className="eyebrow">Gallery</p>
             <h2 id="gallery-strip-heading" className={styles.heading}>
@@ -30,11 +31,11 @@ export default function GalleryStripSection({ photos }: GalleryStripSectionProps
           <Link href="/gallery" className={styles.allLink}>
             All albums →
           </Link>
-        </div>
+        </Reveal>
 
-        <ul role="list" className={styles.grid}>
+        <RevealGroup as="ul" role="list" className={styles.grid} stagger={0.07}>
           {photos.map((photo) => (
-            <li key={photo._key}>
+            <Reveal as="li" key={photo._key} y={24}>
               <figure className={styles.figure}>
                 <div className={styles.imageWrap}>
                   {/* TODO: use next/image with urlFor(photo.image) when Sanity is connected */}
@@ -45,9 +46,9 @@ export default function GalleryStripSection({ photos }: GalleryStripSectionProps
                 </div>
                 <figcaption className="caption">{photo.caption}</figcaption>
               </figure>
-            </li>
+            </Reveal>
           ))}
-        </ul>
+        </RevealGroup>
       </div>
     </section>
   );

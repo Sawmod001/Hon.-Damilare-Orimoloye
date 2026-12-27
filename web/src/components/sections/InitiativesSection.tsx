@@ -6,6 +6,7 @@
 import Link from "next/link";
 import type { InitiativeCard } from "@/lib/sanity/queries";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./InitiativesSection.module.css";
 
 interface InitiativesSectionProps {
@@ -46,7 +47,7 @@ export default function InitiativesSection({ initiatives }: InitiativesSectionPr
   return (
     <section className={`section ${styles.section}`} aria-labelledby="initiatives-heading">
       <div className="container">
-        <div className={styles.header}>
+        <Reveal className={styles.header}>
           <div>
             <p className="eyebrow">Initiatives</p>
             <h2 id="initiatives-heading" className={styles.heading}>
@@ -56,18 +57,20 @@ export default function InitiativesSection({ initiatives }: InitiativesSectionPr
           <Link href="/initiatives" className={styles.allLink}>
             All initiatives →
           </Link>
-        </div>
+        </Reveal>
 
         {initiatives.length === 0 ? (
-          <p className="muted">No featured initiatives yet. Check back soon.</p>
+          <Reveal>
+            <p className="muted">No featured initiatives yet. Check back soon.</p>
+          </Reveal>
         ) : (
-          <ul role="list" className={styles.grid}>
+          <RevealGroup as="ul" role="list" className={styles.grid}>
             {initiatives.map((initiative) => (
-              <li key={initiative._id}>
+              <Reveal as="li" key={initiative._id} y={28}>
                 <InitiativeCardComponent initiative={initiative} />
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         )}
       </div>
     </section>

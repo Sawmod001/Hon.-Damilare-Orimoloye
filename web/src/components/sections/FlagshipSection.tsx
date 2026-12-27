@@ -6,6 +6,7 @@
 
 import Link from "next/link";
 import TodoPlaceholder from "@/components/ui/TodoPlaceholder";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 import styles from "./FlagshipSection.module.css";
 
 const FACT_CHIPS = [
@@ -20,7 +21,7 @@ export default function FlagshipSection() {
     <section className={`section ${styles.section}`} aria-labelledby="flagship-heading">
       <div className="container">
         <div className={styles.inner}>
-          <div className={styles.text}>
+          <Reveal className={styles.text}>
             <p className="eyebrow">Flagship programme</p>
             <h2 id="flagship-heading" className={styles.heading}>
               Free fitness, every month
@@ -33,27 +34,29 @@ export default function FlagshipSection() {
               comfortable. Bring a friend.
             </p>
 
-            <ul role="list" className={styles.chips}>
+            <RevealGroup as="ul" role="list" className={styles.chips} stagger={0.06}>
               {FACT_CHIPS.map((chip) => (
-                <li key={chip} className={styles.chip}>
+                <Reveal as="li" key={chip} className={styles.chip} y={12}>
                   {chip}
-                </li>
+                </Reveal>
               ))}
-            </ul>
+            </RevealGroup>
 
-            <div className={styles.actions}>
-              <Link href="/initiatives/keep-fit-lagos" className="btn">
-                See Keep Fit Lagos
-              </Link>
-              <span className={styles.nextSession}>
-                <TodoPlaceholder
-                  type="content"
-                  label="Next session date, time and venue"
-                  inline
-                />
-              </span>
-            </div>
-          </div>
+            <Reveal delay={0.15}>
+              <div className={styles.actions}>
+                <Link href="/initiatives/keep-fit-lagos" className="btn">
+                  See Keep Fit Lagos
+                </Link>
+                <span className={styles.nextSession}>
+                  <TodoPlaceholder
+                    type="content"
+                    label="Next session date, time and venue"
+                    inline
+                  />
+                </span>
+              </div>
+            </Reveal>
+          </Reveal>
         </div>
       </div>
     </section>
